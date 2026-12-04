@@ -10,7 +10,7 @@
 ## 1. Contexte et problème posé
 ADR-001 fixe un GPU Vortex avec VRAM dédiée et un DSP audio avec SRAM dédiée, sans préciser leur découpage physique : intégrés au SoC du CPU ou puces distinctes sur la carte.
 
-L'industrie fait aujourd'hui l'inverse : tout intégrer dans une seule puce (iGPU, traitement audio dans le CPU). Argument de Stephane : même avec des mécanismes de qualité de service (QoS) sur les accès, un CPU 8 cœurs saturé par une compilation du noyau en \`make -j16\` dégrade forcément un iGPU ou le traitement sonore qui partagent ses ressources (caches, bande passante mémoire, budget thermique et énergétique). Des processeurs séparés, chacun dédié à sa tâche et avec sa propre mémoire, isolent ces traitements.
+L'industrie fait aujourd'hui l'inverse : tout intégrer dans une seule puce (iGPU, traitement audio dans le CPU). Argument de Stephane : même avec des mécanismes de qualité de service (QoS) sur les accès, un CPU 8 cœurs saturé par une compilation du noyau en `make -j16` dégrade forcément un iGPU ou le traitement sonore qui partagent ses ressources (caches, bande passante mémoire, budget thermique et énergétique). Des processeurs séparés, chacun dédié à sa tâche et avec sa propre mémoire, isolent ces traitements.
 
 ## 2. Options envisagées
 * **Option A :** GPU et DSP intégrés dans la même puce que le CPU.
