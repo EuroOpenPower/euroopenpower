@@ -1,0 +1,50 @@
+# Registre des décisions d'architecture (ADR)
+
+*English summary below.*
+
+Ce dossier garde une **trace écrite de chaque décision** prise sur le projet EuroOpenPower : ce qui a été décidé, pourquoi, quelles alternatives ont été écartées, **qui a décidé** et quand. Une fiche par décision, en français et en anglais.
+
+## Index
+
+| N° | Décision | Statut | Décidé par | Date | FR | EN |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| 001 | Architecture globale (CPU OpenPOWER A2O, DSP audio, GPU Vortex, mémoire partagée) | Accepté | Fondateur(s) du projet | 2026-12-04 | [FR](001-architecture-globale.md) | [EN](001-global-architecture.md) |
+| 002 | Modularité (carte mère + SOM) et modèle économique FPGA → ASIC | Accepté | Fondateur(s) du projet | 2026-12-04 | [FR](002-modularite-et-modele-economique.md) | [EN](002-modularity-and-economic-model.md) |
+| 003 | OpenPOWER plutôt que RISC-V | Accepté | Stephane (@bertauxx72) | 2026-12-04 | [FR](003-openpower-plutot-que-riscv.md) | [EN](003-openpower-over-riscv.md) |
+| 004 | ISA OpenPOWER approuvée uniquement, aucune instruction maison | Accepté | Stephane (@bertauxx72) | 2026-12-04 | [FR](004-isa-stricte-sans-extension.md) | [EN](004-strict-isa-no-custom-extensions.md) |
+| 005 | Cible finale ASIC, FPGA pour la validation | Accepté | Stephane (@bertauxx72) | 2026-12-04 | [FR](005-cible-asic-validation-fpga.md) | [EN](005-asic-target-fpga-validation.md) |
+| 006 | GPU et DSP en puces séparées avec mémoire dédiée accessible par le CPU | Accepté | Stephane (@bertauxx72) | 2026-12-04 | [FR](006-gpu-dsp-puces-separees.md) | [EN](006-gpu-dsp-separate-chips.md) |
+| 007 | RJ45 : MAC Ethernet ouvert + PHY gigabit sans firmware | Accepté | Stephane (@bertauxx72) | 2026-12-04 | [FR](007-ethernet-mac-ouvert-phy-sans-firmware.md) | [EN](007-ethernet-open-mac-firmware-free-phy.md) |
+| 008 | Ouverture totale avant performance, sans contrainte de temps | Accepté | Stephane (@bertauxx72) | 2026-12-04 | [FR](008-ouverture-avant-performance.md) | [EN](008-openness-over-performance.md) |
+
+## Sujets ouverts (pas encore décidés)
+
+Ces sujets sont à l'étude. Ils deviendront des fiches quand une décision sera prise.
+
+* **Wi-Fi à firmware libre :** AR9271 (1x1, 150 Mbit/s) ou AR7010 + AR9280/AR9287 (2x2, 300 Mbit/s) en USB, ou openwifi sur SDR/FPGA.
+* **Bluetooth 5.1 / 5.4 :** solution ouverte à trouver.
+* **Lien physique CPU ↔ GPU / DSP :** voir ADR-006 (PCIe évoqué, non validé).
+* **Plage de registres du MAC Ethernet** dans `docs/memory-map.md` : voir ADR-007.
+* **Cœur CPU de départ :** ADR-001 retient IBM A2O ; l'étude CPU compare aussi Microwatt. Une remise en cause passerait par une nouvelle fiche.
+
+## Comment proposer une décision
+
+1. Copier le modèle [`000-template.md`](000-template.md) (ou [`000-template-en.md`](000-template-en.md)) sous le numéro libre suivant, avec un titre court : `NNN-titre-court.md`. Une version dans l'autre langue est bienvenue.
+2. Remplir toutes les rubriques, avec le statut **Proposé**. Indiquer les alternatives écartées et signaler clairement les points incertains (timings, brochages, cas limites de l'ISA, licences).
+3. Ouvrir une *pull request* qui ajoute la fiche et la ligne d'index correspondante. La discussion a lieu dans la pull request.
+4. Quand la décision est prise, mettre à jour **Statut**, **Décidé par** (nom + identifiant GitHub) et **Discussion** (lien vers la pull request), puis fusionner.
+
+### Règles
+
+* **On ne supprime jamais une fiche.** Pour changer d'avis, on écrit une nouvelle fiche qui « Remplace ADR-NNN », et l'ancienne passe au statut « Remplacé par ADR-MMM ».
+* Une fiche acceptée ne se modifie que pour corriger une coquille, ajouter un lien ou changer son statut.
+* Toute fiche doit respecter `CONTRIBUTING.md` (zéro blob propriétaire, outils ouverts) et rester cohérente avec `docs/memory-map.md`.
+* **Qui accepte une décision :** pour l'instant le fondateur du projet. Le comité d'architecture (TAC) cité dans `CONTRIBUTING.md` et ses règles de vote seront fixés par une future fiche.
+
+---
+
+## English summary
+
+This folder is the project's **Architecture Decision Record**: one file per decision, stating what was decided, why, which alternatives were rejected, **who decided**, and when. See the index above (every ADR has an English version).
+
+**To propose a decision:** copy [`000-template-en.md`](000-template-en.md) to the next free number, fill every section with status **Proposed** (flag any uncertainty explicitly), and open a pull request adding the file and its index line. Once decided, set **Status**, **Decided by** (name + GitHub login) and **Discussion** (PR link), then merge. ADRs are never deleted: a new ADR supersedes an old one, whose status becomes "Superseded by ADR-MMM". Until the Technical Architecture Committee mentioned in `CONTRIBUTING.md` is formally set up by a future ADR, decisions are accepted by the project founder.
