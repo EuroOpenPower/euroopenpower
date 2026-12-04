@@ -1,0 +1,24 @@
+# Manifesto: Bringing Back the Open, Deterministic, and Creative Personal Computer
+
+## The Problem: An Industry That Forgot Personal Computing and Creators
+Today, virtually the entire semiconductor industry—including a large part of the open-source RISC-V ecosystem—focuses on a single market: data center servers and AI accelerators.
+
+At the same time, two major issues are undermining personal computing:
+1. **Silent Fragmentation and Lock-in:** While RISC-V opened the door, individual vendors are increasingly adding proprietary, undocumented extensions, recreating the very software silos we wanted to escape.
+2. **Loss of Hardware Determinism:** By cramming everything onto a single monolithic SoC where CPU, GPU, and audio processing fight over the same buses and caches, a heavy compilation job (`make -j16`) is enough to saturate the system, causing audio dropouts (*xruns*) and UI stutter.
+
+We have lost the spirit of the legendary creative workstations of the 1980s and 1990s (such as the **Commodore Amiga** or the **Atari Falcon030** with its Motorola DSP56001): elegant architectures featuring dedicated coprocessors, smart shared memory (*Chip RAM*), and complete hardware ownership.
+
+## Our Vision: A Modern OpenPOWER Creative Workstation
+**EuroOpenPower** is a long-term, open-source collaborative initiative to design the complete architecture of a modern personal computer—auditable from end to end, free of proprietary binary blobs, and independent from Big Tech:
+
+* **A Unified, Mature Compute Core (OpenPOWER 64-bit `ppc64le`):** We chose the **OpenPOWER** architecture, whose specification (Power ISA 3.x) is open, royalty-free, strictly governed against fragmentation, and natively supported by mainline Linux, GCC, and LLVM. Our goal is to build a multi-core *Out-of-Order* processor targeting **3 GHz** (based on the open-source **IBM A2O** core).
+* **A Dedicated, Deterministic Hardware Audio DSP:** Inspired by the Motorola DSP56000, our motherboard integrates a physically isolated audio subsystem (**Microwatt** core + hardware MAC/FFT accelerators + native I2S/TDM/MIDI interfaces) backed by its own dedicated SRAM (**Audio Chip RAM**). Even with the main CPU at 100% load, audio processing runs at ultra-low latency with zero dropouts.
+* **An On-Board GPU with Shared "Chip RAM":** Based on the open-source **Vortex** graphics architecture (Mesa / Vulkan compatible), soldered directly onto the motherboard with dedicated VRAM, yet directly memory-mapped into the OpenPOWER CPU's address space—eliminating unnecessary memory copies.
+* **A 100% Open, Repairable Motherboard:** Open schematics (**CERN-OHL-P v2**), open internal interconnects (**TileLink / Wishbone**), and an open-source Baseboard Management Controller (BMC).
+
+## Roadmap: Long-Term, Pragmatic, and Build-to-Order
+This project is built as a long-term technical commons—without commercial rush or artificial deadlines. We validate every block in simulation before committing hardware funds, and future physical manufacturing (FPGA Compute SOM, then ASIC SOM) will strictly follow a **build-to-order / pre-order** model once prototypes are validated.
+
+## Call for Contributors
+See `CONTRIBUTING.md`, `docs/memory-map.md`, and `docs/decisions/` to get started.

@@ -1,0 +1,1 @@
+add_executable(audio_chip_ram_demo audio_chip_ram_demo.c)

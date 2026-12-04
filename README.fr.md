@@ -1,0 +1,12 @@
+# Manifeste : Pour le retour de l'ordinateur personnel ouvert, déterministe et créatif
+
+## Le constat
+L'industrie actuelle des semi-conducteurs concentre ses efforts sur les serveurs IA, délaissant les stations de travail grand public et créatives. Par ailleurs, l'écosystème RISC-V souffre d'extensions propriétaires fragmentées, tandis que les PC monolithiques modernes ont perdu le déterminisme matériel (une compilation `make -j16` suffit à provoquer des décrochages audio).
+
+## Notre vision : une station de travail OpenPOWER moderne
+* **CPU OpenPOWER 64-bit (`ppc64le`) :** Cluster multicœur *Out-of-Order* basé sur le cœur libre **IBM A2O**, visant la conformité Power ISA 3.1 LCS (avec unités vectorielles VSX) et 3 GHz en ASIC.
+* **DSP Audio matériel dédié :** Inspiré du Motorola DSP56000, isolé du bus principal (cœur **Microwatt** + accélérateurs MAC/FFT + SRAM dédiée *Audio Chip RAM*) pour une latence < 1 ms sans décrochage.
+* **GPU intégré avec mémoire partagée « Chip RAM » :** Basé sur **Vortex** (Mesa/Vulkan), soudé sur la carte mère avec sa VRAM directement adressable par le CPU.
+* **Approche modulaire (Carte Mère + SOM) et fabrication à la commande (*Build-to-Order*).**
+
+Consultez `CONTRIBUTING.md`, `docs/memory-map.md` et `docs/decisions/` pour rejoindre le collectif.
