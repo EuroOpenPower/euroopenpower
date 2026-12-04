@@ -4,6 +4,10 @@
 
 Ce dossier garde une **trace écrite de chaque décision** prise sur le projet EuroOpenPower : ce qui a été décidé, pourquoi, quelles alternatives ont été écartées, **qui a décidé** et quand. Une fiche par décision, en français et en anglais.
 
+## Mission du projet
+
+Selon Stephane, fondateur du projet : les dirigeants européens revendiquent l'indépendance numérique, mais des datacenters dits souverains construits sur des machines conçues hors de l'Union européenne, et fonctionnant sur des services comme AWS ou des moteurs d'IA non européens, ne sont pas réellement indépendants. EuroOpenPower veut offrir une base matérielle entièrement ouverte et auditable, conçue en Europe, pour une vraie souveraineté numérique. Chaque décision de ce registre doit servir cet objectif.
+
 ## Index
 
 | N° | Décision | Statut | Décidé par | Date | FR | EN |
@@ -45,6 +49,8 @@ Ces sujets sont à l'étude. Ils deviendront des fiches quand une décision sera
 ---
 
 ## English summary
+
+**Mission:** European leaders claim digital independence, yet "sovereign" datacenters built on machines designed outside the EU and running on non-European services (AWS, AI engines) are not truly independent. EuroOpenPower aims to provide a fully open, auditable hardware base designed in Europe for real digital sovereignty; every decision here should serve that goal.
 
 This folder is the project's **Architecture Decision Record**: one file per decision, stating what was decided, why, which alternatives were rejected, **who decided**, and when. See the index above (every ADR has an English version).
 

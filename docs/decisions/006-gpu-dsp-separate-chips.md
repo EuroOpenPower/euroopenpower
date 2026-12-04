@@ -12,7 +12,7 @@ ADR-001 sets a Vortex GPU with dedicated VRAM and an audio DSP with dedicated SR
 
 Today's industry does the opposite: integrate everything on one die (iGPU, audio processing in the CPU). Stephane's argument: even with quality-of-service (QoS) mechanisms on memory accesses, an 8-core CPU saturated by a `make -j16` kernel build inevitably degrades an iGPU or audio processing that share its resources (caches, memory bandwidth, thermal and power budget). Separate processors, each dedicated to its task with its own memory, isolate these workloads.
 
-This choice deliberately follows the spirit of early personal and workstation computers (Silicon Graphics workstations, Commodore Amiga, Atari, Acorn Archimedes), built around specialised coprocessors, transposed to today's hardware.
+This choice deliberately follows the spirit of early personal and workstation computers (Silicon Graphics workstations, Commodore Amiga, Atari, Acorn Archimedes), built around specialised coprocessors, transposed to today's hardware. This lineage is **purely architectural**: the project is not about retro-gaming or retro-computing.
 
 ## 2. Considered Options
 * **Option A:** GPU and DSP integrated on the same die as the CPU.
