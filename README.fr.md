@@ -10,3 +10,10 @@ L'industrie actuelle des semi-conducteurs concentre ses efforts sur les serveurs
 * **Approche modulaire (Carte Mère + SOM) et fabrication à la commande (*Build-to-Order*).**
 
 Consultez `CONTRIBUTING.md`, `docs/memory-map.md` et `docs/decisions/` pour rejoindre le collectif.
+
+## Licences
+* **Matériel** (RTL des puces, schémas, circuits imprimés) : **CERN-OHL-S-2.0**. La CERN-OHL-P, permissive, est exclue.
+* **Firmwares, chargeurs d'amorçage et outils** : **GPL-3.0-or-later**. Pilotes du noyau Linux : GPL-2.0 comme l'impose le noyau ; pilotes Mesa : MIT.
+* **Cœurs tiers** conservés sous leur licence d'origine : IBM A2O/A2I sous Apache-2.0 modifiée par IBM, Vortex sous Apache-2.0.
+
+Voir `LICENSE`, `LICENSES/`, `NOTICE.md` et la fiche de décision ADR-009 dans `docs/decisions/`.

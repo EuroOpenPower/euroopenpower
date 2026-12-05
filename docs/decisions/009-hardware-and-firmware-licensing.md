@@ -1,10 +1,10 @@
 # ADR-009: Licensing – CERN-OHL-S-2.0 for Hardware, GPL v3 for Firmware
 
 * **Date:** 2026-12-05
-* **Status:** Proposed
-* **Decided by:** not decided yet; direction proposed by Stephane (@bertauxx72). Excluding CERN-OHL-P is decided by Stephane (2026-12-05).
+* **Status:** Accepted
+* **Decided by:** Stephane (@bertauxx72), project founder, on 2026-12-05 (CERN-OHL-P exclusion decided the same day). The legal reservations in section 6 remain to be cleared.
 * **Written by:** Claude (AI assistant), at Stephane's request, from the 2026-12-05 discussions
-* **Discussion:** to be filled in with the link of the pull request that accepts this ADR
+* **Discussion:** https://github.com/EuroOpenPower/euroopenpower/pull/2 (Apache 2.0 texts), then the licence harmonisation pull request
 * **Links:** Serves the mission stated in the index (no added closed code); complements ADR-008.
 
 ## 1. Context and Problem Statement
@@ -15,7 +15,7 @@ The repository's licences are currently inconsistent: `LICENSE` is GPL v3; `NOTI
 * **Option B:** CERN-OHL-W-2.0 (weakly reciprocal) for hardware.
 * **Option C:** CERN-OHL-P-2.0 (permissive) for hardware.
 
-## 3. Proposed Decision
+## 3. Decision
 **Option A.**
 * **Hardware** (CPU, GPU, DSP chip RTL, board schematics and layout): **CERN-OHL-S-2.0**.
 * **Firmware** (code embedded in CPU, GPU, DSP, BMC, bootloaders) and tools: **GPL-3.0-or-later**.
