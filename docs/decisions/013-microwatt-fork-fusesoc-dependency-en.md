@@ -30,6 +30,8 @@ auto-sync = true
 ```
 `fusesoc library update` fetches the fork at that commit into `fusesoc_libraries/microwatt/` (a folder ignored by Git). Moving to a newer version means changing `sync-version` in a PR, which leaves a written record. FuseSoC then names the core `::microwatt:0`.
 
+**Applied to Vortex (2026-12-05):** under the same rule, Xavier Bertaux created the fork https://github.com/EuroOpenPower/vortex (Apache 2.0 licence, GPU per ADR-010). It is declared in `fusesoc.conf` (`vortex` library), pinned to commit `672886f404654667195e55a7cc36a362dd925ff7`.
+
 ## 4. Rejected alternatives and why
 * **Option B (copy):** it bloats the repository and cuts the link with Microwatt's history. Changes become hard to send back upstream.
 * **Option C (back to SHA-1):** it requires rewriting the whole history and every merged PR. It also drops SHA-256, which is more collision-resistant than SHA-1.
