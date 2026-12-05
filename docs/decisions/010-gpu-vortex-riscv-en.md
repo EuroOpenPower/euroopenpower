@@ -2,8 +2,8 @@
 
 * **Date:** 2026-12-05
 * **Status:** Accepted
-* **Decided by:** Stephane (@bertauxx72), project founder
-* **Written by:** Claude (AI assistant), at Stephane's request, from the 2026-12-05 discussions
+* **Decided by:** Xavier Bertaux (@bertauxx72), project founder
+* **Written by:** Claude (AI assistant), at Xavier Bertaux's request, from the 2026-12-05 discussions
 * **Discussion:** 2026-12-05 design discussions
 * **Links:** Refines ADR-001 (Vortex GPU) and ADR-006 (GPU as a separate chip); read with ADR-003, ADR-004 and ADR-009.
 

@@ -2,7 +2,7 @@
 
 > **Study document, not a decision.** This text gathers assumptions, estimates and lines of work. The project's decisions live in [`docs/decisions/`](../decisions/README.md); where they differ, the ADRs prevail (for example, ADR-001 picks A2O as the starting core, while this study recommends Microwatt for the prototype).
 >
-> Source: working document of 4 December 2026, written by Claude (AI assistant) for Stephane ([online version, French](https://claude.ai/artifact/WeJjJ5wU88MpjQdrsPQVHk)), translated and copied here on 5 December 2026. *Version française : [etude-faisabilite-cpu.md](etude-faisabilite-cpu.md).*
+> Source: working document of 4 December 2026, written by Claude (AI assistant) for Xavier Bertaux ([online version, French](https://claude.ai/artifact/WeJjJ5wU88MpjQdrsPQVHk)), translated and copied here on 5 December 2026. *Version française : [etude-faisabilite-cpu.md](etude-faisabilite-cpu.md).*
 
 ## Summary and Verdict
 
@@ -14,15 +14,15 @@ A fully open 8-core OpenPOWER CPU is feasible, but not at 3.0 GHz with today's o
 
 ## Working Assumptions
 
-These assumptions shape the whole study. Each must be confirmed by Stephane.
+These assumptions shape the whole study. Each must be confirmed by Xavier Bertaux.
 
-- **H1, final target**: a real fabricated chip (ASIC). The FPGA is a validation bench before final tapeout. *Confirmed by Stephane on 4 December 2026 (see ADR-005).*
+- **H1, final target**: a real fabricated chip (ASIC). The FPGA is a validation bench before final tapeout. *Confirmed by Xavier Bertaux on 4 December 2026 (see ADR-005).*
 - **H2, "open hardware"**: RTL, design scripts and board are published under a free licence. A proprietary PDK for the final chip remains acceptable, as for other open projects taped out on commercial nodes. *To be confirmed.*
 - **H3, software**: the chip must run ppc64le Linux. Mainstream distributions require POWER8 level with vector (VMX/VSX), which weighs heavily on the choice of core. *To be confirmed.*
 - **H4, budget and team**: an enthusiast or small-team project, without a multi-million budget at the start. *To be confirmed.*
 - **H5, unsourced figures**: orders of magnitude marked "approximate" come from general knowledge and must be re-checked before any purchasing decision.
-- **H6, strict ISA**: the CPU stays strictly within the OpenPOWER ISA approved by the OpenPOWER Foundation, with no custom instructions and no use of the sandbox space. Non-standard extensions (such as Libre-SOC's SVP64) are therefore excluded. *Confirmed by Stephane on 4 December 2026 (see ADR-004).*
-- **H7, caches**: coherent L2 and L3 caches are mandatory (Stephane's requirement of 5 December 2026). Sizes and organisation proposed in the Caches section, *to be confirmed.*
+- **H6, strict ISA**: the CPU stays strictly within the OpenPOWER ISA approved by the OpenPOWER Foundation, with no custom instructions and no use of the sandbox space. Non-standard extensions (such as Libre-SOC's SVP64) are therefore excluded. *Confirmed by Xavier Bertaux on 4 December 2026 (see ADR-004).*
+- **H7, caches**: coherent L2 and L3 caches are mandatory (Xavier Bertaux's requirement of 5 December 2026). Sizes and organisation proposed in the Caches section, *to be confirmed.*
 
 ## Comparison of Open OpenPOWER Cores
 
@@ -62,7 +62,7 @@ The three available open PDKs top out at 130–180 nm, with standard cells and a
 | [IHP SG13G2](https://www.github.com/IHP-GmbH/IHP-Open-PDK) | 130 nm BiCMOS | Academic shuttles and [Tiny Tapeout](https://tinytapeout.com/news/ihp-pdk-partnership/) | 1.2 V logic, 7 metal layers. Cell library still limited, PDK marked "preview" by IHP |
 | Commercial nodes (GF 22FDX, TSMC 28/16/7 nm…) | 22 to 5 nm | MPW shuttles via Europractice or brokers; PDK under NDA | Only path to the gigahertz. RTL can stay open, the physical layout cannot |
 
-For Europe, going through Europractice or IHP is simplest for a research or non-profit project (to be checked against Stephane's legal status).
+For Europe, going through Europractice or IHP is simplest for a research or non-profit project (to be checked against Xavier Bertaux's legal status).
 
 ## Realism of the 3.0 GHz Target
 
@@ -181,7 +181,7 @@ Five stages, each validated before moving to the next. Durations are rough estim
 4. **Intermediate 8-core chip**: 22–28 nm node, target around 1 GHz, budget in the order of a few hundred thousand euros (approximate). Requires partners (university, foundation, industry).
 5. **High-performance 3.0 GHz chip**: 7 nm node or below, out-of-order core. A multi-million-euro, multi-year project.
 
-## Open Questions for Stephane
+## Open Questions for Xavier Bertaux
 
 - [ ] Is a proprietary PDK (under NDA) acceptable for the final chip, if the RTL and board stay open? (H2)
 - [ ] Must a standard ppc64le Linux distribution (Debian, Fedora) run, which requires VMX/VSX vector support? (H3)

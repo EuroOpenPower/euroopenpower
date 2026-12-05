@@ -2,7 +2,7 @@
 
 > **Document d'étude, pas une décision.** Ce texte rassemble des hypothèses, des estimations et des pistes de travail. Les décisions du projet sont dans [`docs/decisions/`](../decisions/README.md) ; en cas de divergence, ce sont les fiches ADR qui font foi (par exemple, ADR-001 retient A2O comme cœur de départ, alors que cette étude recommande Microwatt pour le prototype).
 >
-> Source : document de travail du 4 décembre 2026, rédigé par Claude (assistant IA) pour Stephane ([version en ligne](https://claude.ai/artifact/WeJjJ5wU88MpjQdrsPQVHk)), copié ici le 5 décembre 2026. *English version: [cpu-feasibility-study.md](cpu-feasibility-study.md).*
+> Source : document de travail du 4 décembre 2026, rédigé par Claude (assistant IA) pour Xavier Bertaux ([version en ligne](https://claude.ai/artifact/WeJjJ5wU88MpjQdrsPQVHk)), copié ici le 5 décembre 2026. *English version: [cpu-feasibility-study.md](cpu-feasibility-study.md).*
 
 ## Résumé et verdict
 
@@ -14,15 +14,15 @@ Un CPU OpenPOWER 8 cœurs entièrement ouvert est faisable, mais pas à 3,0 GHz 
 
 ## Hypothèses de travail
 
-Ces hypothèses orientent toute l'étude. Chacune est à confirmer par Stephane.
+Ces hypothèses orientent toute l'étude. Chacune est à confirmer par Xavier Bertaux.
 
-- **H1, cible finale** : une vraie puce gravée (ASIC). Le FPGA sert de banc de validation avant la gravure définitive. *Confirmé par Stephane le 4 décembre 2026 (voir ADR-005).*
+- **H1, cible finale** : une vraie puce gravée (ASIC). Le FPGA sert de banc de validation avant la gravure définitive. *Confirmé par Xavier Bertaux le 4 décembre 2026 (voir ADR-005).*
 - **H2, « open hardware »** : le RTL, les scripts de conception et la carte sont publiés sous licence libre. Un PDK propriétaire pour la puce finale reste acceptable, comme pour d'autres projets ouverts gravés sur nœuds commerciaux. *À confirmer.*
 - **H3, logiciel** : la puce doit faire tourner Linux ppc64le. Les distributions courantes demandent le niveau POWER8 avec vectoriel (VMX/VSX), ce qui pèse lourd sur le choix du cœur. *À confirmer.*
 - **H4, budget et équipe** : projet de passionnés ou de petite équipe, sans budget de plusieurs millions au départ. *À confirmer.*
 - **H5, chiffres non sourcés** : les ordres de grandeur marqués « approximatif » viennent de connaissances générales et doivent être revérifiés avant toute décision d'achat.
-- **H6, ISA stricte** : le CPU reste strictement dans l'ISA OpenPOWER approuvée par l'OpenPOWER Foundation, sans instruction maison ni usage de l'espace sandbox. Les extensions non standard (comme SVP64 de Libre-SOC) sont donc exclues. *Confirmé par Stephane le 4 décembre 2026 (voir ADR-004).*
-- **H7, caches** : caches L2 et L3 cohérents obligatoires (exigence de Stephane du 5 décembre 2026). Tailles et organisation proposées dans la section Caches, *à confirmer.*
+- **H6, ISA stricte** : le CPU reste strictement dans l'ISA OpenPOWER approuvée par l'OpenPOWER Foundation, sans instruction maison ni usage de l'espace sandbox. Les extensions non standard (comme SVP64 de Libre-SOC) sont donc exclues. *Confirmé par Xavier Bertaux le 4 décembre 2026 (voir ADR-004).*
+- **H7, caches** : caches L2 et L3 cohérents obligatoires (exigence de Xavier Bertaux du 5 décembre 2026). Tailles et organisation proposées dans la section Caches, *à confirmer.*
 
 ## Comparatif des cœurs ouverts OpenPOWER
 
@@ -62,7 +62,7 @@ Les trois PDK ouverts disponibles plafonnent à 130–180 nm, avec des cellules 
 | [IHP SG13G2](https://www.github.com/IHP-GmbH/IHP-Open-PDK) | 130 nm BiCMOS | Navettes académiques et [Tiny Tapeout](https://tinytapeout.com/news/ihp-pdk-partnership/) | Logique 1,2 V, 7 niveaux de métal. Bibliothèque de cellules encore limitée, PDK marqué « preview » par IHP |
 | Nœuds commerciaux (GF 22FDX, TSMC 28/16/7 nm…) | 22 à 5 nm | Navettes MPW via Europractice ou courtiers ; PDK sous NDA | Seule voie vers le gigahertz. Le RTL peut rester ouvert, le dessin physique non |
 
-Pour l'Europe, le passage par Europractice ou IHP est le plus simple pour un projet de recherche ou associatif (à vérifier selon le statut de Stephane).
+Pour l'Europe, le passage par Europractice ou IHP est le plus simple pour un projet de recherche ou associatif (à vérifier selon le statut de Xavier Bertaux).
 
 ## Réalisme de la cible 3,0 GHz
 
@@ -181,7 +181,7 @@ Cinq étapes, chacune validée avant de passer à la suivante. Les durées sont 
 4. **Puce 8 cœurs intermédiaire** : nœud 22–28 nm, cible 1 GHz environ, budget de l'ordre de quelques centaines de milliers d'euros (approximatif). Demande des partenaires (université, fondation, industriel).
 5. **Puce performante 3,0 GHz** : nœud 7 nm ou moins, cœur dans le désordre. Projet de plusieurs millions d'euros et de plusieurs années.
 
-## Questions ouvertes pour Stephane
+## Questions ouvertes pour Xavier Bertaux
 
 - [ ] Un PDK propriétaire (sous NDA) est-il acceptable pour la puce finale, si le RTL et la carte restent ouverts ? (H2)
 - [ ] Faut-il faire tourner une distribution Linux ppc64le standard (Debian, Fedora), ce qui impose le vectoriel VMX/VSX ? (H3)

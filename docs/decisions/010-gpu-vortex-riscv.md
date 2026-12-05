@@ -2,8 +2,8 @@
 
 * **Date :** 2026-12-05
 * **Statut :** Accepté
-* **Décidé par :** Stephane (@bertauxx72), fondateur du projet
-* **Rédigé par :** Claude (assistant IA), à la demande de Stephane, d'après les échanges du 2026-12-05
+* **Décidé par :** Xavier Bertaux (@bertauxx72), fondateur du projet
+* **Rédigé par :** Claude (assistant IA), à la demande de Xavier Bertaux, d'après les échanges du 2026-12-05
 * **Discussion :** échanges de conception du 2026-12-05
 * **Liens :** Précise ADR-001 (GPU Vortex) et ADR-006 (GPU en puce séparée) ; à lire avec ADR-003, ADR-004 et ADR-009.
 

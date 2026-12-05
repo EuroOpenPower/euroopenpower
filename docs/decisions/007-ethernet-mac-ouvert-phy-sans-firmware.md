@@ -2,8 +2,8 @@
 
 * **Date :** 2026-12-04
 * **Statut :** Accepté
-* **Décidé par :** Stephane (@bertauxx72), fondateur du projet
-* **Rédigé par :** Claude (assistant IA), à la demande de Stephane, d'après les échanges du 2026-12-04
+* **Décidé par :** Xavier Bertaux (@bertauxx72), fondateur du projet
+* **Rédigé par :** Claude (assistant IA), à la demande de Xavier Bertaux, d'après les échanges du 2026-12-04
 * **Discussion :** échanges de conception du 2026-12-04 ; schéma d'architecture carte : https://claude.ai/artifact/1fBMaE2Y5Vzd5m3Lrn1j3m
 
 ## 1. Contexte et problème posé

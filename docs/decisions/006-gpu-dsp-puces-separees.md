@@ -2,15 +2,15 @@
 
 * **Date :** 2026-12-04
 * **Statut :** Accepté
-* **Décidé par :** Stephane (@bertauxx72), fondateur du projet
-* **Rédigé par :** Claude (assistant IA), à la demande de Stephane, d'après les échanges du 2026-12-04
+* **Décidé par :** Xavier Bertaux (@bertauxx72), fondateur du projet
+* **Rédigé par :** Claude (assistant IA), à la demande de Xavier Bertaux, d'après les échanges du 2026-12-04
 * **Discussion :** échanges de conception du 2026-12-04 ; schéma d'architecture carte : https://claude.ai/artifact/1fBMaE2Y5Vzd5m3Lrn1j3m
 * **Liens :** Précise ADR-001 (sous-systèmes graphique et audio) et `docs/memory-map.md`.
 
 ## 1. Contexte et problème posé
 ADR-001 fixe un GPU Vortex avec VRAM dédiée et un DSP audio avec SRAM dédiée, sans préciser leur découpage physique : intégrés au SoC du CPU ou puces distinctes sur la carte.
 
-L'industrie fait aujourd'hui l'inverse : tout intégrer dans une seule puce (iGPU, traitement audio dans le CPU). Argument de Stephane : même avec des mécanismes de qualité de service (QoS) sur les accès, un CPU 8 cœurs saturé par une compilation du noyau en `make -j16` dégrade forcément un iGPU ou le traitement sonore qui partagent ses ressources (caches, bande passante mémoire, budget thermique et énergétique). Des processeurs séparés, chacun dédié à sa tâche et avec sa propre mémoire, isolent ces traitements.
+L'industrie fait aujourd'hui l'inverse : tout intégrer dans une seule puce (iGPU, traitement audio dans le CPU). Argument de Xavier Bertaux : même avec des mécanismes de qualité de service (QoS) sur les accès, un CPU 8 cœurs saturé par une compilation du noyau en `make -j16` dégrade forcément un iGPU ou le traitement sonore qui partagent ses ressources (caches, bande passante mémoire, budget thermique et énergétique). Des processeurs séparés, chacun dédié à sa tâche et avec sa propre mémoire, isolent ces traitements.
 
 Ce choix reprend volontairement l'esprit des machines des débuts de la micro-informatique (stations Silicon Graphics, Commodore Amiga, Atari, Acorn Archimedes), bâties autour de coprocesseurs spécialisés, en le transposant au matériel d'aujourd'hui. Cette filiation est **purement architecturale** : le projet ne vise pas le rétro-gaming ni la rétro-informatique.
 

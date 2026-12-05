@@ -6,7 +6,7 @@
 > - the inter-chip link (PCIe or custom link) is not decided (see ADR-006);
 > - the exception for storage drives (NVMe SSD) is defined in ADR-011.
 >
-> Source: working document of 4 December 2026, written by Claude (AI assistant) for Stephane ([online version, French](https://claude.ai/artifact/1fBMaE2Y5Vzd5m3Lrn1j3m)), translated and copied here on 5 December 2026. The interactive block diagram of the online version is not reproduced here. *Version française : [architecture-carte.md](architecture-carte.md).*
+> Source: working document of 4 December 2026, written by Claude (AI assistant) for Xavier Bertaux ([online version, French](https://claude.ai/artifact/1fBMaE2Y5Vzd5m3Lrn1j3m)), translated and copied here on 5 December 2026. The interactive block diagram of the online version is not reproduced here. *Version française : [architecture-carte.md](architecture-carte.md).*
 
 ## Summary
 
@@ -14,7 +14,7 @@ The proposed board is built around an OpenPOWER SoC connected by PCIe to a Vorte
 
 The hardest point is the "8 cores at 3.0 GHz" goal. No open OpenPOWER core reaches that frequency today; it is a goal for a fabricated chip (ASIC) over several years, not for a first prototype. The document therefore proposes two stages: an FPGA prototype, then an ASIC target.
 
-Passages marked **[Assumption]** are choices made without an answer from Stephane; questions are grouped at the end.
+Passages marked **[Assumption]** are choices made without an answer from Xavier Bertaux; questions are grouped at the end.
 
 ## Block Diagram
 
@@ -55,7 +55,7 @@ What is missing for a complete graphics card:
 
 - **VRAM controller.** Vortex uses a generic memory bus. **[Assumption]** GDDR6 VRAM (2 to 4 chips, 8 to 16 GB) for the final chip, DDR4 on the FPGA board. To my knowledge no open GDDR6 controller or PHY exists; it is a block to buy or write.
 - **Video output.** A display controller (scan-out) and an HDMI or DisplayPort output are needed. Simple open controllers exist (LiteVideo, DVI/HDMI 1.4 on FPGA); HDMI 2.x and DisplayPort 1.4 require licences and fast PHYs.
-- **Host interface (Stephane's choice).** The GPU is a real separate chip, soldered on the motherboard, with its dedicated VRAM. Proposed link: PCIe Gen4 x16. The CPU accesses all of the VRAM through a resizable BAR window (Resizable BAR), and the GPU reads the command ring in system memory by DMA. In the GPU chip, the VRAM controller's arbiter gives priority to the Vortex cores; CPU accesses go at low priority, with a minimum quota so they are never blocked.
+- **Host interface (Xavier Bertaux's choice).** The GPU is a real separate chip, soldered on the motherboard, with its dedicated VRAM. Proposed link: PCIe Gen4 x16. The CPU accesses all of the VRAM through a resizable BAR window (Resizable BAR), and the GPU reads the command ring in system memory by DMA. In the GPU chip, the VRAM controller's arbiter gives priority to the Vortex cores; CPU accesses go at low priority, with a minimum quota so they are never blocked.
 - **ppc64le Linux driver.** The Mesa driver exists, but a kernel DRM driver will be needed for the real board.
 
 Vortex's ISA is RISC-V: the OpenPOWER CPU and the GPU will have two instruction sets. This is not a problem; it is the case for all current GPUs (see ADR-010).
@@ -72,7 +72,7 @@ Three options:
 2. **RISC-V core with DSP extension (P-extension)**. Simpler tooling (GCC, LLVM), but DSP56k compatibility is lost.
 3. **Audio on the Vortex GPU**. No extra chip, but less predictable audio latency.
 
-**Links (Stephane's choice).** The DSP is a separate chip with its own small memory (SRAM or SDRAM, a few MB). **[Assumption]** It is connected by PCIe Gen3 x1 or x2: the CPU sees its memory through a BAR window, and the DSP exchanges with the GPU via PCIe peer-to-peer through a PCIe switch, without going through CPU RAM. The DSP keeps priority on its own memory. On the audio side, it directly drives the I2S or TDM ports to the codec and S/PDIF. The CPU sends it commands through a queue in memory, as for the GPU.
+**Links (Xavier Bertaux's choice).** The DSP is a separate chip with its own small memory (SRAM or SDRAM, a few MB). **[Assumption]** It is connected by PCIe Gen3 x1 or x2: the CPU sees its memory through a BAR window, and the DSP exchanges with the GPU via PCIe peer-to-peer through a PCIe switch, without going through CPU RAM. The DSP keeps priority on its own memory. On the audio side, it directly drives the I2S or TDM ports to the codec and S/PDIF. The CPU sends it commands through a queue in memory, as for the GPU.
 
 **Audio chips.** An off-the-shelf I2S codec (for example Cirrus Logic CS42448 or TI PCM3168A for multichannel) is not open hardware, but it has no firmware and its datasheet is public. **[Assumption]** This is acceptable for the "fully open" goal.
 
@@ -99,7 +99,7 @@ All these chips are closed but have no firmware, and their datasheets are public
 
 Wired networking can be almost entirely open; Wi-Fi 7 and Bluetooth Classic cannot today.
 
-**RJ45 Ethernet (Stephane's choice, see ADR-007).** Open hardware MAC integrated in the CPU SoC (LiteEth, or Alex Forencich's verilog-ethernet), connected over RGMII to an off-the-shelf firmware-free gigabit PHY: TI DP83867 or Microchip KSZ9031. The PHY remains a closed chip, but nothing is loaded into it and its datasheet is public.
+**RJ45 Ethernet (Xavier Bertaux's choice, see ADR-007).** Open hardware MAC integrated in the CPU SoC (LiteEth, or Alex Forencich's verilog-ethernet), connected over RGMII to an off-the-shelf firmware-free gigabit PHY: TI DP83867 or Microchip KSZ9031. The PHY remains a closed chip, but nothing is loaded into it and its datasheet is public.
 
 **Wi-Fi 7.** No open hardware Wi-Fi 7 exists. The only known open Wi-Fi, the openwifi project on FPGA and software-defined radio, stops at 802.11a/g/n. An off-the-shelf M.2 2230 (key E) module would therefore be needed:
 
@@ -152,9 +152,9 @@ A 32-bit GDDR6 chip at 16 Gbit/s per pin provides 64 GB/s; four chips cover the 
 
 1. **Transaction layer, fixed and open**: read, write and message packets, virtual channels and credit-based flow control, modelled on the OpenPiton bridge. The CPU always sees the same memory windows (VRAM, DSP memory) and the same registers: drivers never change.
 2. **Interchangeable physical layer**: wide parallel bus for the FPGA prototype and the first 130 nm chip (3 to 13 GB/s), then 16 to 32 Gbit/s per lane SerDes on the fast chip (32 GB/s and more in 8 lanes).
-3. **Memory priorities**: each chip keeps priority on its own memory, as Stephane requested; accesses arriving over the link go at low priority.
+3. **Memory priorities**: each chip keeps priority on its own memory, as Xavier Bertaux requested; accesses arriving over the link go at low priority.
 
-With this choice, the diagram's PCIe switch would only serve off-the-shelf peripherals; the diagram will be updated once Stephane decides.
+With this choice, the diagram's PCIe switch would only serve off-the-shelf peripherals; the diagram will be updated once Xavier Bertaux decides.
 
 ## Topology: Dedicated Links, Not a Shared Bus
 
@@ -196,7 +196,7 @@ To attach an NVMe SSD or an M.2 Wi-Fi module, the CPU must be a PCIe host (root 
 
 **[Assumption] Consequences for the board.**
 
-- **Stephane's choice: no USB 1.1, eMMC or SD card**, too slow for a modern computer. An NVMe (or SATA) SSD and fast USB are needed from the first board, hence a PCIe host and SerDes from the start.
+- **Xavier Bertaux's choice: no USB 1.1, eMMC or SD card**, too slow for a modern computer. An NVMe (or SATA) SSD and fast USB are needed from the first board, hence a PCIe host and SerDes from the start.
 - **Firmware-free external PHYs: dead end.** The separate PHY chips that would have avoided writing a SerDes are end-of-life: [TI XIO1100](https://www.ti.com/product/xio1100) (PCIe Gen1 x1, 2.5 Gbit/s) is obsolete, [TI TUSB1310A](https://www.ti.com/product/tusb1310a) (USB 3.0 5 Gbit/s + USB 2.0 over ULPI) is "not recommended for new designs".
 - **USB 2.0 (480 Mbit/s) stays simple**: an external firmware-free ULPI PHY (Microchip USB3300 or equivalent) is enough, connected to a host controller in the SoC. I know of no mature open USB 2.0 (EHCI) host controller: it probably has to be written **[to be checked]**.
 - **USB 3 and beyond**: no known open xHCI host controller. Practical path: an off-the-shelf USB 3 controller chip on PCIe, chosen among those that load no firmware **[to be checked chip by chip]**.
@@ -209,7 +209,7 @@ To attach an NVMe SSD or an M.2 Wi-Fi module, the CPU must be a PCIe host (root 
 
 On the FPGA test board, all of this already exists: the integrated SerDes allow trying NVMe (openPCIE) and the GPU link without waiting for the chip.
 
-**A RISC-V microcontroller to manage I/O (Stephane's idea).** This is a good division of labour, provided the RISC-V core goes *inside* the I/O chip rather than buying a microcontroller (see ADR-011).
+**A RISC-V microcontroller to manage I/O (Xavier Bertaux's idea).** This is a good division of labour, provided the RISC-V core goes *inside* the I/O chip rather than buying a microcontroller (see ADR-011).
 
 - **What the core does**: a small open core (VexRiscv or equivalent, a few thousand logic cells) runs free firmware handling slow, complex protocols: USB host enumeration and management, PCIe initialisation, NVMe command queues, errors. The USB host controller then becomes much simpler to write.
 - **What it doesn't do**: data goes through a direct hardware path (DMA) between peripherals and CPU memory, otherwise the core limits throughput. And it doesn't replace the SerDes: the 5 Gbit/s+ physical layer remains an analog block.
@@ -284,7 +284,7 @@ DisplayPort is therefore not royalty-free, but it costs little and doesn't block
 
 ## Open Questions and Next Steps
 
-Questions for Stephane:
+Questions for Xavier Bertaux:
 
 - [ ] Is a Wi-Fi 7 module with closed firmware acceptable, or do you prefer Bluetooth LE only, fully open, and no integrated Wi-Fi? *(Since decided: see ADR-008 and ADR-011.)*
 - [ ] For the DSP: compatibility with existing DSP56000/56300 code, or simply "an open audio DSP" (RISC-V + DSP extension)?
