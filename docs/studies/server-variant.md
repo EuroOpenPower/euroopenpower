@@ -12,6 +12,7 @@
 - **More cores do not necessarily need a finer process node**: it is mostly more silicon area. The **chiplet** route (several small core dies in one package) would let the project stay on an accessible European process and use the same core die in both ranges (section 4.2).
 - **What must differ**: the number and type of cores (the out-of-order core is essential), hypervisor mode, large amounts of ECC memory, 25 to 100 Gbit/s networking, an open baseboard management controller (BMC), rack form factor and redundant power supplies. The graphics GPU, the audio DSP and the DisplayPort output go away.
 - **The blocker is not server-specific**: it is the same as for the consumer board. Until the core implements VMX/VSX vector support and the ISA level the distributions require, neither range will run a standard distribution without rebuilding it. Solving this once benefits both.
+- **Overall cost for Europe**: about **€1 to 3.5 bn over 10 to 15 years** for the cost of independence (open hardware, software, cloud layer), excluding buildings and fabs, i.e. less than a fifth of the EU InvestAI fund. AI remains dependent on commercial GPUs this decade (section 10). **[Inferred]**
 - **The first realistic outlet is not the general-purpose server** but datacentre **trust appliances**: open BMC, root of trust, key server, DNS, logging, cold storage. They need little performance and a lot of auditability, which is exactly the project's strength. **[Inferred]**
 
 ## 2. Why it fits the mission
@@ -167,7 +168,71 @@ Amounts are **approximate** and must be rechecked before any decision. **[To ver
 
 **[Inferred]** Steps S0 and S1 cost little, strengthen the consumer board and give the project a first "datacentre" showcase. S4 is only conceivable with partners (European programmes such as the Chips Act or EPI, laboratories, cloud operators) and solid governance (association, see open topics).
 
-## 10. Uncertain points to verify
+## 10. Overall cost for Europe (order of magnitude)
+
+*Question from Xavier Bertaux (5 December 2026): what would it cost overall, roughly, for Europe to build fully independent datacentres on this open platform?*
+
+> **Warning.** All amounts in this section are **orders of magnitude**, ±50 % at best, as of December 2026. Those marked **[Verified]** come from a cited source; the others are **[Inferred]** or **[To verify]**. Manufacturing costs will be taken from the project's ongoing study on European fabrication routes once it is published; the figures below are provisional.
+
+### 10.1 What to count, and what not to count
+
+**[Inferred]** Buildings, power and cooling are already being built in Europe (OVHcloud, Mistral, the EU "AI Gigafactories" programme), with or without this project. The **cost of independence** lies elsewhere: designing an open hardware and software stack (processor, board, BMC, firmware) and maintaining it generation after generation. That extra cost is what is estimated here.
+
+### 10.2 Server hardware programme (design)
+
+| Item | Order of magnitude | Status |
+| :-- | :-- | :-- |
+| Core die (out-of-order chiplet, VMX/VSX, hypervisor), 22 to 12 nm | €50 to 150 M per generation | **[Inferred]** from the benchmarks below |
+| Open physical blocks to create (DDR5 PHY, 25 to 112 Gbit/s SerDes, PCIe) | €50 to 150 M once, then upkeep | **[To verify]**: no open equivalent exists |
+| I/O die, BMC, root of trust | €20 to 60 M | **[Inferred]** |
+| Boards, chassis, open power supply, chiplet packaging, qualification | €20 to 50 M | **[Inferred]** |
+| **First generation total** | **≈ €150 to 400 M** | **[Inferred]** |
+| **Over 10 to 15 years (3 generations, permanent team)** | **≈ €0.7 to 1.5 bn** | **[Inferred]** |
+
+**Benchmarks**: the IBS consultancy models a 5 nm chip design at about $480 M, with real observed costs 50 to 66 % lower ([Silicon Analysts](https://siliconanalysts.com/market-data/nre-design-cost)) **[Verified]**. A 22 to 12 nm node costs much less, but no reliable public source was found for these nodes **[To verify]**. For comparison, SiPearl, the European processor designer (licensed ARM cores), raised €130 M in a Series A in 2025 ([Bloomberg](https://www.bloomberg.com/news/articles/2025-07-08/chipmaker-sipearl-raises-130-million-in-eu-sovereign-ai-push)) **[Verified]**, on top of EU EPI programme funding.
+
+### 10.3 Software
+
+- **Lower stack** (firmware, kernel, drivers, `ppc64le` distribution, KVM): most of it already exists for POWER. Adapting and maintaining it: **≈ €20 to 50 M over 10 years**. **[Inferred]**
+- **Cloud layer** (equivalents of AWS services: orchestration, object storage, managed databases, identity, billing): this is the problem Xavier pointed out, and it is **independent of the processor**. Open building blocks exist (OpenStack, Kubernetes, Ceph, etc.). Filling the gaps and industrialising them costs **several hundred million to a few billion euros** **[To verify]**. This is exactly the purpose of the European IPCEI-CIS project: up to **€1.2 bn of state aid and €1.4 bn of private investment**, 19 companies from 7 Member States, approved on 5 December 2023 ([European Commission](https://competition-policy.ec.europa.eu/state-aid/ipcei/approved-ipceis/cloud_en)) **[Verified]**. The project need not redo this work: it only needs that software to run on `ppc64le`.
+
+### 10.4 Deployment
+
+- **Building cost**: about $16 M per megawatt in Zurich, with Paris, Berlin, Amsterdam and Dublin among the world's most expensive locations (Turner & Townsend index, reported by [Consultancy.eu](https://www.consultancy.eu/news/14527/high-data-centre-construction-costs-put-europe-at-disadvantage-in-global-ai-race), November 2026) **[Verified]**. This cost exists without the project.
+- **Servers**: open servers replace purchases that would happen anyway. The real extra cost comes from **performance per watt**: if the first generation is 2 to 4 times less efficient than the state of the art **[Inferred]**, more servers, space and power are needed for the same service. Hence the recommendation to start with trust appliances (BMC, keys, control plane), where performance matters little.
+- **Manufacturing in Europe**: making these chips in an existing European fab (GF Dresden, ESMC Dresden) does not require building a fab. A leading-edge 2 nm fab is estimated at about **$28 bn** ([TechSpot](https://www.techspot.com/news/101319-2nm-capable-wafer-fab-come-28-billion-tag.html), citing IBS) **[To verify]**: a different order of magnitude, a matter of industrial policy (Chips Act), not of this project.
+
+### 10.5 Summary
+
+| Block | Order of magnitude | Note |
+| :-- | :-- | :-- |
+| Open hardware (processor, board, BMC), 10 to 15 years | €0.7 to 1.5 bn | Core of the project |
+| Lower software stack | €0.02 to 0.05 bn | Largely already there |
+| Cloud layer (AWS equivalents) | €0.3 to 2 bn and more | Already partly funded by IPCEI-CIS |
+| **Total cost of independence (excluding buildings and fabs)** | **≈ €1 to 3.5 bn over 10 to 15 years** | **[Inferred]** |
+| Leading-edge fab in Europe (if wanted) | €10 to 30 bn | Outside the project, see the fabrication study |
+| Competitive open AI accelerators | Several € bn, very uncertain | See 10.6 |
+
+**[Inferred]** At European scale, €1 to 3.5 bn over 10 to 15 years is **less than a fifth of the €20 bn InvestAI fund** announced on 9 February 2025 for AI Gigafactories ([European Commission](https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en)) **[Verified for the InvestAI amount]**. The obstacle is less the money than the team (several hundred experienced engineers) and the time (at least 10 years).
+
+### 10.6 The AI case
+
+**[Inferred]** Full independence for AI is out of reach this decade. Mistral is installing 13,800 NVIDIA GPUs at its Bruyères-le-Châtel site (44 MW, financed by an $830 M loan) and plans €1.2 bn for a site in Sweden ([heise](https://heise.de/-11242019), March 2026) **[Verified]**. No open accelerator, Vortex included, comes close. The project can, however, make **everything around the GPUs** open and auditable: host processor, BMC, firmware, boot, management network. To be decided: commercial GPU cards with closed firmware would contradict ADR-011 and ADR-014; an AI-server-specific exception, confined by the IOMMU, would need its own ADR.
+
+### 10.7 Position relative to European players and initiatives
+
+| Player or initiative | What it does | Possible relation to the project |
+| :-- | :-- | :-- |
+| **OVHcloud** | 44 datacentres, over 500,000 in-house-designed servers, €1.08 bn revenue and €361 M capex in FY2025 ([FY25 results](https://www.globenewswire.com/news-release/2025/10/21/3169916/0/en/OVHcloud-FY25-Results.html)) **[Verified]** | Natural customer and partner: it already designs its servers; an open BMC or trust server fits its model. Its servers use x86 processors today **[To verify]** |
+| **Mistral AI** | AI models and compute, on NVIDIA GPUs, 200 MW target by end 2027 **[Verified, heise]** | Complementary: the project does not replace its GPUs but can open the layer around them |
+| **IPCEI-CIS** | European cloud and edge software, €2.6 bn (public and private) **[Verified]** | Covers the "AWS equivalents" layer; the project brings the open hardware underneath |
+| **Gaia-X** | Rules and trust labels for data sharing | No hardware; the project could provide the auditable base it assumes **[Inferred]** |
+| **EuroHPC, EPI, SiPearl** | Supercomputers and the European Rhea1 processor (licensed ARM) | Same sovereignty goal, but a licensed ISA; the project brings an open ISA and open firmware |
+| **AI Gigafactories (InvestAI)** | €20 bn for very large AI computing centres, first construction around 2027 **[Verified]** | Buildings and power are funded there; open control hardware could be added |
+
+**[Inferred]** None of these initiatives covers the **open processor + open firmware + open BMC** layer today. That is the gap the project can fill, complementing existing players rather than competing with them.
+
+## 11. Uncertain points to verify
 
 - Hypervisor mode support in Microwatt (absent according to the CPU study, to reconfirm).
 - Minimum ISA level required by each recent server distribution (RHEL 10 in particular).
@@ -179,6 +244,8 @@ Amounts are **approximate** and must be rechecked before any decision. **[To ver
 - Compatibility of an OCP NIC 3.0 slot with ADR-014.
 - ESMC Dresden's production schedule.
 - Choice and licence terms of the chiplet standard (UCIe, BoW, AIB); real area of an 8-core chiplet in 22 nm; advanced packaging subcontractor in Europe.
+- Real design cost of a 22 to 12 nm chip; cost of creating open physical blocks (DDR5 PHY, SerDes); real performance-per-watt gap. Fabrication figures to be taken from the fabrication-route study.
+- How closed-firmware GPU cards are treated in an AI server (ADR-011, ADR-014).
 
 ## Sources
 
@@ -189,4 +256,12 @@ Amounts are **approximate** and must be rechecked before any decision. **[To ver
 - [SiPearl Rhea1 (Tom's Hardware)](https://www.tomshardware.com/pc-components/cpus/sipearls-long-awaited-rhea-cpu-finally-gets-in-the-lab-opening-the-door-for-europes-first-sovereign-hpc-cpu-availability-of-rhea1-is-scheduled-for-end-of-2026-sipearl-vp-says-following-long-development-process)
 - [ESMC breaks ground in Dresden (TSMC)](https://pr.tsmc.com/english/news/3169)
 - [Linux distributions for Power10 and Power11 servers (IBM)](https://www.ibm.com/docs/en/SSNSJL/liaam/liaamdistros_p10.html)
+- [IPCEI-CIS (European Commission)](https://competition-policy.ec.europa.eu/state-aid/ipcei/approved-ipceis/cloud_en)
+- [AI Gigafactories and InvestAI (European Commission)](https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en)
+- [OVHcloud FY25 results](https://www.globenewswire.com/news-release/2025/10/21/3169916/0/en/OVHcloud-FY25-Results.html)
+- [Mistral datacentres (heise)](https://heise.de/-11242019)
+- [SiPearl €130 M Series A (Bloomberg)](https://www.bloomberg.com/news/articles/2025-07-08/chipmaker-sipearl-raises-130-million-in-eu-sovereign-ai-push)
+- [Design cost by node (Silicon Analysts)](https://siliconanalysts.com/market-data/nre-design-cost)
+- [Cost of a 2 nm fab (TechSpot)](https://www.techspot.com/news/101319-2nm-capable-wafer-fab-come-28-billion-tag.html)
+- [Datacentre construction costs (Consultancy.eu)](https://www.consultancy.eu/news/14527/high-data-centre-construction-costs-put-europe-at-disadvantage-in-global-ai-race)
 - Project documents: [CPU study](cpu-feasibility-study.md), [board architecture](board-architecture.md), ADR-004, 007, 009, 011, 012, 014, 015, 016.

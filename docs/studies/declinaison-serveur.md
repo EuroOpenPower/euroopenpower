@@ -12,6 +12,7 @@
 - **Plus de cœurs ne demande pas forcément une gravure plus fine** : c'est surtout plus de surface. La piste des **chiplets** (plusieurs petites puces de cœurs dans un boîtier) permettrait de rester sur une gravure européenne accessible et d'utiliser la même puce de cœurs dans les deux gammes (section 4.2).
 - **Ce qui doit diverger** : le nombre et le type de cœurs (le cœur dans le désordre est indispensable), le mode hyperviseur, la mémoire ECC en grande quantité, le réseau 25 à 100 Gbit/s, un contrôleur de gestion à distance (BMC) ouvert, le format rack et les alimentations redondantes. Le GPU graphique, le DSP audio et la sortie DisplayPort disparaissent.
 - **Le verrou n'est pas propre au serveur** : c'est le même que pour la carte grand public. Tant que le cœur n'implémente pas le vectoriel VMX/VSX et le niveau d'ISA exigé par les distributions, aucune des deux gammes ne fera tourner une distribution standard sans recompilation. Résoudre ce verrou une fois profite aux deux.
+- **Coût global pour l'Europe** : environ **1 à 3,5 Md€ sur 10 à 15 ans** pour le surcoût de l'indépendance (matériel ouvert, logiciel, couche cloud), hors bâtiments et usines, soit moins d'un cinquième du fonds européen InvestAI. L'IA reste dépendante des GPU du commerce pour cette décennie (section 10). **[Déduit]**
 - **Le premier débouché réaliste n'est pas le serveur généraliste** mais des **équipements de confiance** du datacenter : BMC ouvert, racine de confiance, serveur de clés, DNS, journalisation, stockage froid. Ils demandent peu de performance et beaucoup d'auditabilité, exactement le point fort du projet. **[Déduit]**
 
 ## 2. Pourquoi c'est cohérent avec la mission
@@ -167,7 +168,71 @@ Les montants sont **approximatifs** et à revérifier avant toute décision. **[
 
 **[Déduit]** Les étapes S0 et S1 coûtent peu, renforcent la carte grand public et donnent au projet une première vitrine « datacenter ». S4 ne se conçoit qu'avec des partenaires (programmes européens comme le Chips Act ou l'EPI, laboratoires, opérateurs de cloud) et une gouvernance solide (association, voir les sujets ouverts).
 
-## 10. Points incertains et à vérifier
+## 10. Coût global pour l'Europe (ordre de grandeur)
+
+*Question de Xavier Bertaux (5 décembre 2026) : quel coût global, approximatif, pour que l'Europe bâtisse des datacenters totalement indépendants sur cette plateforme ouverte ?*
+
+> **Avertissement.** Tous les montants de cette section sont des **ordres de grandeur** à ±50 % au mieux, datés de décembre 2026. Ceux marqués **[Vérifié]** viennent d'une source citée ; les autres sont **[Déduit]** ou **[À vérifier]**. Les coûts de gravure seront repris de l'étude sur les filières de gravure européennes, en cours dans le projet, dès sa publication ; les chiffres ci-dessous sont provisoires.
+
+### 10.1 Ce qu'il faut compter, et ce qu'il ne faut pas compter
+
+**[Déduit]** Les bâtiments, l'électricité et le refroidissement se construisent déjà en Europe (OVHcloud, Mistral, programme européen des « AI Gigafactories »), avec ou sans ce projet. Le **surcoût de l'indépendance** est ailleurs : concevoir une pile matérielle et logicielle ouverte (processeur, carte, BMC, firmware) et l'entretenir génération après génération. C'est ce surcoût qui est chiffré ici.
+
+### 10.2 Programme matériel serveur (conception)
+
+| Poste | Ordre de grandeur | Statut |
+| :-- | :-- | :-- |
+| Puce de cœurs (chiplet dans le désordre, VMX/VSX, hyperviseur), en 22 à 12 nm | 50 à 150 M€ par génération | **[Déduit]** à partir des repères ci-dessous |
+| Blocs physiques ouverts à créer (PHY DDR5, SerDes 25 à 112 Gbit/s, PCIe) | 50 à 150 M€, une fois, puis entretien | **[À vérifier]** : aucun équivalent ouvert n'existe |
+| Puce d'E/S, BMC, racine de confiance | 20 à 60 M€ | **[Déduit]** |
+| Cartes, châssis, alimentation ouverte, assemblage des chiplets, qualification | 20 à 50 M€ | **[Déduit]** |
+| **Total première génération** | **≈ 150 à 400 M€** | **[Déduit]** |
+| **Sur 10 à 15 ans (3 générations, équipe permanente)** | **≈ 0,7 à 1,5 Md€** | **[Déduit]** |
+
+**Repères** : le cabinet IBS estime la conception d'une puce en 5 nm à environ 480 M$ (modèle), les coûts réels observés étant plutôt de 50 à 66 % inférieurs ([Silicon Analysts](https://siliconanalysts.com/market-data/nre-design-cost)) **[Vérifié]**. Un nœud de 22 à 12 nm coûte nettement moins, mais aucune source publique fiable n'a été trouvée pour ces nœuds **[À vérifier]**. À titre de comparaison, SiPearl, le concepteur européen de processeurs (cœurs ARM sous licence), a levé 130 M€ en série A en 2025 ([Bloomberg](https://www.bloomberg.com/news/articles/2025-07-08/chipmaker-sipearl-raises-130-million-in-eu-sovereign-ai-push)) **[Vérifié]**, en plus des financements du programme européen EPI.
+
+### 10.3 Logiciel
+
+- **Bas de la pile** (firmware, noyau, pilotes, distribution `ppc64le`, KVM) : l'essentiel existe déjà pour POWER. Adapter et maintenir : **≈ 20 à 50 M€ sur 10 ans**. **[Déduit]**
+- **Couche cloud** (équivalents des services d'AWS : orchestration, stockage objet, bases de données gérées, identité, facturation) : c'est le problème signalé par Xavier, et il est **indépendant du processeur**. Des briques ouvertes existent (OpenStack, Kubernetes, Ceph, etc.). Les combler et les industrialiser coûte **plusieurs centaines de millions à quelques milliards d'euros** **[À vérifier]**. C'est précisément l'objet du projet européen IPCEI-CIS : jusqu'à **1,2 Md€ d'aides publiques et 1,4 Md€ d'investissements privés**, 19 entreprises de 7 États membres, approuvé le 5 décembre 2023 ([Commission européenne](https://competition-policy.ec.europa.eu/state-aid/ipcei/approved-ipceis/cloud_en)) **[Vérifié]**. Le projet n'a pas à refaire ce travail : il lui suffit que ces logiciels tournent sur `ppc64le`.
+
+### 10.4 Déploiement
+
+- **Coût des bâtiments** : environ 16 M$ par mégawatt à Zurich, et Paris, Berlin, Amsterdam ou Dublin figurent parmi les sites les plus chers du monde (indice Turner & Townsend, cité par [Consultancy.eu](https://www.consultancy.eu/news/14527/high-data-centre-construction-costs-put-europe-at-disadvantage-in-global-ai-race), novembre 2026) **[Vérifié]**. Ce coût existe déjà sans le projet.
+- **Serveurs** : les serveurs ouverts remplacent des achats qui auraient lieu de toute façon. Le vrai surcoût vient de la **performance par watt** : si la première génération est 2 à 4 fois moins efficace que l'état de l'art **[Déduit]**, il faut plus de serveurs, de place et d'électricité pour le même service. D'où la recommandation de commencer par les équipements de confiance (BMC, clés, plan de contrôle), où la performance compte peu.
+- **Fabrication en Europe** : graver ces puces dans une usine européenne existante (GF Dresde, ESMC Dresde) ne demande pas de construire d'usine. Une usine de pointe en 2 nm est estimée à environ **28 Md$** ([TechSpot](https://www.techspot.com/news/101319-2nm-capable-wafer-fab-come-28-billion-tag.html), d'après IBS) **[À vérifier]** : c'est un autre ordre de grandeur, qui relève de la politique industrielle (Chips Act), pas de ce projet.
+
+### 10.5 Bilan
+
+| Bloc | Ordre de grandeur | Remarque |
+| :-- | :-- | :-- |
+| Matériel ouvert (processeur, carte, BMC), 10 à 15 ans | 0,7 à 1,5 Md€ | Cœur du projet |
+| Bas de la pile logicielle | 0,02 à 0,05 Md€ | En grande partie déjà là |
+| Couche cloud (équivalents AWS) | 0,3 à 2 Md€ et plus | Déjà en partie financée par IPCEI-CIS |
+| **Surcoût total de l'indépendance (hors bâtiments et usine)** | **≈ 1 à 3,5 Md€ sur 10 à 15 ans** | **[Déduit]** |
+| Usine de pointe en Europe (si voulue) | 10 à 30 Md€ | Hors projet, voir l'étude sur la gravure |
+| Accélérateurs d'IA ouverts compétitifs | Plusieurs Md€, très incertain | Voir 10.6 |
+
+**[Déduit]** À l'échelle européenne, 1 à 3,5 Md€ sur 10 à 15 ans, c'est **moins d'un cinquième du fonds InvestAI de 20 Md€** annoncé le 9 février 2025 pour les AI Gigafactories ([Commission européenne](https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en)) **[Vérifié pour le montant d'InvestAI]**. L'obstacle n'est pas tant l'argent que l'équipe (plusieurs centaines d'ingénieurs expérimentés) et le temps (10 ans au moins).
+
+### 10.6 Le cas de l'IA
+
+**[Déduit]** Une indépendance totale pour l'IA est hors de portée dans cette décennie. Mistral installe 13 800 GPU NVIDIA dans son site de Bruyères-le-Châtel (44 MW, financé par un prêt de 830 M$) et prévoit 1,2 Md€ pour un site en Suède ([heise](https://heise.de/-11242019), mars 2026) **[Vérifié]**. Aucun accélérateur ouvert, Vortex compris, n'approche ces performances. Le projet peut en revanche rendre ouvert et auditable **tout ce qui entoure les GPU** : processeur hôte, BMC, firmware, démarrage, réseau de gestion. Point à trancher : des cartes GPU du commerce à firmware fermé seraient contraires à ADR-011 et ADR-014 ; une exception propre aux serveurs d'IA, confinée par l'IOMMU, devrait faire l'objet d'une fiche.
+
+### 10.7 Situation face aux acteurs et initiatives européens
+
+| Acteur ou initiative | Ce qu'il fait | Relation possible avec le projet |
+| :-- | :-- | :-- |
+| **OVHcloud** | 44 datacenters, plus de 500 000 serveurs conçus en interne, 1,08 Md€ de chiffre d'affaires et 361 M€ d'investissements en 2025 ([résultats 2025](https://www.globenewswire.com/news-release/2025/10/21/3169916/0/en/OVHcloud-FY25-Results.html)) **[Vérifié]** | Client et partenaire naturel : il conçoit déjà ses serveurs ; un BMC ouvert ou un serveur de confiance s'intègre à son modèle. Ses serveurs restent aujourd'hui à processeurs x86 **[À vérifier]** |
+| **Mistral AI** | Modèles d'IA et calcul, sur GPU NVIDIA, objectif 200 MW fin 2027 **[Vérifié, heise]** | Complémentaire : le projet ne remplace pas ses GPU, mais peut ouvrir la couche qui les entoure |
+| **IPCEI-CIS** | Logiciel cloud et edge européen, 2,6 Md€ (public et privé) **[Vérifié]** | Couvre la couche « équivalents AWS » ; le projet apporte le matériel ouvert dessous |
+| **Gaia-X** | Règles et labels de confiance pour partager des données | Pas de matériel ; le projet pourrait fournir le socle auditable qu'il présuppose **[Déduit]** |
+| **EuroHPC, EPI, SiPearl** | Supercalculateurs et processeur européen Rhea1 (ARM sous licence) | Même objectif de souveraineté, mais ISA sous licence ; le projet apporte l'ISA ouverte et le firmware ouvert |
+| **AI Gigafactories (InvestAI)** | 20 Md€ pour de très grands centres de calcul d'IA, premiers chantiers vers 2027 **[Vérifié]** | Les bâtiments et l'énergie se financent là ; le matériel de contrôle ouvert pourrait s'y ajouter |
+
+**[Déduit]** Aucune de ces initiatives ne couvre aujourd'hui la couche **processeur ouvert + firmware ouvert + BMC ouvert**. C'est le trou que le projet peut combler, en complément des acteurs existants plutôt qu'en concurrence avec eux.
+
+## 11. Points incertains et à vérifier
 
 - Support du mode hyperviseur dans Microwatt (absent selon l'étude CPU, à reconfirmer).
 - Niveau d'ISA minimal exigé par chaque distribution serveur récente (en particulier RHEL 10).
@@ -179,6 +244,8 @@ Les montants sont **approximatifs** et à revérifier avant toute décision. **[
 - Compatibilité d'un emplacement OCP NIC 3.0 avec ADR-014.
 - Calendrier de production d'ESMC Dresde.
 - Choix et conditions de licence du standard de chiplets (UCIe, BoW, AIB) ; surface réelle d'un chiplet de 8 cœurs en 22 nm ; sous-traitant d'assemblage avancé en Europe.
+- Coût réel de conception d'une puce en 22 à 12 nm ; coût de création de blocs physiques ouverts (PHY DDR5, SerDes) ; écart réel de performance par watt. Chiffres de gravure à reprendre de l'étude sur les filières de gravure.
+- Traitement des cartes GPU à firmware fermé dans un serveur d'IA (ADR-011, ADR-014).
 
 ## Sources
 
@@ -189,4 +256,12 @@ Les montants sont **approximatifs** et à revérifier avant toute décision. **[
 - [SiPearl Rhea1 (Tom's Hardware)](https://www.tomshardware.com/pc-components/cpus/sipearls-long-awaited-rhea-cpu-finally-gets-in-the-lab-opening-the-door-for-europes-first-sovereign-hpc-cpu-availability-of-rhea1-is-scheduled-for-end-of-2026-sipearl-vp-says-following-long-development-process)
 - [ESMC, début des travaux à Dresde (TSMC)](https://pr.tsmc.com/english/news/3169)
 - [Distributions Linux pour serveurs Power10 et Power11 (IBM)](https://www.ibm.com/docs/en/SSNSJL/liaam/liaamdistros_p10.html)
+- [IPCEI-CIS (Commission européenne)](https://competition-policy.ec.europa.eu/state-aid/ipcei/approved-ipceis/cloud_en)
+- [AI Gigafactories et InvestAI (Commission européenne)](https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en)
+- [OVHcloud, résultats 2025](https://www.globenewswire.com/news-release/2025/10/21/3169916/0/en/OVHcloud-FY25-Results.html)
+- [Mistral, centres de données (heise)](https://heise.de/-11242019)
+- [SiPearl, série A de 130 M€ (Bloomberg)](https://www.bloomberg.com/news/articles/2025-07-08/chipmaker-sipearl-raises-130-million-in-eu-sovereign-ai-push)
+- [Coûts de conception par nœud (Silicon Analysts)](https://siliconanalysts.com/market-data/nre-design-cost)
+- [Coût d'une usine 2 nm (TechSpot)](https://www.techspot.com/news/101319-2nm-capable-wafer-fab-come-28-billion-tag.html)
+- [Coûts de construction des datacenters (Consultancy.eu)](https://www.consultancy.eu/news/14527/high-data-centre-construction-costs-put-europe-at-disadvantage-in-global-ai-race)
 - Documents du projet : [étude CPU](etude-faisabilite-cpu.md), [architecture de la carte](architecture-carte.md), ADR-004, 007, 009, 011, 012, 014, 015, 016.
