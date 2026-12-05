@@ -32,7 +32,8 @@ This project incorporates and extends foundational open-source hardware componen
 ### B. GPU Core Base: Vortex GPGPU / 3D Graphics Processor
 * **Original Copyright:** Copyright Georgia Tech Research Corporation
 * **Upstream License:** Apache License, Version 2.0 (unmodified). Full text: [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt).
-* **Origin:** Vortex GPGPU Repository (https://github.com/vortexgpgpu/vortex)
+* **Origin:** Vortex GPGPU Repository (https://github.com/vortexgpgpu/vortex). Project fork: https://github.com/EuroOpenPower/vortex, fetched via FuseSoC at a pinned commit (`fusesoc.conf`, see ADR-013); its files are not copied into this repository. Upstream ships no `NOTICE` file (checked at commit `672886f`).
+* **Third-party submodules of Vortex** (`third_party/`: cvfpu, HardFloat, Berkeley SoftFloat, Ramulator 2, cocogfx) have their own licences, to be listed here before any of them is used in the design.
 * **Modifications by [Nom de votre Fondation]:** Dedicated 3D rasterization pipeline optimizations, removal of non-graphics AI/Tensor blocks, dedicated VRAM controller adaptation, and autonomous command ring-buffer interface (licensed under `Apache-2.0 AND CERN-OHL-S-2.0`).
 
 ### C. Reference: IBM A2I Processor Core
