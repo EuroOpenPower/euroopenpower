@@ -30,6 +30,7 @@ Selon Xavier Bertaux, fondateur du projet : les dirigeants européens revendique
 | 012 | Microwatt comme base du CPU, cœur dans le désordre conçu en parallèle (remplace le point 1 d'ADR-001) | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](012-microwatt-base-cpu.md) | [EN](012-microwatt-cpu-base-en.md) |
 | 013 | Fork de Microwatt dans l'organisation, intégré comme dépendance FuseSoC (dépôt en SHA-256 pour la sécurité, donc pas de sous-module SHA-1) | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](013-microwatt-fork-dependance-fusesoc.md) | [EN](013-microwatt-fork-fusesoc-dependency-en.md) |
 | 014 | Pas de multitude de ports d'extension, plateforme matérielle fixe (vise les slots PCI/PCIe ; USB, DisplayPort, Ethernet, M.2 SSD et Wi-Fi hors règle) | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](014-peu-de-ports-extension.md) | [EN](014-few-expansion-ports-en.md) |
+| 015 | Tout composant fermé toléré doit avoir un pilote intégré au noyau Linux officiel (compatibilité avec les distributions) | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](015-composants-fermes-pilote-linux-integre.md) | [EN](015-closed-components-mainline-linux-driver-en.md) |
 
 Les documents d'étude (hypothèses, non des décisions) sont dans [`docs/studies/`](../studies/README.md).
 
