@@ -1,0 +1,42 @@
+# ADR-013: Microwatt fork in the organisation, integrated as a FuseSoC dependency
+
+* **Date:** 2026-12-05
+* **Status:** Proposed
+* **Requested by:** Xavier Bertaux (@bertauxx72), project founder (fork + Git submodule)
+* **Written by:** Claude (AI assistant), at Xavier Bertaux's request
+* **Links:** implements ADR-012 (Microwatt as CPU base); licences per ADR-009.
+
+## 1. Context and problem
+ADR-012 makes Microwatt the CPU base. On 2026-12-05 Xavier Bertaux created a fork in the organisation: https://github.com/EuroOpenPower/microwatt (`master` branch). He asked for this fork to be linked to the main repository as a Git submodule.
+
+**Technical obstacle:** the main repository uses Git's **SHA-256** object format, while Microwatt uses **SHA-1**. Git (version 2.43 tested) refuses to record a SHA-1 submodule in a SHA-256 repository ("does not have a commit checked out", then rejection of the `160000` entry because the hash has the wrong length). A submodule is therefore not possible while the two repositories use different formats.
+
+## 2. Options considered
+* **Option A:** **FuseSoC** dependency: the `fusesoc.conf` file, already used by the project, declares the fork as a Git library pinned to a specific commit.
+* **Option B:** copy Microwatt's sources into `rtl/cpu_openpower/microwatt/`, with the upstream commit recorded in a file.
+* **Option C:** recreate the main repository in SHA-1 so a submodule can be used.
+
+## 3. Proposed decision
+**Option A.** Block added to `fusesoc.conf`:
+```ini
+[library.microwatt]
+location = fusesoc_libraries/microwatt
+sync-uri = https://github.com/EuroOpenPower/microwatt.git
+sync-type = git
+sync-version = f341bed306a9a7281bf65200df8cc1f0a002617d
+auto-sync = true
+```
+`fusesoc library update` fetches the fork at that commit into `fusesoc_libraries/microwatt/` (a folder ignored by Git). Moving to a newer version means changing `sync-version` in a PR, which leaves a written record. FuseSoC then names the core `::microwatt:0`.
+
+## 4. Rejected alternatives and why
+* **Option B (copy):** it bloats the repository and cuts the link with Microwatt's history. Changes become hard to send back upstream.
+* **Option C (back to SHA-1):** it requires rewriting the whole history and every merged PR. It also drops SHA-256, which is more collision-resistant than SHA-1.
+
+## 5. Rationale and consequences
+* **Benefits:** same effect as a submodule: a separate repository, a pinned version and a recorded update. FuseSoC is already the project's build tool, and Microwatt already ships its `microwatt.core` file.
+* **Constraints:** `git clone --recursive` is not enough; run `fusesoc library update` (FuseSoC ≥ 2.0, tested with 2.4.7). Changes to Microwatt are made in the `EuroOpenPower/microwatt` fork, then the pinned commit is updated here.
+* **Licence:** the fork's files keep their CC-BY 4.0 licence and their "© IBM Corp. 2019" notice (see `NOTICE.md`).
+
+## 6. Uncertainties / to verify
+* If Git's SHA-1/SHA-256 interoperability matures, a real submodule can be reconsidered.
+* The original choice of SHA-256 for the main repository is not recorded in any ADR; to be confirmed by Xavier Bertaux.

@@ -28,6 +28,7 @@ Selon Xavier Bertaux, fondateur du projet : les dirigeants européens revendique
 | 010 | GPU basé sur Vortex (cœurs RISC-V) pour le moment, sans extension fermée | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](010-gpu-vortex-riscv.md) | [EN](010-gpu-vortex-riscv-en.md) |
 | 011 | Aucun contrôleur à ROM ou firmware fermé sur la carte | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](011-aucun-controleur-a-firmware-ferme.md) | [EN](011-no-closed-firmware-controllers.md) |
 | 012 | Microwatt comme base du CPU, cœur dans le désordre conçu en parallèle (remplace le point 1 d'ADR-001) | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](012-microwatt-base-cpu.md) | [EN](012-microwatt-cpu-base-en.md) |
+| 013 | Fork de Microwatt dans l'organisation, intégré comme dépendance FuseSoC (sous-module impossible : dépôt SHA-256) | Proposé | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](013-microwatt-fork-dependance-fusesoc.md) | [EN](013-microwatt-fork-fusesoc-dependency-en.md) |
 
 Les documents d'étude (hypothèses, non des décisions) sont dans [`docs/studies/`](../studies/README.md).
 
