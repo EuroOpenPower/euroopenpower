@@ -9,6 +9,55 @@ L'industrie actuelle des semi-conducteurs concentre ses efforts sur les serveurs
 * **GPU intégré avec mémoire partagée « Chip RAM » :** Basé sur **Vortex** (Mesa/Vulkan), soudé sur la carte mère avec sa VRAM directement adressable par le CPU.
 * **Approche modulaire (Carte Mère + SOM) et fabrication à la commande (*Build-to-Order*).**
 
+## La carte en un coup d'œil
+Schéma d'intégration simplifié, tel que le projet le voit aujourd'hui. Les pointillés sont des propositions encore ouvertes ; légende et détails dans [`docs/studies/schema-integration.md`](docs/studies/schema-integration.md).
+
+```mermaid
+flowchart TB
+    DRAM[("DRAM système")]
+    FLASH[("Flash SPI de démarrage")]
+
+    subgraph SOC["SoC CPU OpenPOWER"]
+        CPU["CPU Microwatt, 8 cœurs<br/>caches L2/L3 cohérents"]
+        IOMMU["IOMMU obligatoire (ADR-015)<br/>porte unique de tous les accès DMA"]
+        CPU --- IOMMU
+    end
+
+    DRAM <--> CPU
+    FLASH --> CPU
+
+    subgraph GPUC["Puce GPU"]
+        GPU["GPU Vortex"]
+        VRAM[("VRAM dédiée")]
+        GPU <--> VRAM
+    end
+
+    subgraph DSPC["Puce DSP"]
+        DSP["DSP audio"]
+        DMEM[("Petite mémoire dédiée")]
+        DSP <--> DMEM
+    end
+
+    subgraph IOC["Puce d'entrées-sorties"]
+        IO["Cœur RISC-V ouvert + DMA"]
+    end
+
+    IOMMU <-.->|"lien maison 16 à 32 Go/s (proposé)"| GPU
+    IOMMU <-.->|"lien maison, moins de 1 Go/s (proposé)"| DSP
+    IOMMU <-->|"lien point à point 8 à 16 Go/s"| IO
+    DSP <-.->|"audio (proposé)"| GPU
+
+    GPU --> DP["Sortie DisplayPort"]
+    DSP --> DAC["DAC 8 canaux<br/>jacks 2.0 à 5.1"]
+    IO --> NVME["3 × M.2 NVMe PCIe x4"]
+    IO --> USB["USB rapide"]
+    IO --> ETH["Ethernet RJ45<br/>PHY sans firmware"]
+    IO -.-> WIFI["Wi-Fi M.2 (choix proposé)"]
+    IO --> BT["Bluetooth"]
+
+    NOPCI["Aucun emplacement PCI/PCIe d'extension (ADR-014)"]
+```
+
 Consultez `CONTRIBUTING.md`, `docs/memory-map.md` et `docs/decisions/` pour rejoindre le collectif.
 
 ## Licences

@@ -8,4 +8,5 @@
 | :-- | :-- | :-- |
 | Faisabilité du CPU OpenPOWER 8 cœurs / 8-core OpenPOWER CPU feasibility | [FR](etude-faisabilite-cpu.md) | [EN](cpu-feasibility-study.md) |
 | Architecture de la carte mère / Motherboard architecture (v0.1) | [FR](architecture-carte.md) | [EN](board-architecture.md) |
+| Schéma d'intégration simplifié de la carte / Simplified board integration diagram | [FR](schema-integration.md) | [EN](integration-diagram.md) |
 | Support graphique et calcul de Vortex / Vortex graphics and compute support | [FR](support-graphique-vortex.md) | [EN](vortex-graphics-support.md) |
