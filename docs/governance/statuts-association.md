@@ -165,7 +165,7 @@ Les premiers membres du bureau sont désignés par l'assemblée constitutive.
 4. Toute décision du CTA est publiée dans le registre public avec son motif, les noms des votants et la date.
 5. Un recours contre une décision du CTA peut être porté devant l'assemblée générale, qui ne peut l'annuler que si elle est contraire aux principes fondateurs ou aux statuts.
 
-> *Note de rédaction (à faire valider) : ce mécanisme protège le cahier des charges sans exclure les contributeurs hors Union européenne, conformément au souhait d'ouverture. Réserver des sièges du CTA selon la nationalité ou la résidence serait une option plus stricte, mais elle présente un risque au regard de l'interdiction des discriminations (articles 225-1 et suivants du Code pénal). Voir la fiche pratique.*
+> *Note : décidé par Xavier Bertaux le 2026-12-05, aucun siège n'est réservé selon la nationalité ou la résidence. Les ingénieurs de tout pays sont bienvenus ; le cahier des charges est protégé par les règles (articles 3, 13, 17 et 18).*
 
 ### Article 18 – Assemblée générale extraordinaire et modification des statuts
 
@@ -176,7 +176,7 @@ L'assemblée générale extraordinaire est convoquée par le bureau ou à la dem
 * Même dans ces limites, une modification de ces articles exige : l'**unanimité des membres ayant le droit de vote** (et non des seuls présents), lors de **deux assemblées générales extraordinaires successives séparées d'au moins douze mois**, après un avis écrit du comité technique d'architecture publié dans le registre des décisions.
 * Une délibération contraire à ce verrouillage est réputée **contraire à l'objet de l'association**. Tout membre peut en demander l'annulation en justice.
 
-> *Option à valider par Xavier Bertaux : ajouter que, de son vivant, toute modification de ces articles requiert en plus l'accord du membre fondateur à l'origine du projet.*
+> *Note : par principe, les statuts ne dépendent d'aucune personne : aucun accord individuel (fondateur compris) n'est requis (décision de Xavier Bertaux, 2026-12-05). Le verrouillage repose uniquement sur des règles.*
 >
 > *Limite juridique (voir la fiche pratique, section 8) : en droit français, une association est un contrat entre ses membres ; une interdiction absolue et perpétuelle de modifier les statuts n'est pas garantie devant un juge, et les membres peuvent toujours dissoudre l'association. Le verrou le plus solide est ailleurs : les licences copyleft et l'absence de cession de droits (article 22).*
 

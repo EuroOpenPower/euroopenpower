@@ -165,7 +165,7 @@ The first board members are appointed by the founding meeting.
 4. Every TAC decision is published in the public register with its rationale, the names of those who voted and the date.
 5. An appeal against a TAC decision may be brought before the general meeting, which may only overturn it if it is contrary to the founding principles or the statutes.
 
-> *Drafting note (to be validated): this mechanism protects the specification without excluding contributors from outside the European Union, in line with the wish for openness. Reserving TAC seats by nationality or residence would be a stricter option, but it carries a risk under the French ban on discrimination (Criminal Code, Article 225-1 et seq.). See the setup guide.*
+> *Note: decided by Xavier Bertaux on 2026-12-05, no seat is reserved by nationality or residence. Engineers from any country are welcome; the specification is protected by rules (Articles 3, 13, 17 and 18).*
 
 ### Article 18 – Extraordinary general meeting and amendment of the statutes
 
@@ -176,7 +176,7 @@ The extraordinary general meeting is convened by the board or at the request of 
 * Even within these limits, amending these articles requires **unanimity of all members entitled to vote** (not only those present), at **two successive extraordinary general meetings at least twelve months apart**, after a written opinion of the Technical Architecture Committee published in the decision register.
 * A resolution contrary to this lock is deemed **contrary to the association's purpose**. Any member may ask a court to annul it.
 
-> *Option for Xavier Bertaux to decide: add that, during his lifetime, any amendment to these articles also requires the consent of the founding member who started the project.*
+> *Note: as a matter of principle, the statutes depend on no individual: no personal consent (founder included) is required (decision by Xavier Bertaux, 2026-12-05). The lock relies on rules only.*
 >
 > *Legal limit (see the setup guide, section 8): under French law an association is a contract between its members; an absolute, perpetual ban on amending the statutes is not guaranteed in court, and members can always dissolve the association. The strongest lock lies elsewhere: copyleft licences and the absence of any rights assignment (Article 22).*
 

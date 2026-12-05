@@ -66,7 +66,7 @@ The draft statutes protect the specification **through rules, not nationality**:
 * public decisions with names (Article 19);
 * fully open code, so anyone can audit it.
 
-**Option left out by default:** reserving technical-committee or board seats for EU nationals or residents. Nationality ("membership of a nation") and place of residence are among the discrimination grounds prohibited by Article 225-1 of the French Criminal Code. How these provisions apply to choosing an association's officers is uncertain, which is exactly the point a lawyer should settle before such a clause is adopted.
+**Option rejected (decision by Xavier Bertaux, 2026-12-05):** reserving technical-committee or board seats for EU nationals or residents. Nationality ("membership of a nation") and place of residence are among the discrimination grounds prohibited by Article 225-1 of the French Criminal Code. Xavier Bertaux confirmed that engineers from any country are welcome: the specification is protected by rules, not nationality.
 
 ## 6. Possible move to Switzerland
 
@@ -75,23 +75,23 @@ A French association cannot simply "move" to Switzerland. The possible route is 
 ## 7. Points for legal review
 
 1. Validity of **refusing membership** and of **exclusion** based on non-compliance with the founding principles (Articles 8 and 10).
-2. Lawfulness of a clause reserving seats by **nationality or residence** (section 5), if it were considered.
-3. Article 18 majorities for the other articles (two thirds, quorum of half) and remote voting counting towards the quorum.
-4. Wording of **Article 13** (independence from funders) with respect to patronage, sponsorship and public or EU grant agreement rules.
-5. **Pre-orders**: rules on advances, general terms of sale, consumer law (withdrawal right for distance selling), legal warranty, refunds if abandoned.
-6. **Tax**: commercial-tax allowance, ring-fencing or subsidiary, tax ruling for donation receipts.
-7. **Electronic voting** and remote meetings: security and proof.
-8. **Trademark**: collective mark or certification mark, and link with the trademark policy in `NOTICE.md`.
-9. Validity of the **allocation** of assets and trademark on dissolution, and of the transfer to a Swiss association.
-10. **Officers' liability** for products sold (defective-product liability, CE conformity).
-11. **Scope of the lock clause** (Article 18): validity of unanimity of all members, the double vote 12 months apart, the ratchet clause and possible founder consent; risk from the ban on perpetual commitments (section 8).
-12. **Foundation or endowment fund** holding the trademark: form, cost, timing (section 8).
+2. Article 18 majorities for the other articles (two thirds, quorum of half) and remote voting counting towards the quorum.
+3. Wording of **Article 13** (independence from funders) with respect to patronage, sponsorship and public or EU grant agreement rules.
+4. **Pre-orders**: rules on advances, general terms of sale, consumer law (withdrawal right for distance selling), legal warranty, refunds if abandoned.
+5. **Tax**: commercial-tax allowance, ring-fencing or subsidiary, tax ruling for donation receipts.
+6. **Electronic voting** and remote meetings: security and proof.
+7. **Trademark**: collective mark or certification mark, and link with the trademark policy in `NOTICE.md`.
+8. Validity of the **allocation** of assets and trademark on dissolution, and of the transfer to a Swiss association.
+9. **Officers' liability** for products sold (defective-product liability, CE conformity).
+10. **Scope of the lock clause** (Article 18): validity of unanimity of all members, the double vote 12 months apart, the ratchet clause; risk from the ban on perpetual commitments (section 8).
+11. **Foundation or endowment fund** holding the trademark: form, cost, timing (section 8).
 
 ## 8. Making the principles last: what is possible and its limits
 
 Xavier Bertaux wants nobody, in the future, to be able to change the project's specification, as the project is meant to last for decades.
 
-**What the statutes provide (Articles 3, 18, 22 and 24):**
+**What the statutes provide (Articles 3, 18, 22 and 24):** locks based on rules only, as the statutes must depend on no individual (decision by Xavier Bertaux, 2026-12-05).
+
 
 * the founding principles can only be **strengthened**, never weakened (a "ratchet" clause);
 * even to strengthen them, **unanimity of all voting members** is required, at **two meetings at least 12 months apart**;
@@ -105,8 +105,8 @@ Xavier Bertaux wants nobody, in the future, to be able to change the project's s
 
 1. **An absolute ban is not guaranteed.** An association is a contract between its members. A clause forbidding any amendment forever is not guaranteed in court: if all members of a future generation wanted to change the statutes, or dissolve the association and create another, a court is unlikely to stop them. The French Civil Code also prohibits perpetual commitments (Article 1210), which could be invoked. *Not checked against specific case law: uncertainty flagged.*
 2. **The real lock is the licence.** Everything published under CERN-OHL-S or GPL stays so forever: a granted licence cannot be withdrawn for copies already distributed, and without rights assignment, changing the licence would need every contributor's consent. An association that drifted could never close the work already done; anyone could carry on the open project under another name.
-3. **The trademark is the second lock.** Whoever holds the trademark decides who may claim "EuroOpenPower compliant". Entrusting it, in time, to a more stable structure (see below) protects the name.
-4. **A foundation is more stable than an association.** Under Swiss law, a foundation's purpose can only be changed by the supervisory authority if it has become unlawful, immoral or impossible to achieve (Swiss Civil Code, Art. 86); since 1 January 2024 the founder may reserve in the deed a right to amend it, at most every ten years (Art. 86a). A foundation has no voting members: its purpose is near-unalterable. In France, a foundation or endowment fund requires an initial endowment (amount to check). **Longer-term path:** once the project has resources, create a foundation (preferably Swiss) to hold the trademark and guarantee the principles, while the association remains the contributors' community.
+2. **The trademark is the second lock.** Whoever holds the trademark decides who may claim "EuroOpenPower compliant". Entrusting it, in time, to a more stable structure (see below) protects the name.
+3. **A foundation is more stable than an association.** Under Swiss law, a foundation's purpose can only be changed by the supervisory authority if it has become unlawful, immoral or impossible to achieve (Swiss Civil Code, Art. 86); since 1 January 2024 the founder may reserve in the deed a right to amend it, at most every ten years (Art. 86a). A foundation has no voting members: its purpose is near-unalterable. In France, a foundation or endowment fund requires an initial endowment (amount to check). **Longer-term path:** once the project has resources, create a foundation (preferably Swiss) to hold the trademark and guarantee the principles, while the association remains the contributors' community.
 
 ## Sources (checked on 2026-12-05)
 

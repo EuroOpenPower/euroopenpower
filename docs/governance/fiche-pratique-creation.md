@@ -66,7 +66,7 @@ Le projet de statuts protège le cahier des charges **par les règles, pas par l
 * décisions publiques et nominatives (article 19) ;
 * code entièrement ouvert, donc audit possible par tous.
 
-**Option écartée par défaut :** réserver des sièges du comité technique ou du bureau aux ressortissants ou résidents de l'Union européenne. La nationalité (« appartenance à une nation ») et le lieu de résidence font partie des critères de discrimination interdits par l'article 225-1 du Code pénal. L'application de ces textes au choix des dirigeants d'une association n'est pas certaine, et c'est justement un point à faire trancher par un juriste avant de retenir une telle clause.
+**Option écartée (décision de Xavier Bertaux, 2026-12-05) :** réserver des sièges du comité technique ou du bureau aux ressortissants ou résidents de l'Union européenne. La nationalité (« appartenance à une nation ») et le lieu de résidence font partie des critères de discrimination interdits par l'article 225-1 du Code pénal. Xavier Bertaux a confirmé que les ingénieurs de tout pays sont bienvenus : le cahier des charges est protégé par les règles, pas par la nationalité.
 
 ## 6. Passage éventuel en Suisse
 
@@ -75,23 +75,23 @@ Une association française ne peut pas simplement « déménager » en Suisse. L
 ## 7. Points à faire relire par un juriste
 
 1. Validité d'un **refus d'adhésion** et d'une **radiation** fondés sur le non-respect des principes fondateurs (articles 8 et 10).
-2. Licéité d'une clause réservant des sièges selon la **nationalité ou la résidence** (section 5), si elle était envisagée.
-3. Majorités de l'article 18 pour les autres articles (deux tiers, quorum de la moitié) et vote à distance pour le quorum.
-4. Rédaction de l'**article 13** (indépendance face aux financeurs) au regard des règles du mécénat, du parrainage et des conventions de subvention publique ou européenne.
-5. **Pré-commandes** : régime des avances, conditions générales de vente, droit de la consommation (droit de rétractation pour la vente à distance), garantie légale, remboursement en cas d'abandon.
-6. **Fiscalité** : franchise des impôts commerciaux, sectorisation ou filiale, rescrit pour les reçus fiscaux.
-7. **Vote électronique** et assemblées à distance : sécurité et preuve.
-8. **Marque** : marque collective ou marque de certification, et lien avec la politique de marque de `NOTICE.md`.
-9. Validité de la **dévolution** de l'actif et de la marque, et du transfert vers une association suisse.
-10. **Responsabilité des dirigeants** liée aux produits vendus (responsabilité du fait des produits défectueux, conformité CE).
-11. **Portée de la clause de verrouillage** (article 18) : validité de l'unanimité de tous les membres, du double vote à 12 mois, de la clause « à cliquet » et de l'éventuel accord du fondateur ; risque lié à la prohibition des engagements perpétuels (section 8).
-12. **Fondation ou fonds de dotation** détenant la marque : forme, coût, calendrier (section 8).
+2. Majorités de l'article 18 pour les autres articles (deux tiers, quorum de la moitié) et vote à distance pour le quorum.
+3. Rédaction de l'**article 13** (indépendance face aux financeurs) au regard des règles du mécénat, du parrainage et des conventions de subvention publique ou européenne.
+4. **Pré-commandes** : régime des avances, conditions générales de vente, droit de la consommation (droit de rétractation pour la vente à distance), garantie légale, remboursement en cas d'abandon.
+5. **Fiscalité** : franchise des impôts commerciaux, sectorisation ou filiale, rescrit pour les reçus fiscaux.
+6. **Vote électronique** et assemblées à distance : sécurité et preuve.
+7. **Marque** : marque collective ou marque de certification, et lien avec la politique de marque de `NOTICE.md`.
+8. Validité de la **dévolution** de l'actif et de la marque, et du transfert vers une association suisse.
+9. **Responsabilité des dirigeants** liée aux produits vendus (responsabilité du fait des produits défectueux, conformité CE).
+10. **Portée de la clause de verrouillage** (article 18) : validité de l'unanimité de tous les membres, du double vote à 12 mois, de la clause « à cliquet » ; risque lié à la prohibition des engagements perpétuels (section 8).
+11. **Fondation ou fonds de dotation** détenant la marque : forme, coût, calendrier (section 8).
 
 ## 8. Pérennité des principes : ce qui est possible et ses limites
 
 Xavier Bertaux souhaite que personne, dans le futur, ne puisse modifier le cahier des charges du projet, qui doit durer des décennies.
 
-**Ce que les statuts prévoient (articles 3, 18, 22 et 24) :**
+**Ce que les statuts prévoient (articles 3, 18, 22 et 24) :** des verrous fondés uniquement sur des règles, car les statuts ne doivent dépendre d'aucune personne (décision de Xavier Bertaux, 2026-12-05).
+
 
 * les principes fondateurs ne peuvent être que **renforcés**, jamais affaiblis (clause « à cliquet ») ;
 * même pour les renforcer, il faut l'**unanimité de tous les membres votants**, lors de **deux assemblées séparées d'au moins 12 mois** ;
@@ -105,8 +105,8 @@ Xavier Bertaux souhaite que personne, dans le futur, ne puisse modifier le cahie
 
 1. **Une interdiction absolue n'est pas garantie.** L'association est un contrat entre ses membres. Une clause interdisant à jamais toute modification n'est pas garantie devant un juge : si tous les membres d'une génération future voulaient changer les statuts, ou dissoudre l'association et en créer une autre, il est peu probable qu'un tribunal les en empêche. Le Code civil prohibe aussi les engagements perpétuels (article 1210), ce qui pourrait être invoqué. *Non vérifié par une jurisprudence précise : incertitude signalée.*
 2. **Le vrai verrou est la licence.** Tout ce qui est publié sous CERN-OHL-S ou GPL le reste pour toujours : une licence accordée ne peut pas être retirée pour les copies déjà diffusées, et sans cession de droits, il faudrait l'accord de chaque contributeur pour changer la licence. Une association qui dériverait ne pourrait donc jamais refermer le travail déjà fait ; quiconque pourrait reprendre le projet ouvert sous un autre nom.
-3. **La marque est le deuxième verrou.** Celui qui détient la marque décide qui peut dire « conforme EuroOpenPower ». La confier, à terme, à une structure plus stable (voir ci-dessous) protège le nom.
-4. **Une fondation est plus stable qu'une association.** En droit suisse, le but d'une fondation ne peut être modifié par l'autorité de surveillance que s'il est devenu illicite, contraire aux mœurs ou impossible à atteindre (Code civil suisse, art. 86) ; depuis le 1er janvier 2024, le fondateur peut se réserver dans l'acte un droit de modification, au plus tous les dix ans (art. 86a). Une fondation n'a pas de membres qui votent : son but est quasi intangible. En France, une fondation ou un fonds de dotation exige une dotation initiale (montant à vérifier). **Piste à terme :** quand le projet aura des ressources, créer une fondation (suisse de préférence) qui détiendra la marque et garantira les principes, l'association restant la communauté des contributeurs.
+2. **La marque est le deuxième verrou.** Celui qui détient la marque décide qui peut dire « conforme EuroOpenPower ». La confier, à terme, à une structure plus stable (voir ci-dessous) protège le nom.
+3. **Une fondation est plus stable qu'une association.** En droit suisse, le but d'une fondation ne peut être modifié par l'autorité de surveillance que s'il est devenu illicite, contraire aux mœurs ou impossible à atteindre (Code civil suisse, art. 86) ; depuis le 1er janvier 2024, le fondateur peut se réserver dans l'acte un droit de modification, au plus tous les dix ans (art. 86a). Une fondation n'a pas de membres qui votent : son but est quasi intangible. En France, une fondation ou un fonds de dotation exige une dotation initiale (montant à vérifier). **Piste à terme :** quand le projet aura des ressources, créer une fondation (suisse de préférence) qui détiendra la marque et garantira les principes, l'association restant la communauté des contributeurs.
 
 ## Sources (consultées le 2026-12-05)
 
