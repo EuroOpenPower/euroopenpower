@@ -8,3 +8,4 @@
 | :-- | :-- | :-- |
 | Faisabilité du CPU OpenPOWER 8 cœurs / 8-core OpenPOWER CPU feasibility | [FR](etude-faisabilite-cpu.md) | [EN](cpu-feasibility-study.md) |
 | Architecture de la carte mère / Motherboard architecture (v0.1) | [FR](architecture-carte.md) | [EN](board-architecture.md) |
+| Licences des dépendances de Vortex / Vortex dependency licences | [FR](licences-dependances-vortex.md) | [EN](vortex-dependency-licences.md) |
