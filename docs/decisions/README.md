@@ -28,6 +28,8 @@ Selon Stephane, fondateur du projet : les dirigeants européens revendiquent l'i
 | 010 | GPU basé sur Vortex (cœurs RISC-V) pour le moment, sans extension fermée | Accepté | Stephane (@bertauxx72) | 2026-12-05 | [FR](010-gpu-vortex-riscv.md) | [EN](010-gpu-vortex-riscv-en.md) |
 | 011 | Aucun contrôleur à ROM ou firmware fermé sur la carte | Accepté | Stephane (@bertauxx72) | 2026-12-05 | [FR](011-aucun-controleur-a-firmware-ferme.md) | [EN](011-no-closed-firmware-controllers.md) |
 
+Les documents d'étude (hypothèses, non des décisions) sont dans [`docs/studies/`](../studies/README.md).
+
 ## Sujets ouverts (pas encore décidés)
 
 Ces sujets sont à l'étude. Ils deviendront des fiches quand une décision sera prise.
