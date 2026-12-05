@@ -20,6 +20,7 @@ The repository's licences are currently inconsistent: `LICENSE` is GPL v3; `NOTI
 * **Hardware** (CPU, GPU, DSP chip RTL, board schematics and layout): **CERN-OHL-S-2.0**.
 * **Firmware** (code embedded in CPU, GPU, DSP, BMC, bootloaders) and tools: **GPL-3.0-or-later**.
 * **Drivers:** under the licence required upstream (see uncertainties).
+* **Third-party Apache 2.0 components (requested by Stephane on 2026-12-05):** the Apache 2.0 licence, the original licence of the cores released by IBM and of Vortex, is kept. Files derived from A2O, A2I or Vortex keep their original copyright and Apache 2.0 notices; the project's new contributions are under CERN-OHL-S-2.0 (hardware) or GPL v3 (firmware). Texts are in `LICENSES/`: `Apache-2.0.txt` and `LicenseRef-IBM-A2-Apache-2.0-modified.txt` (IBM's modified version for A2O and A2I: patent licence extended to physical chips, ISA rights deferred to the Power ISA EULA). Attributions are in `NOTICE.md`.
 
 ## 4. Rejected Alternatives and Why
 * **CERN-OHL-P (permissive): firmly excluded by Stephane on 2026-12-05.** It would allow closed derivatives and reproduce the same problems as RISC-V (drift towards closed extensions and forks, see ADR-003).
@@ -39,5 +40,8 @@ The repository's licences are currently inconsistent: `LICENSE` is GPL v3; `NOTI
    * **Nuance:** this guarantees **compliance**, not **openness**. A compliant chip can stay closed (like IBM's commercial POWER processors), and the EULA allows custom extensions that the project forbids itself (ADR-004). Hence a double protection: OpenPOWER patents for compliance, CERN-OHL-S-2.0 for openness.
    * **Does not cover the GPU or DSP:** Vortex is Apache 2.0 and its cores execute the **RISC-V** instruction set (RV32/RV64); the OpenPOWER EULA does not apply. The DSP has no chosen base yet. For these two chips, only the project's licence protects openness.
    * To re-read in the current official EULA (the version consulted is the 2020 final draft): https://openpower.foundation/blog/final-draft-of-the-power-isa-eula-released/
-4. **Apache 2.0 + CERN-OHL-S-2.0 combination** stated in `NOTICE.md` for A2O and Vortex: to be confirmed legally.
+4. **Apache 2.0 compatibility (preliminary reading, to be confirmed legally):**
+   * **With GPL v3: one-way compatible.** According to the Free Software Foundation, Apache 2.0 code can be included in a whole distributed under GPL v3, but GPL v3 code cannot be redistributed under Apache 2.0. Apache 2.0 is, however, **incompatible with GPL v2 only**: this matters for Linux kernel drivers (point 2).
+   * **With CERN-OHL-S-2.0:** the combination stated in `NOTICE.md` ("Apache-2.0 AND CERN-OHL-S-2.0") assumes original parts stay under Apache 2.0 with their notices, and the derived whole is distributed under CERN-OHL-S-2.0. No official compatibility statement between these two licences was found: to be confirmed.
+   * **IBM's modified version (A2O, A2I):** it adds terms to Apache 2.0 (patents extended to chips, ISA rights excluded in favour of the Power ISA EULA). Its compatibility with GPL v3 and CERN-OHL-S-2.0 is not established by the analyses published for standard Apache 2.0: to be checked first, since the CPU derives from A2O.
 5. **Legal advice** recommended before accepting this ADR.
