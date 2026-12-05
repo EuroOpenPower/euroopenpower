@@ -32,6 +32,8 @@ auto-sync = true
 
 **Applied to Vortex (2026-12-05):** under the same rule, Xavier Bertaux created the fork https://github.com/EuroOpenPower/vortex (Apache 2.0 licence, GPU per ADR-010). It is declared in `fusesoc.conf` (`vortex` library), pinned to commit `672886f404654667195e55a7cc36a362dd925ff7`.
 
+**Applied to A2O (2026-12-05):** Xavier Bertaux created the fork https://github.com/EuroOpenPower/a2o (IBM-modified Apache 2.0 licence). It is declared in `fusesoc.conf` (`a2o` library), pinned to commit `d8d9fb6a9967ee51398db03f10dea8f6fbd662be`. A2O is a **reference** for the future out-of-order core; it is **not** an active core of the project (ADR-012).
+
 ## 4. Rejected alternatives and why
 * **Option B (copy):** it bloats the repository and cuts the link with Microwatt's history. Changes become hard to send back upstream.
 * **Option C (back to SHA-1):** it requires rewriting the whole history and every merged PR. It also drops SHA-256, which is more collision-resistant than SHA-1.

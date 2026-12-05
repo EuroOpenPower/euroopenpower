@@ -32,6 +32,8 @@ La commande `fusesoc library update` récupère le fork au commit indiqué dans 
 
 **Application à Vortex (2026-12-05) :** sur la même règle, Xavier Bertaux a créé le fork https://github.com/EuroOpenPower/vortex (licence Apache 2.0, GPU selon ADR-010). Il est déclaré dans `fusesoc.conf` (bibliothèque `vortex`), figé sur le commit `672886f404654667195e55a7cc36a362dd925ff7`.
 
+**Application à A2O (2026-12-05) :** Xavier Bertaux a créé le fork https://github.com/EuroOpenPower/a2o (licence Apache 2.0 modifiée par IBM). Il est déclaré dans `fusesoc.conf` (bibliothèque `a2o`), figé sur le commit `d8d9fb6a9967ee51398db03f10dea8f6fbd662be`. A2O sert de **référence** pour le futur cœur dans le désordre ; ce n'est **pas** un cœur actif du projet (ADR-012).
+
 ## 4. Alternatives écartées et pourquoi
 * **Option B (copie) :** elle alourdit le dépôt et coupe le lien avec l'historique de Microwatt. Les modifications deviennent difficiles à renvoyer au projet d'origine.
 * **Option C (repasser en SHA-1) :** elle impose de réécrire tout l'historique et toutes les PR déjà fusionnées. Elle abandonne aussi SHA-256, plus robuste que SHA-1 face aux collisions.
