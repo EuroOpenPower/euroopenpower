@@ -16,7 +16,8 @@ Today's PCs offer many expansion ports (PCIe slots, general-purpose M.2 slots, p
 ## 3. Decision
 **Option B.**
 * No general-purpose expansion slot (no PCIe slot for off-the-shelf cards). The board's functions (GPU, DSP, audio, networking, I/O) are soldered and known in advance.
-* **Current exception:** M.2 slots reserved for NVMe SSDs, already allowed by ADR-011.
+* **What the rule targets:** PCI/PCIe expansion slots, usually numerous on PC motherboards.
+* **Outside this rule (clarified by Xavier Bertaux on 2026-12-05):** USB, DisplayPort and Ethernet ports, and M.2 Wi-Fi. M.2 slots for NVMe SSDs remain allowed (ADR-011).
 * The SOM connector (ADR-002) is not an expansion port: it holds the project's own CPU module (FPGA, then ASIC), not a third-party card.
 
 ## 4. Rejected alternatives and why
@@ -28,5 +29,4 @@ Today's PCs offer many expansion ports (PCIe slots, general-purpose M.2 slots, p
 * **To update:** the study `docs/studies/board-architecture.md` mentions a PCIe "expansion slot" for off-the-shelf peripherals; this ADR rules it out (study corrected along with this ADR).
 
 ## 6. Uncertainties / to verify
-* **External ports (USB, DisplayPort, Ethernet):** they connect standard peripherals, not internal cards. This ADR does not limit them; that reading is to be confirmed by Xavier Bertaux.
-* **Wi-Fi:** if Wi-Fi uses an M.2 module (see the board study), that connector would be a second kind of M.2 port. The free-firmware option (chip soldered on the board) avoids the question.
+* The Wi-Fi choice itself (M.2 module or soldered free-firmware chip) remains subject to ADR-011 and is an open topic; this ADR does not forbid it.
