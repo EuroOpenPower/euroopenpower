@@ -94,6 +94,23 @@ git -C fusesoc_libraries/vortex submodule update --init --recursive
 
 `fusesoc_libraries/` is ignored by Git. Licences of these dependencies: [`NOTICE.md`](NOTICE.md) and [`docs/studies/vortex-dependency-licences.md`](docs/studies/vortex-dependency-licences.md). To change a pinned version, edit `sync-version` in `fusesoc.conf` through a pull request.
 
+### Windows
+
+**Recommended: WSL2 with Ubuntu.** The whole toolchain (FuseSoC, GHDL, Verilator, Yosys, cocotb) is designed for Linux. In PowerShell (as administrator): `wsl --install -d Ubuntu`, restart, open "Ubuntu", then follow the steps above unchanged (`sudo apt install git python3-venv` first if needed). Work inside the Linux file system (`~/`), not under `/mnt/c/`, which is much slower.
+
+**Without WSL (FuseSoC only):** install Python from [python.org](https://www.python.org/downloads/windows/) and tick "Add python.exe to PATH", and install a recent [Git for Windows](https://git-scm.com/download/win). Then, in PowerShell:
+
+```powershell
+git clone https://github.com/EuroOpenPower/euroopenpower.git
+cd euroopenpower
+py -m venv .venv
+.venv\Scripts\Activate.ps1      # if refused: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+py -m pip install fusesoc
+fusesoc library update
+```
+
+The Git Bash (MinGW64) shell also works. These Windows steps have not been tested by the project yet; please report any problem.
+
 ## License
 * **Hardware** (chip RTL, schematics, PCB): **CERN-OHL-S-2.0**. The permissive CERN-OHL-P is excluded.
 * **Firmware, bootloaders and tools**: **GPL-3.0-or-later**. Linux kernel drivers: GPL-2.0 as required upstream; Mesa drivers: MIT.
