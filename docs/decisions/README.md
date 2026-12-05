@@ -31,6 +31,7 @@ Selon Xavier Bertaux, fondateur du projet : les dirigeants européens revendique
 | 013 | Forks de Microwatt et de Vortex dans l'organisation, intégrés comme dépendances FuseSoC (dépôt en SHA-256 pour la sécurité, donc pas de sous-module SHA-1) | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](013-microwatt-fork-dependance-fusesoc.md) | [EN](013-microwatt-fork-fusesoc-dependency-en.md) |
 | 014 | Pas de multitude de ports d'extension, plateforme matérielle fixe (vise les slots PCI/PCIe ; USB, DisplayPort, Ethernet, M.2 SSD et Wi-Fi hors règle) | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](014-peu-de-ports-extension.md) | [EN](014-few-expansion-ports-en.md) |
 | 015 | Tout composant fermé toléré doit avoir un pilote intégré au noyau Linux officiel (compatibilité avec les distributions) | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](015-composants-fermes-pilote-linux-integre.md) | [EN](015-closed-components-mainline-linux-driver-en.md) |
+| 016 | API du GPU : normes ouvertes OpenCL et Vulkan, CUDA en compatibilité optionnelle | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](016-api-gpu-normes-ouvertes.md) | [EN](016-gpu-apis-open-standards-en.md) |
 
 Les documents d'étude (hypothèses, non des décisions) sont dans [`docs/studies/`](../studies/README.md).
 
