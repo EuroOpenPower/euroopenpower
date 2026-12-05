@@ -12,7 +12,7 @@
 - **Matériel graphique : présent en RTL.** Rastériseur, unité de texture, fusion de sortie (profondeur, stencil, mélange) et unité de lancer de rayons, testés en simulation RTL.
 - **Pour notre carte (Linux ppc64le), tout reste à faire côté intégration :** toute la pile est construite et testée sur x86_64 uniquement, il n'existe aucun pilote noyau Linux (DRM), aucun contrôleur d'affichage, et le pilote Mesa n'est pas intégré à Mesa officiel.
 
-Réponse à Xavier : Vortex n'est pas compatible OpenGL aujourd'hui. La cible est OpenGL complet (bureau) et Vulkan, pas OpenGL ES. La voie la plus courte vers OpenGL complet serait **Zink** (OpenGL au-dessus de Vulkan, déjà dans Mesa), une fois le pilote Vulkan solide : un seul pilote à maintenir. Ceci est une déduction, non testée.
+Réponse à Xavier : Vortex n'est pas compatible OpenGL aujourd'hui. La cible est OpenGL complet (bureau) et Vulkan, pas OpenGL ES. Pour démarrer : **Zink** (OpenGL au-dessus de Vulkan, déjà dans Mesa), une fois le pilote Vulkan solide, avec un seul pilote à maintenir. À terme : un vrai pilote OpenGL 4.6 natif, quand la puce aura évolué (orientation de Xavier). Ceci est une déduction, non testée.
 
 ## Périmètre et méthode
 
@@ -83,7 +83,8 @@ Points importants pour les ingénieurs :
   1. **Zink** : le pilote OpenGL de Mesa qui fonctionne au-dessus de n'importe quel pilote Vulkan. C'est la voie la moins coûteuse, mais elle dépend de la qualité du pilote Vulkan.
   2. **Brancher vortexpipe sur l'interface OpenGL de Mesa** : vortexpipe étant un pilote Gallium, c'est théoriquement possible, mais rien n'est construit ni testé.
 - **Cible du projet :** OpenGL **complet** (OpenGL de bureau, version 4.x) et Vulkan. OpenGL ES n'est pas une cible prioritaire (préférence de Xavier Bertaux, 2026-12-05) : il sert surtout aux téléphones et aux GPU intégrés ARM. Zink fournit d'ailleurs OpenGL ES en plus, sans travail supplémentaire [X].
-- Recommandation [X] : viser Zink, pour ne maintenir qu'un seul pilote (Vulkan) et obtenir OpenGL complet par-dessus, comme le font d'autres GPU récents. Le niveau d'OpenGL atteint par Zink dépend des fonctions Vulkan que le pilote fournit.
+- **Orientation de Xavier Bertaux (2026-12-05) :** **Zink pour démarrer**, puis, à terme, un **vrai pilote OpenGL 4.6 natif** quand la puce GPU aura évolué. Zink donne OpenGL rapidement avec un seul pilote (Vulkan) ; le pilote natif viendra quand le matériel justifiera ce second chantier.
+- Le niveau d'OpenGL atteint par Zink dépend des fonctions Vulkan que le pilote fournit [X].
 
 ## 4. OpenCL, HIP et CUDA
 
@@ -121,6 +122,7 @@ Par ordre logique ; aucun n'est encore décidé.
 | G7 | Spécifier le pilote DRM Linux de Vortex et le backend runtime associé | Noyau Linux, DRM | Interface puce (G9) |
 | G8 | Concevoir le contrôleur d'affichage (balayage VRAM, DisplayPort) et son pilote KMS | RTL, DisplayPort, DRM/KMS | memory-map |
 | G9 | Pont AXI (Vortex) vers TileLink (VRAM) et lien CPU–GPU ; tests cocotb/Verilator | RTL, vérification | memory-map |
+| G10 | À terme : pilote OpenGL 4.6 natif dans Mesa (Gallium), quand la puce GPU aura évolué (orientation de Xavier Bertaux) | Mesa, OpenGL, compilateurs | G5, G6, puce GPU évoluée |
 
 ## 7. Points incertains
 
