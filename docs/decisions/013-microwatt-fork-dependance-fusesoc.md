@@ -34,6 +34,8 @@ La commande `fusesoc library update` récupère le fork au commit indiqué dans 
 
 **Application à A2O (2026-12-05) :** Xavier Bertaux a créé le fork https://github.com/EuroOpenPower/a2o (licence Apache 2.0 modifiée par IBM). Il est déclaré dans `fusesoc.conf` (bibliothèque `a2o`), figé sur le commit `d8d9fb6a9967ee51398db03f10dea8f6fbd662be`. A2O sert de **référence** pour le futur cœur dans le désordre ; ce n'est **pas** un cœur actif du projet (ADR-012).
 
+**Application à PULPissimo (2026-12-05) :** fork https://github.com/EuroOpenPower/pulpissimo (Solderpad 0.51, DSP selon ADR-017), bibliothèque `pulpissimo` figée sur `bfc3d9a1ef72443464509a22d948f0a6f5b65b4c`. **Exception de fait :** ses propres dépendances sont gérées par l'outil Bender (`Bender.lock`), pas par FuseSoC. Elles restent figées sur des commits précis, ce qui respecte l'esprit de cette fiche, mais elles sont récupérées directement depuis les dépôts de pulp-platform, pas depuis des forks du projet.
+
 ## 4. Alternatives écartées et pourquoi
 * **Option B (copie) :** elle alourdit le dépôt et coupe le lien avec l'historique de Microwatt. Les modifications deviennent difficiles à renvoyer au projet d'origine.
 * **Option C (repasser en SHA-1) :** elle impose de réécrire tout l'historique et toutes les PR déjà fusionnées. Elle abandonne aussi SHA-256, plus robuste que SHA-1 face aux collisions.

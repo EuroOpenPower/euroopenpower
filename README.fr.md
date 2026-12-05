@@ -65,7 +65,7 @@ Nous cherchons des bénévoles : pourquoi ce projet, quels profils et quels bons
 
 ## Démarrer
 
-Un seul clone suffit : les cœurs externes (Microwatt, Vortex, A2O) ne sont pas des sous-modules Git mais des bibliothèques [FuseSoC](https://github.com/olofk/fusesoc), récupérées aux commits figés dans [`fusesoc.conf`](fusesoc.conf) (voir ADR-013).
+Un seul clone suffit : les cœurs externes (Microwatt, Vortex, A2O, PULPissimo) ne sont pas des sous-modules Git mais des bibliothèques [FuseSoC](https://github.com/olofk/fusesoc), récupérées aux commits figés dans [`fusesoc.conf`](fusesoc.conf) (voir ADR-013).
 
 ```sh
 # 1. Cloner ce dépôt (il utilise SHA-256 : prendre un Git récent, testé avec la 2.43)
@@ -76,7 +76,7 @@ cd euroopenpower
 python3 -m venv .venv && . .venv/bin/activate
 pip install fusesoc
 
-# 3. Récupérer les cœurs figés dans fusesoc_libraries/ (depuis la racine du dépôt)
+# 3. Récupérer les cœurs figés (Microwatt, Vortex, A2O, PULPissimo) dans fusesoc_libraries/ (depuis la racine du dépôt)
 fusesoc library update
 
 # 4. Facultatif : dépendances propres à Vortex (FPU, simulateurs), seulement pour construire ou simuler Vortex

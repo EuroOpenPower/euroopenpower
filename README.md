@@ -74,7 +74,7 @@ We are looking for volunteers: why the project exists, who we need and good firs
 
 ## Getting Started
 
-A single clone is enough: the external cores (Microwatt, Vortex, A2O) are not Git submodules but [FuseSoC](https://github.com/olofk/fusesoc) libraries, fetched at the commits pinned in [`fusesoc.conf`](fusesoc.conf) (see ADR-013).
+A single clone is enough: the external cores (Microwatt, Vortex, A2O, PULPissimo) are not Git submodules but [FuseSoC](https://github.com/olofk/fusesoc) libraries, fetched at the commits pinned in [`fusesoc.conf`](fusesoc.conf) (see ADR-013).
 
 ```sh
 # 1. Clone this repository (it uses SHA-256: use a recent Git, tested with 2.43)
@@ -85,7 +85,7 @@ cd euroopenpower
 python3 -m venv .venv && . .venv/bin/activate
 pip install fusesoc
 
-# 3. Fetch the pinned cores into fusesoc_libraries/ (run from the repository root)
+# 3. Fetch the pinned cores (Microwatt, Vortex, A2O, PULPissimo) into fusesoc_libraries/ (run from the repository root)
 fusesoc library update
 
 # 4. Optional: Vortex's own dependencies (FPU, simulators), only needed to build or simulate Vortex
