@@ -74,8 +74,8 @@ Pas besoin d'être expert de tout. Une après-midi par mois compte.
 #### Par où commencer
 
 1. Lire le [README](https://github.com/EuroOpenPower/euroopenpower) et le [registre des décisions](https://github.com/EuroOpenPower/euroopenpower/tree/main/docs/decisions).
-2. Choisir un chantier dans la liste ci-dessous, ou proposer le vôtre.
-3. Ouvrir une *issue* sur GitHub pour dire ce que vous prenez, ou une *pull request*. Pour changer une décision, proposer une fiche ADR.
+2. Choisir un chantier parmi les [issues « good first issue »](https://github.com/EuroOpenPower/euroopenpower/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) et le signaler en commentant l'issue, ou proposer le vôtre avec le modèle « Proposer un chantier ».
+3. Ouvrir une *pull request* quand le travail est prêt. Pour changer une décision, proposer une fiche ADR.
 
 Dépôt : **https://github.com/EuroOpenPower/euroopenpower**
 
@@ -83,28 +83,28 @@ Dépôt : **https://github.com/EuroOpenPower/euroopenpower**
 
 ## 2. Bons premiers chantiers
 
-Tirés des études du dépôt. Aucun n'est encore commencé. Chaque chantier tient en quelques semaines de travail bénévole et produit un résultat publiable, même négatif.
+Tirés des études du dépôt. Aucun n'est encore commencé. Chaque chantier a son *issue* GitHub bilingue (objectif, premiers pas, critère de fin) : cliquer sur son numéro, ou voir [toutes les issues « good first issue »](https://github.com/EuroOpenPower/euroopenpower/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Chaque chantier tient en quelques semaines de travail bénévole et produit un résultat publiable, même négatif.
 
 | # | Chantier | Compétences | Source |
 | :-- | :-- | :-- | :-- |
-| 1 | Synthétiser Microwatt sur le PDK ouvert IHP SG13G2 (130 nm) et publier surface et fréquence mesurées. C'est la première action concrète et gratuite recommandée par l'étude des filières. | ASIC, LibreLane / OpenROAD | [Filières de gravure](../studies/filieres-gravure.md) |
-| 2 | Faire tourner Microwatt multi-cœur sur une carte Lattice ECP5 avec la chaîne ouverte (Yosys, nextpnr) depuis notre fork FuseSoC, démarrer Linux, documenter pas à pas. | FPGA, VHDL | [ADR-012](../decisions/012-microwatt-base-cpu.md), [ADR-013](../decisions/013-microwatt-fork-dependance-fusesoc.md) |
-| 3 | Inventaire des écarts entre Microwatt (ISA 3.0) et l'ISA 3.1 : sous-ensemble SFFS d'abord, puis sous-ensemble « Linux » avec VMX/VSX. | Architecture Power | [Faisabilité CPU](../studies/etude-faisabilite-cpu.md) |
-| 4 | Mettre en place l'infrastructure de tests cocotb / Verilator dans `sim/` et l'intégration continue GitHub. | Vérification, CI | `sim/` (vide aujourd'hui) |
-| 5 | Reproduire la CI de Vortex sous SimX (Vulkan, OpenCL, tests graphiques) et publier les résultats. | Linux, CI | [Support graphique Vortex](../studies/support-graphique-vortex.md), G1 |
-| 6 | Obtenir un commit public et reproductible du fork Mesa de Vortex, le forker dans l'organisation et l'épingler. | Git, Mesa | idem, G3 |
-| 7 | Passer le CTS Vulkan et le CTS OpenCL sous SimX ; publier la liste des échecs. | Vulkan, OpenCL | idem, G4 |
-| 8 | Compiler la pile Vortex (LLVM, Mesa/vortexpipe, PoCL, runtime) pour `powerpc64le-linux-gnu` et lancer SimX sur un hôte ppc64le (QEMU ou machine POWER). | Chaînes de compilation | idem, G2 |
-| 9 | Essayer Zink au-dessus de vortexpipe pour l'OpenGL de bureau ; mesurer la version atteinte. | Mesa, OpenGL | idem, G6 |
-| 10 | Spécifier le pilote DRM Linux de Vortex et le contrôleur d'affichage (balayage VRAM, DisplayPort, KMS). | Noyau, DRM/KMS | idem, G7-G8 |
-| 11 | Pont AXI (Vortex) vers TileLink (VRAM) avec ses tests, conforme à `docs/memory-map.md`. | RTL, vérification | idem, G9 |
-| 12 | Spécifier l'IOMMU à tables TCE (modèle POWER, déjà géré par Linux ppc64). | RTL, noyau | [Architecture carte](../studies/architecture-carte.md), ADR-015 |
-| 13 | Évaluer le Wi-Fi à firmware libre : AR9271 (open-ath9k-htc-firmware) et AR7010 + AR9280/AR9287 ; mesurer débit et état des pilotes. | Linux, réseau | [Registre, sujets ouverts](../decisions/README.md) |
-| 14 | Recenser les contrôleurs hôte USB 2.0 (EHCI) ouverts, ou estimer l'effort pour en écrire un. | RTL, USB | [Architecture carte](../studies/architecture-carte.md) |
-| 15 | Schéma KiCad de référence de la chaîne audio (DAC 8 canaux TI PCM1690 en TDM, trois jacks). | PCB, audio | idem |
-| 16 | Étude d'un DSP audio ouvert compatible DSP56300 en salle blanche (*clean-room*) : faisabilité, points juridiques. | DSP, juridique | idem |
-| 17 | Évaluer la chaîne de démarrage skiboot + petitboot sur Microwatt. | Firmware | [Déclinaison serveur](../studies/declinaison-serveur.md) |
-| 18 | Relire et traduire la documentation ; préparer les statuts de l'association ; compléter `NOTICE.md`. | Rédaction, juridique | `NOTICE.md` |
+| [1](https://github.com/EuroOpenPower/euroopenpower/issues/23) | Synthétiser Microwatt sur le PDK ouvert IHP SG13G2 (130 nm) et publier surface et fréquence mesurées. C'est la première action concrète et gratuite recommandée par l'étude des filières. | ASIC, LibreLane / OpenROAD | [Filières de gravure](../studies/filieres-gravure.md) |
+| [2](https://github.com/EuroOpenPower/euroopenpower/issues/24) | Faire tourner Microwatt (un cœur, l'étude CPU estime qu'un ECP5 n'en accueille qu'un) sur une carte Lattice ECP5 avec la chaîne ouverte (Yosys, nextpnr) depuis notre fork FuseSoC, démarrer Linux, documenter pas à pas. | FPGA, VHDL | [ADR-012](../decisions/012-microwatt-base-cpu.md), [ADR-013](../decisions/013-microwatt-fork-dependance-fusesoc.md) |
+| [3](https://github.com/EuroOpenPower/euroopenpower/issues/25) | Inventaire des écarts entre Microwatt (ISA 3.0) et l'ISA 3.1 : sous-ensemble SFFS d'abord, puis sous-ensemble « Linux » avec VMX/VSX. | Architecture Power | [Faisabilité CPU](../studies/etude-faisabilite-cpu.md) |
+| [4](https://github.com/EuroOpenPower/euroopenpower/issues/26) | Mettre en place l'infrastructure de tests cocotb / Verilator dans `sim/` et l'intégration continue GitHub. | Vérification, CI | `sim/` (vide aujourd'hui) |
+| [5](https://github.com/EuroOpenPower/euroopenpower/issues/27) | Reproduire la CI de Vortex sous SimX (Vulkan, OpenCL, tests graphiques) et publier les résultats. | Linux, CI | [Support graphique Vortex](../studies/support-graphique-vortex.md), G1 |
+| [6](https://github.com/EuroOpenPower/euroopenpower/issues/28) | Obtenir un commit public et reproductible du fork Mesa de Vortex, le forker dans l'organisation et l'épingler. | Git, Mesa | idem, G3 |
+| [7](https://github.com/EuroOpenPower/euroopenpower/issues/29) | Passer le CTS Vulkan et le CTS OpenCL sous SimX ; publier la liste des échecs. | Vulkan, OpenCL | idem, G4 |
+| [8](https://github.com/EuroOpenPower/euroopenpower/issues/30) | Compiler la pile Vortex (LLVM, Mesa/vortexpipe, PoCL, runtime) pour `powerpc64le-linux-gnu` et lancer SimX sur un hôte ppc64le (QEMU ou machine POWER). | Chaînes de compilation | idem, G2 |
+| [9](https://github.com/EuroOpenPower/euroopenpower/issues/31) | Essayer Zink au-dessus de vortexpipe pour l'OpenGL de bureau ; mesurer la version atteinte. | Mesa, OpenGL | idem, G6 |
+| [10](https://github.com/EuroOpenPower/euroopenpower/issues/32) | Spécifier le pilote DRM Linux de Vortex et le contrôleur d'affichage (balayage VRAM, DisplayPort, KMS). | Noyau, DRM/KMS | idem, G7-G8 |
+| [11](https://github.com/EuroOpenPower/euroopenpower/issues/33) | Pont AXI (Vortex) vers TileLink (VRAM) avec ses tests, conforme à `docs/memory-map.md`. | RTL, vérification | idem, G9 |
+| [12](https://github.com/EuroOpenPower/euroopenpower/issues/34) | Spécifier l'IOMMU à tables TCE (modèle POWER, déjà géré par Linux ppc64). | RTL, noyau | [Architecture carte](../studies/architecture-carte.md), ADR-015 |
+| [13](https://github.com/EuroOpenPower/euroopenpower/issues/35) | Évaluer le Wi-Fi à firmware libre : AR9271 (open-ath9k-htc-firmware) et AR7010 + AR9280/AR9287 ; mesurer débit et état des pilotes. | Linux, réseau | [Registre, sujets ouverts](../decisions/README.md) |
+| [14](https://github.com/EuroOpenPower/euroopenpower/issues/36) | Recenser les contrôleurs hôte USB 2.0 (EHCI) ouverts, ou estimer l'effort pour en écrire un. | RTL, USB | [Architecture carte](../studies/architecture-carte.md) |
+| [15](https://github.com/EuroOpenPower/euroopenpower/issues/37) | Schéma KiCad de référence de la chaîne audio (DAC 8 canaux TI PCM1690 en TDM, trois jacks). | PCB, audio | idem |
+| [16](https://github.com/EuroOpenPower/euroopenpower/issues/38) | Étude d'un DSP audio ouvert compatible DSP56300 en salle blanche (*clean-room*) : faisabilité, points juridiques. | DSP, juridique | idem |
+| [17](https://github.com/EuroOpenPower/euroopenpower/issues/39) | Évaluer la chaîne de démarrage skiboot + petitboot sur Microwatt. | Firmware | [Déclinaison serveur](../studies/declinaison-serveur.md) |
+| [18](https://github.com/EuroOpenPower/euroopenpower/issues/40) | Relire et traduire la documentation ; préparer les statuts de l'association ; compléter `NOTICE.md`. | Rédaction, juridique | `NOTICE.md` |
 
 ---
 
@@ -124,7 +124,7 @@ Pourquoi OpenPOWER : nous voulons une norme commune ouverte et libre de droits, 
 
 État honnête : rien n'est fabriqué. Nous avons 16 décisions d'architecture documentées, des études de faisabilité (CPU, filières de gravure, déclinaison serveur) et nos forks de Microwatt et A2O épinglés par FuseSoC. Pas de délai promis.
 
-Nous cherchons en particulier des personnes qui connaissent Microwatt, l'ISA 3.1 (compliancy subsets, VMX/VSX), skiboot/petitboot et la conception physique. Bons premiers chantiers : synthèse de Microwatt sur le PDK IHP SG13G2, Microwatt multi-cœur sur ECP5, inventaire des écarts ISA 3.0 → 3.1.
+Nous cherchons en particulier des personnes qui connaissent Microwatt, l'ISA 3.1 (compliancy subsets, VMX/VSX), skiboot/petitboot et la conception physique. Bons premiers chantiers : synthèse de Microwatt sur le PDK IHP SG13G2, Microwatt sur ECP5 avec la chaîne ouverte, inventaire des écarts ISA 3.0 → 3.1.
 
 Dépôt : https://github.com/EuroOpenPower/euroopenpower
 Toute critique de nos choix est bienvenue, surtout si nous avons mal compris quelque chose sur l'ISA.
@@ -141,7 +141,7 @@ EuroOpenPower a choisi Microwatt comme base du CPU de sa première puce (ADR-012
 
 Nous avons des questions pratiques et des chantiers ouverts :
 * synthétiser Microwatt sur IHP SG13G2 et publier surface et fréquence ;
-* faire tourner Microwatt multi-cœur sur ECP5 avec Yosys/nextpnr et documenter ;
+* faire tourner Microwatt sur ECP5 avec Yosys/nextpnr (un cœur), puis le multi-cœur sur un grand FPGA, et documenter ;
 * infrastructure de tests cocotb/Verilator ;
 * réutiliser LiteX/LiteEth/LitePCIe pour l'Ethernet, le DMA et les E/S.
 
@@ -192,7 +192,7 @@ Lire les règles de chaque sous-forum avant de publier (voir [README](README.md)
 **Titre commun :** Nous lançons EuroOpenPower, un ordinateur entièrement ouvert (CPU OpenPOWER, GPU Vortex, DSP audio) ; contributeurs bénévoles recherchés
 
 **Accroches :**
-* **r/FPGA** : « Notre première étape concrète est Microwatt multi-cœur sur ECP5 avec la chaîne ouverte, puis le GPU Vortex sur FPGA. »
+* **r/FPGA** : « Notre première étape concrète est Microwatt sur ECP5 avec la chaîne ouverte, puis le GPU Vortex sur FPGA. »
 * **r/RISCV** : « RISC-V est au cœur de notre GPU (Vortex) et de notre puce d'E/S (VexRiscv). Pour le CPU principal nous avons choisi OpenPOWER ; voici pourquoi, et nous aimerions votre avis. »
 * **r/hardware** : « Un projet bénévole qui veut construire, à long terme, un GPU grand public ouvert, alors que les grands fabricants se tournent vers l'IA. »
 * **r/opensource**, **r/linux_hardware** : « Aucun blob, aucun microcontrôleur à firmware fermé : tout est publié sous CERN-OHL-S et GPL. »
@@ -210,7 +210,7 @@ Lire les règles de chaque sous-forum avant de publier (voir [README](README.md)
 >
 > **État, honnêtement** : rien n'est fabriqué. Décisions et études de faisabilité rédigées (FR/EN) ; pas encore de RTL maison. Pas de délai. Financement plus tard par pré-commandes (carte FPGA d'abord).
 >
-> **Bons premiers chantiers** : Microwatt sur le PDK ouvert IHP 130 nm ; Microwatt multi-cœur sur ECP5 ; CI cocotb/Verilator ; CI de Vortex et CTS Vulkan sous SimX ; Wi-Fi à firmware libre (AR9271).
+> **Bons premiers chantiers** : Microwatt sur le PDK ouvert IHP 130 nm ; Microwatt sur ECP5 ; CI cocotb/Verilator ; CI de Vortex et CTS Vulkan sous SimX ; Wi-Fi à firmware libre (AR9271).
 >
 > https://github.com/EuroOpenPower/euroopenpower
 
