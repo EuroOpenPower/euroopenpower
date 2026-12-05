@@ -16,7 +16,8 @@ Les PC actuels offrent de nombreux ports d'extension (emplacements PCIe, M.2 pol
 ## 3. Décision retenue
 **Option B.**
 * Pas d'emplacement d'extension généraliste (pas de slot PCIe pour cartes du commerce). Les fonctions de la carte (GPU, DSP, audio, réseau, E/S) sont soudées et connues à l'avance.
-* **Exception actuelle :** les emplacements M.2 réservés aux SSD NVMe, déjà admis par ADR-011.
+* **Ce que vise la règle :** les ports d'extension PCI/PCIe, généralement nombreux sur les cartes mères de PC.
+* **Hors de cette règle (précisé par Xavier Bertaux le 2026-12-05) :** les ports USB, DisplayPort et Ethernet, ainsi que le Wi-Fi en M.2. Les emplacements M.2 pour SSD NVMe restent admis (ADR-011).
 * Le connecteur du SOM (ADR-002) n'est pas un port d'extension : il reçoit le module CPU du projet lui-même (FPGA puis ASIC), pas une carte tierce.
 
 ## 4. Alternatives écartées et pourquoi
@@ -28,5 +29,4 @@ Les PC actuels offrent de nombreux ports d'extension (emplacements PCIe, M.2 pol
 * **À mettre à jour :** l'étude `docs/studies/architecture-carte.md` mentionne un « slot d'extension » PCIe pour les périphériques du commerce  ; il est écarté par cette fiche (étude corrigée avec cette fiche).
 
 ## 6. Points incertains / à vérifier
-* **Ports externes (USB, DisplayPort, Ethernet) :** ils relient des périphériques standard, pas des cartes internes. Cette fiche ne les limite pas ; l'interprétation reste à confirmer par Xavier Bertaux.
-* **Wi-Fi :** si le Wi-Fi passe par un module M.2 (voir l'étude carte), ce connecteur serait un deuxième type de port M.2. La solution à firmware libre (puce soudée sur la carte) évite la question.
+* Le choix du Wi-Fi lui-même (module M.2 ou puce à firmware libre soudée) reste soumis à ADR-011 et fait l'objet d'un sujet ouvert ; cette fiche ne l'interdit pas.
