@@ -11,3 +11,4 @@
 | Schéma d'intégration simplifié de la carte / Simplified board integration diagram | [FR](schema-integration.md) | [EN](integration-diagram.md) |
 | Support graphique et calcul de Vortex / Vortex graphics and compute support | [FR](support-graphique-vortex.md) | [EN](vortex-graphics-support.md) |
 | Licences des dépendances de Vortex / Vortex dependency licences | [FR](licences-dependances-vortex.md) | [EN](vortex-dependency-licences.md) |
+| Filières de gravure (Europe et Taïwan) / Foundry options (Europe and Taiwan) | [FR](filieres-gravure.md) | [EN](foundry-options.md) |
