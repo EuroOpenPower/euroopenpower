@@ -35,7 +35,7 @@ Ces sujets sont à l'étude. Ils deviendront des fiches quand une décision sera
 * **Lien physique CPU ↔ GPU / DSP :** voir ADR-006 (PCIe évoqué, non validé).
 * **Plage de registres du MAC Ethernet** dans `docs/memory-map.md` : voir ADR-007.
 * **Structure juridique et gouvernance :** piste de Stephane (2026-12-04) : créer une association loi 1901 à but non lucratif en France, puis, si le projet grandit, passer sur un statut équivalent en Suisse pour garder une indépendance géopolitique. **C'est la piste privilégiée à ce jour**, le passage en Suisse étant visé si le projet fédère beaucoup de contributeurs. Freins identifiés côté Suisse : création très réglementée et coûteuse, gestion de trésorerie plus stricte même sans but lucratif, ce qui impose un comptable confirmé et un compte bancaire en Suisse. `NOTICE.md` porte encore le texte provisoire « [Nom de votre Association / Fondation] ».
-* **Licences à harmoniser :** proposition en cours dans ADR-009 (statut « Proposé »). `LICENSE`, `NOTICE.md` et `README.md` seront mis en cohérence une fois la fiche acceptée.
+* **Licences à harmoniser :** proposition en cours dans ADR-009 (statut « Proposé »). La CERN-OHL-P (permissive) est déjà exclue par Stephane ; la mention erronée de `README.md` a été corrigée. `LICENSE`, `NOTICE.md` et `README.md` seront mis en cohérence une fois la fiche acceptée.
 * **Cœur CPU de départ :** ADR-001 retient IBM A2O ; l'étude CPU compare aussi Microwatt. Une remise en cause passerait par une nouvelle fiche.
 
 ## Comment proposer une décision

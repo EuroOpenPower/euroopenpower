@@ -2,7 +2,7 @@
 
 * **Date:** 2026-12-05
 * **Status:** Proposed
-* **Decided by:** not decided yet; direction proposed by Stephane (@bertauxx72)
+* **Decided by:** not decided yet; direction proposed by Stephane (@bertauxx72). Excluding CERN-OHL-P is decided by Stephane (2026-12-05).
 * **Written by:** Claude (AI assistant), at Stephane's request, from the 2026-12-05 discussions
 * **Discussion:** to be filled in with the link of the pull request that accepts this ADR
 * **Links:** Serves the mission stated in the index (no added closed code); complements ADR-008.
@@ -22,7 +22,8 @@ The repository's licences are currently inconsistent: `LICENSE` is GPL v3; `NOTI
 * **Drivers:** under the licence required upstream (see uncertainties).
 
 ## 4. Rejected Alternatives and Why
-* **CERN-OHL-W and CERN-OHL-P:** they let a manufacturer combine the design with closed blocks, which the project's mission wants to prevent.
+* **CERN-OHL-P (permissive): firmly excluded by Stephane on 2026-12-05.** It would allow closed derivatives and reproduce the same problems as RISC-V (drift towards closed extensions and forks, see ADR-003).
+* **CERN-OHL-W (weakly reciprocal):** it lets a manufacturer combine the design with closed blocks, which the project's mission wants to prevent.
 
 ## 5. Rationale and Consequences
 * **Pros:** any derived chip or board must publish its design sources; GPL v3 also forbids firmware lock-down ("tivoization"), so users keep the right to replace it.

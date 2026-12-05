@@ -2,7 +2,7 @@
 
 * **Date :** 2026-12-05
 * **Statut :** Proposé
-* **Décidé par :** pas encore décidé ; orientation proposée par Stephane (@bertauxx72)
+* **Décidé par :** pas encore décidé ; orientation proposée par Stephane (@bertauxx72). L'exclusion de la CERN-OHL-P, elle, est décidée par Stephane (2026-12-05).
 * **Rédigé par :** Claude (assistant IA), à la demande de Stephane, d'après les échanges du 2026-12-05
 * **Discussion :** à compléter avec le lien de la pull request qui acceptera cette fiche
 * **Liens :** Sert la mission décrite dans l'index (aucun ajout de code fermé) ; complète ADR-008.
@@ -22,7 +22,8 @@ Le dépôt contient aujourd'hui des licences incohérentes : `LICENSE` est la GP
 * **Pilotes :** sous la licence imposée par le projet amont (voir points incertains).
 
 ## 4. Alternatives écartées et pourquoi
-* **CERN-OHL-W et CERN-OHL-P :** elles permettent à un fabricant de combiner le design avec des blocs fermés, ce que la mission du projet veut empêcher.
+* **CERN-OHL-P (permissive) : exclue fermement par Stephane le 2026-12-05.** Elle permettrait des versions dérivées fermées et reproduirait les mêmes problèmes que RISC-V (dérive vers des extensions et forks fermés, voir ADR-003).
+* **CERN-OHL-W (faiblement réciproque) :** elle permet à un fabricant de combiner le design avec des blocs fermés, ce que la mission du projet veut empêcher.
 
 ## 5. Justification et conséquences
 * **Avantages :** toute puce ou carte dérivée doit publier ses sources de conception ; la GPL v3 interdit en plus le verrouillage du firmware (« tivoïsation »), donc l'utilisateur garde le droit de le remplacer.
