@@ -8,6 +8,9 @@ Ce dossier garde une **trace écrite de chaque décision** prise sur le projet E
 
 Selon Stephane, fondateur du projet : les dirigeants européens revendiquent l'indépendance numérique, mais des datacenters dits souverains construits sur des machines conçues hors de l'Union européenne, et fonctionnant sur des services comme AWS ou des moteurs d'IA non européens, ne sont pas réellement indépendants. EuroOpenPower veut offrir une base matérielle entièrement ouverte et auditable, conçue en Europe, pour une vraie souveraineté numérique. Chaque décision de ce registre doit servir cet objectif.
 
+* **Contributions hors Union européenne :** elles sont bienvenues, mais ne doivent jamais modifier le cahier des charges d'origine. En particulier, aucune porte dérobée (*backdoor*) n'est admise, ni dans les firmwares ni ailleurs.
+* **Un marché grand public délaissé :** les grands fabricants (NVIDIA et d'autres) s'orientent presque exclusivement vers l'IA, plus rentable, et délaissent le marché des cartes graphiques, au détriment des utilisateurs qui ont fait leur succès pendant des années. Le projet ne s'oppose pas à l'IA en soi ; il vise à redonner aux utilisateurs un matériel conçu pour eux.
+
 ## Index
 
 | N° | Décision | Statut | Décidé par | Date | FR | EN |
@@ -50,7 +53,7 @@ Ces sujets sont à l'étude. Ils deviendront des fiches quand une décision sera
 
 ## English summary
 
-**Mission:** European leaders claim digital independence, yet "sovereign" datacenters built on machines designed outside the EU and running on non-European services (AWS, AI engines) are not truly independent. EuroOpenPower aims to provide a fully open, auditable hardware base designed in Europe for real digital sovereignty; every decision here should serve that goal.
+**Mission:** European leaders claim digital independence, yet "sovereign" datacenters built on machines designed outside the EU and running on non-European services (AWS, AI engines) are not truly independent. EuroOpenPower aims to provide a fully open, auditable hardware base designed in Europe for real digital sovereignty; every decision here should serve that goal. Contributions from outside the EU are welcome but must never alter the original specification (no backdoors, in firmware or anywhere else). Major vendors (NVIDIA and others) are turning almost exclusively to AI, which is more profitable, abandoning the consumer graphics market at the expense of the users who built their success; the project is not against AI as such, but aims to give users hardware designed for them.
 
 This folder is the project's **Architecture Decision Record**: one file per decision, stating what was decided, why, which alternatives were rejected, **who decided**, and when. See the index above (every ADR has an English version).
 
