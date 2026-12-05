@@ -31,6 +31,8 @@ The repository's licences are currently inconsistent: `LICENSE` is GPL v3; `NOTI
 
 ## 6. Open Uncertainties
 1. **"Available Components":** CERN-OHL-S-2.0 has an exception for "Available Components", allowing closed parts in a design if they are available and documented. It therefore **does not fully forbid** proprietary parts. The project must define what it accepts (e.g. the Ethernet PHY in ADR-007) and whether an extra rule is needed, e.g. in the trademark policy of `NOTICE.md`.
+   * **Residual risk (identified with Stephane on 2026-12-05):** this exception could let a manufacturer embed a closed, commercially available IP block in a derived chip while still complying with the licence. The exact reach of the exception for an IP block inside a chip remains to be confirmed legally.
+   * **Proposed safeguard (to be decided):** a registered trademark and certification held by the future association, reserving the project name for fully open products; and an explicit list of closed components tolerated on the board (Ethernet PHY, DRAM…), everything else being excluded.
 2. **Linux drivers:** the Linux kernel is GPL-2.0-only, so an in-kernel driver cannot be GPL v3 only; it needs GPL-2.0-only or GPL-2.0-or-later, or a dual licence. Mesa drivers stay MIT (as `CONTRIBUTING.md` already states).
 3. **OpenPOWER ISA licence:** check that the OpenPOWER Foundation's terms for implementing the Power ISA (licence and patent commitments) are compatible with distribution under CERN-OHL-S-2.0.
 4. **Upstream Apache-2.0 components** (A2O, Vortex): check the Apache-2.0 + CERN-OHL-S-2.0 combination stated in `NOTICE.md`.
