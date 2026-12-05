@@ -26,6 +26,7 @@ Selon Stephane, fondateur du projet : les dirigeants européens revendiquent l'i
 | 008 | Ouverture totale avant performance, sans contrainte de temps | Accepté | Stephane (@bertauxx72) | 2026-12-04 | [FR](008-ouverture-avant-performance.md) | [EN](008-openness-over-performance.md) |
 | 009 | Licences : CERN-OHL-S-2.0 pour le matériel, GPL v3 pour les firmwares | **Proposé** | Proposé par Stephane (@bertauxx72) | 2026-12-05 | [FR](009-licences-materiel-et-firmware.md) | [EN](009-hardware-and-firmware-licensing.md) |
 | 010 | GPU basé sur Vortex (cœurs RISC-V) pour le moment, sans extension fermée | Accepté | Stephane (@bertauxx72) | 2026-12-05 | [FR](010-gpu-vortex-riscv.md) | [EN](010-gpu-vortex-riscv-en.md) |
+| 011 | Aucun contrôleur à ROM ou firmware fermé sur la carte | Accepté | Stephane (@bertauxx72) | 2026-12-05 | [FR](011-aucun-controleur-a-firmware-ferme.md) | [EN](011-no-closed-firmware-controllers.md) |
 
 ## Sujets ouverts (pas encore décidés)
 
