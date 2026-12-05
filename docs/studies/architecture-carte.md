@@ -62,6 +62,8 @@ L'ISA de Vortex est RISC-V : le CPU OpenPOWER et le GPU auront deux jeux d'instr
 
 ## DSP type DSP56001
 
+> **Mise à jour du 2026-12-05 : tranché par ADR-017.** Le DSP sera basé sur **PULP** (cœurs RISC-V CV32E40P avec extensions DSP ouvertes Xpulp), et non sur un cœur DSP56300 écrit en salle blanche. Il n'existe aucun cœur matériel ouvert compatible DSP56000/56300, seulement des émulateurs logiciels. L'héritage DSP56001 est architectural, pas logiciel. Le texte ci-dessous est conservé pour l'historique.
+
 Je n'ai trouvé aucun cœur ouvert compatible DSP56000 ; il faudra l'écrire. L'architecture est bien documentée et assez petite pour un projet de ce type.
 
 Rappel du modèle d'après la [fiche du Motorola 56000](https://en.wikipedia.org/wiki/Motorola_56000) : mots de 24 bits en virgule fixe, deux accumulateurs de 56 bits, un espace programme et deux espaces de données séparés (X et Y), 33 MHz maximum à l'origine ; la famille 56300 a atteint 250 MHz. Des cœurs DSP ouverts existent pour d'autres familles (TMS320C54x sur [OpenCores](https://opencores.org/projects/oc54x), DSP16 de [jotego](https://github.com/jotego/jtdsp16)) et peuvent servir de modèle.
@@ -274,7 +276,7 @@ DisplayPort n'est donc pas libre de droits, mais il coûte peu et ne bloque pas 
 | GPU | Vortex 3.0 | Oui | Rien côté cœur |
 | VRAM GDDR6 | Puces Micron ou Samsung | Non | Contrôleur et PHY à acheter ou écrire |
 | Sortie vidéo | LiteVideo, HDMI 1.4 | Oui en basse résolution | HDMI 2.x et DisplayPort sous licence |
-| DSP | Clean-room DSP56300 | À écrire | Rien |
+| DSP | PULP (CV32E40P + Xpulp), ADR-017 | Oui (Solderpad 0.51) | Rien |
 | Codec audio | CS42448, PCM3168A | Non (puce) | Pas de firmware |
 | Ethernet | LiteEth ou verilog-ethernet + PHY DP83867 ou KSZ9031 | MAC oui | PHY fermée, sans firmware |
 | Wi-Fi 7 | MT7925 | Non | Puce et firmware (pistes Atheros : firmware libre ; openwifi : tout ouvert) |
@@ -287,7 +289,7 @@ DisplayPort n'est donc pas libre de droits, mais il coûte peu et ne bloque pas 
 Questions pour Xavier Bertaux :
 
 - [ ] Un module Wi-Fi 7 avec firmware fermé est-il acceptable, ou préfères-tu un Bluetooth LE seul, entièrement ouvert, et pas de Wi-Fi intégré ? *(Depuis tranché : voir ADR-008 et ADR-011.)*
-- [ ] Pour le DSP : compatibilité avec le code DSP56000/56300 existant, ou simplement « un DSP audio ouvert » (RISC-V + extension DSP) ?
+- [x] Pour le DSP : compatibilité avec le code DSP56000/56300 existant, ou simplement « un DSP audio ouvert » (RISC-V + extension DSP) ? *(Tranché : PULP, voir ADR-017.)*
 - [ ] Quel usage visé pour le GPU : affichage de bureau, jeux 3D, calcul (IA) ? Cela fixe la taille de VRAM et la sortie vidéo.
 - [ ] Format de la carte : ATX, micro-ATX, mini-ITX ?
 - [ ] Pour le prototype FPGA, as-tu déjà une carte FPGA ou un budget en tête ?

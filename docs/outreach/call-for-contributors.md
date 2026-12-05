@@ -102,7 +102,7 @@ Taken from the repository's studies. None has started yet. Each item has its own
 | [13](https://github.com/EuroOpenPower/euroopenpower/issues/35) | Evaluate firmware-free Wi-Fi: AR9271 (open-ath9k-htc-firmware) and AR7010 + AR9280/AR9287; measure throughput and driver state. | Linux, networking | [Register, open topics](../decisions/README.md) |
 | [14](https://github.com/EuroOpenPower/euroopenpower/issues/36) | Survey open USB 2.0 (EHCI) host controllers, or estimate the effort to write one. | RTL, USB | [Board architecture](../studies/board-architecture.md) |
 | [15](https://github.com/EuroOpenPower/euroopenpower/issues/37) | Reference KiCad schematic of the audio chain (TI PCM1690 8-channel DAC over TDM, three jacks). | PCB, audio | same |
-| [16](https://github.com/EuroOpenPower/euroopenpower/issues/38) | Study a clean-room DSP56300-compatible open audio DSP: feasibility and legal points. | DSP, legal | same |
+| [16](https://github.com/EuroOpenPower/euroopenpower/issues/38) | Study integrating the audio DSP on PULP (ADR-017): CV32E40P alone, PULPissimo or PULP cluster; Xpulp support in GCC/LLVM; licence inventory. *(Replaces the clean-room DSP56300 study.)* | DSP, RTL, tools | same |
 | [17](https://github.com/EuroOpenPower/euroopenpower/issues/39) | Evaluate the skiboot + petitboot boot chain on Microwatt. | Firmware | [Server variant](../studies/server-variant.md) |
 | [18](https://github.com/EuroOpenPower/euroopenpower/issues/40) | Review and translate documentation; draft the association's statutes; complete `NOTICE.md`. | Writing, legal | `NOTICE.md` |
 

@@ -25,7 +25,7 @@ flowchart TB
     end
 
     subgraph DSPC["DSP chip"]
-        DSP["Audio DSP"]
+        DSP["Audio DSP (PULP)"]
         DMEM[("Small dedicated memory")]
         DSP <--> DMEM
     end
@@ -52,7 +52,7 @@ flowchart TB
 
 ## How to read it
 
-* **Solid lines**: choices accepted in the ADRs (Microwatt CPU, ADR-012; GPU and DSP as separate chips with dedicated memory, ADR-006; Vortex GPU, ADR-010; Ethernet, ADR-007; IOMMU, ADR-015; no expansion slots, ADR-014).
+* **Solid lines**: choices accepted in the ADRs (Microwatt CPU, ADR-012; GPU and DSP as separate chips with dedicated memory, ADR-006; Vortex GPU, ADR-010; PULP DSP, ADR-017; Ethernet, ADR-007; IOMMU, ADR-015; no expansion slots, ADR-014).
 * **Dotted lines**: proposals still open. The custom CPU–GPU and CPU–DSP links, the direct DSP–GPU audio link and the Wi-Fi choice are not decided.
 * **Bandwidths**: orders of magnitude per direction, for the future fast chip; they still need confirming by the chip-to-chip link study. The first chip (130 nm, no SerDes) will be slower.
 * **IOMMU**: all DMA from the GPU, the DSP and the I/O chip goes through it, to confine the tolerated closed components (SSDs, Wi-Fi).

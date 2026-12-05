@@ -62,6 +62,8 @@ Vortex's ISA is RISC-V: the OpenPOWER CPU and the GPU will have two instruction 
 
 ## DSP56001-Style DSP
 
+> **Update of 2026-12-05: decided by ADR-017.** The DSP will be based on **PULP** (CV32E40P RISC-V cores with the open Xpulp DSP extensions), not on a clean-room DSP56300 core. No open hardware core compatible with the DSP56000/56300 exists, only software emulators. The DSP56001 heritage is architectural, not software. The text below is kept for the record.
+
 I found no open DSP56000-compatible core; it will have to be written. The architecture is well documented and small enough for a project of this kind.
 
 Model reminder from the [Motorola 56000 page](https://en.wikipedia.org/wiki/Motorola_56000): 24-bit fixed-point words, two 56-bit accumulators, one program space and two separate data spaces (X and Y), 33 MHz maximum originally; the 56300 family reached 250 MHz. Open DSP cores exist for other families (TMS320C54x on [OpenCores](https://opencores.org/projects/oc54x), [jotego](https://github.com/jotego/jtdsp16)'s DSP16) and can serve as models.
@@ -274,7 +276,7 @@ DisplayPort is therefore not royalty-free, but it costs little and doesn't block
 | GPU | Vortex 3.0 | Yes | Nothing on the core side |
 | GDDR6 VRAM | Micron or Samsung chips | No | Controller and PHY to buy or write |
 | Video output | LiteVideo, HDMI 1.4 | Yes at low resolution | HDMI 2.x and DisplayPort licensed |
-| DSP | Clean-room DSP56300 | To be written | Nothing |
+| DSP | PULP (CV32E40P + Xpulp), ADR-017 | Yes (Solderpad 0.51) | Nothing |
 | Audio codec | CS42448, PCM3168A | No (chip) | No firmware |
 | Ethernet | LiteEth or verilog-ethernet + DP83867 or KSZ9031 PHY | MAC yes | Closed PHY, no firmware |
 | Wi-Fi 7 | MT7925 | No | Chip and firmware (Atheros options: free firmware; openwifi: fully open) |
@@ -287,7 +289,7 @@ DisplayPort is therefore not royalty-free, but it costs little and doesn't block
 Questions for Xavier Bertaux:
 
 - [ ] Is a Wi-Fi 7 module with closed firmware acceptable, or do you prefer Bluetooth LE only, fully open, and no integrated Wi-Fi? *(Since decided: see ADR-008 and ADR-011.)*
-- [ ] For the DSP: compatibility with existing DSP56000/56300 code, or simply "an open audio DSP" (RISC-V + DSP extension)?
+- [x] For the DSP: compatibility with existing DSP56000/56300 code, or simply "an open audio DSP" (RISC-V + DSP extension)? *(Decided: PULP, see ADR-017.)*
 - [ ] What is the GPU's intended use: desktop display, 3D games, compute (AI)? This sets the VRAM size and video output.
 - [ ] Board form factor: ATX, micro-ATX, mini-ITX?
 - [ ] For the FPGA prototype, do you already have an FPGA board or a budget in mind?
