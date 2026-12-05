@@ -23,6 +23,10 @@ By submitting a contribution to this repository, you agree that your work will b
 * **Hardware Designs (RTL, Schematics, PCB Layouts):** `CERN-OHL-S-2.0` (Strongly Reciprocal).
 * **Low-Level Firmware & Bootloaders:** `GPL-3.0-or-later`.
 * **Kernel & Mesa Upstream Patches:** `GPL-2.0-only` or `MIT` (matching upstream requirements).
+* **Third-party upstream code** (IBM A2O/A2I, Vortex): files derived from it **keep their original copyright and Apache-2.0 notices** (IBM's modified Apache-2.0 for A2O/A2I); your own additions follow the licences above.
+* **Never relicense GPL code under Apache-2.0**, and never combine Apache-2.0 code into a GPL-2.0-only work (the two are incompatible).
+
+Licence texts are in `LICENSES/`; the full rules and their rationale are in `docs/decisions/` ADR-009.
 
 All new files must include valid **SPDX License Headers** at the top of the file.
 

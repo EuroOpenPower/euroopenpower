@@ -37,7 +37,7 @@ This project incorporates and extends foundational open-source hardware componen
 
 ### Rules for Apache-2.0 material
 * Files derived from A2O, A2I or Vortex **keep their original copyright and Apache-2.0 notices**, and the upstream `NOTICE` content, if any, must be carried over (Apache-2.0, Section 4).
-* New contributions follow the project licences (see `docs/decisions/` ADR-009, still *Proposed*).
+* New contributions follow the project licences (see `docs/decisions/` ADR-009, accepted on 2026-12-05, and the `LICENSE` file).
 * Compatibility of Apache-2.0 (and IBM's modified version) with CERN-OHL-S-2.0 and GPL-3.0 is analysed in ADR-009 and must be confirmed legally.
 
 ---
