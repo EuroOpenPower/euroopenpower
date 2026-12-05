@@ -8,7 +8,7 @@ This file contains:
 
 1. [The long text (reference text)](#1-long-text-reference-text)
 2. [Good first work items](#2-good-first-work-items)
-3. [Versions per audience](#3-versions-per-audience): OpenPOWER, Microwatt/LiteX/FuseSoC, Mesa and dri-devel, Hacker News, Reddit, LinkedIn, mailing lists
+3. [Versions per audience](#3-versions-per-audience): OpenPOWER, Microwatt/LiteX/FuseSoC, Mesa and dri-devel, Hacker News, Reddit, LinkedIn, mailing lists, analog design and open PDKs
 4. [The very short version](#4-very-short-version-social-media-signature)
 
 ---
@@ -57,6 +57,7 @@ We chose the Power ISA (OpenPOWER, `ppc64le`) for the main processor, not RISC-V
 
 #### Who we are looking for
 
+* **Analog and mixed-signal design, PHY design** *(the rarest profile, and the most needed)*: LPDDR4/LPDDR4X and DDR memory PHYs, SerDes (PCIe Gen3 for the NVMe SSD), PLL/DLL, impedance calibration, I/O, on an open PDK (IHP SG13G2) then GF 22FDX. Today no open, tapeout-ready memory PHY or SerDes exists: it is the hard problem for the ASIC ([PHY study](https://github.com/EuroOpenPower/euroopenpower/blob/main/docs/studies/open-phys.md)). The FPGA phase does not need one, which leaves time to build this group. Even a one-off opinion on feasibility helps.
 * **RTL / VHDL**: Microwatt (multi-core, coherent caches, moving to ISA 3.1), out-of-order core, VMX/VSX vector units, IOMMU, controllers (USB, Ethernet).
 * **ASIC physical design**: synthesis, place and route, open flows (LibreLane, OpenROAD, Yosys) and commercial ones.
 * **FPGA**: multi-core port to Lattice ECP5 (open toolchain) and large FPGAs, SerDes, PCIe.
@@ -69,7 +70,7 @@ We chose the Power ISA (OpenPOWER, `ppc64le`) for the main processor, not RISC-V
 * **Documentation and translation** FR ↔ EN (and other languages).
 * **Legal**: association statutes, licences, patents, trademarks.
 
-You don't need to be an expert in everything. One afternoon a month counts.
+You don't need to be an expert in everything. One afternoon a month counts. The project's pace will mostly depend on how many engineers join, in RTL as well as analog.
 
 #### Where to start
 
@@ -189,7 +190,7 @@ Xavier Bertaux
 >
 > The feasibility study is blunt: 3 GHz is out of reach with open PDKs; a first chip on IHP's open 130 nm would run at roughly 40-100 MHz. The path is FPGA, then an open-PDK test chip, then 22FDX, then an advanced node.
 >
-> We're looking for people in RTL, physical design, FPGA, Mesa/DRM and PCB. Criticism is welcome.
+> We're looking for people in RTL, physical design, FPGA, Mesa/DRM and PCB, and above all analog/mixed-signal designers: there is no open, tapeout-ready memory PHY or SerDes, and that is our hard problem for the ASIC. Criticism is welcome.
 
 ### 3.5 Reddit
 
@@ -201,6 +202,7 @@ Read each subreddit's rules before posting (see [README](README.md)). One shared
 * **r/FPGA**: "Our first concrete step is Microwatt on ECP5 with the open toolchain, then the Vortex GPU on FPGA."
 * **r/RISCV**: "RISC-V is at the heart of our GPU (Vortex) and our I/O chip (VexRiscv). For the main CPU we chose OpenPOWER; here's why, and we'd like your take."
 * **r/hardware**: "A volunteer project that wants to build, in the long run, an open consumer GPU, while the big vendors turn to AI."
+* **r/chipdesign**: "There is no open, tapeout-ready memory PHY or SerDes. We're looking for analog/mixed-signal designers to build one, starting with an LPDDR4X PHY."
 * **r/opensource**, **r/linux_hardware**: "No blobs, no microcontroller with closed firmware: everything published under CERN-OHL-S and GPL."
 
 **Shared body:**
@@ -215,6 +217,8 @@ Read each subreddit's rules before posting (see [README](README.md)). One shared
 > **Why:** real European digital independence (hardware you can audit, not "sovereign" clouds on foreign machines); GPU vendors leaving consumers for AI; one common open ISA instead of vendor extensions.
 >
 > **Status, honestly:** nothing manufactured. Decisions and feasibility studies are written (FR/EN); no in-house RTL yet. No dates. Funding later through pre-orders (FPGA board first).
+>
+> **Most needed profile:** analog/mixed-signal designers for open memory PHYs and SerDes, which don't exist yet.
 >
 > **Good first items:** Microwatt on the open IHP 130 nm PDK; Microwatt on ECP5; cocotb/Verilator CI; Vortex CI and Vulkan CTS under SimX; firmware-free Wi-Fi (AR9271).
 >
@@ -235,7 +239,9 @@ EuroOpenPower wants to design a fully open computer, from the processor to the d
 
 To be honest: nothing is manufactured yet. We have laid down the architecture decisions and feasibility studies. It's a long-term volunteer project, funded later through pre-orders.
 
-We're looking for RTL/VHDL, ASIC design, FPGA, PCB, firmware, Linux kernel, Mesa/Vulkan, DSP, verification, documentation and legal profiles. Even a few hours a month count.
+The rarest profile: analog and mixed-signal engineers (memory PHYs, SerDes). No open PHY of this kind exists yet, and it is the key to the ASIC.
+
+We're also looking for RTL/VHDL, ASIC design, FPGA, PCB, firmware, Linux kernel, Mesa/Vulkan, DSP, verification, documentation and legal profiles. Even a few hours a month count.
 
 👉 https://github.com/EuroOpenPower/euroopenpower
 
@@ -246,6 +252,28 @@ We're looking for RTL/VHDL, ASIC design, FPGA, PCB, firmware, Linux kernel, Mesa
 **Subject:** [ANN] EuroOpenPower: a fully open computer, call for volunteer contributors
 
 Use the long text (section 1) as plain text, without emoji, ending with the first five work items and the repository link.
+
+### 3.8 Analog design and open PDK communities
+
+To reach analog and mixed-signal engineers, the project's rarest profile. Possible venues: open PDK communities (IHP SG13G2, SkyWater, GF180), the FOSSi community, r/chipdesign, and direct email to the European labs cited in the PHY study (ETH Zurich, RPTU Kaiserslautern, IHP). **[To verify]** each venue's rules before posting.
+
+**Title:** Open memory PHY and SerDes for a fully open computer: looking for analog / mixed-signal designers
+
+Hello,
+
+EuroOpenPower is a long-term volunteer project to design a fully open computer: an OpenPOWER CPU (Microwatt base), a separate GPU based on Vortex with its own VRAM, and an audio DSP, with no closed firmware anywhere (ADR-011). Nothing is manufactured yet.
+
+Our PHY study confirms what many of you already know: there is no open, tapeout-ready, silicon-proven memory PHY (DDR4/LPDDR4 and up) or SerDes. FPGAs cover our first phase, but the ASIC (first target GF 22FDX, test chips on IHP SG13G2) will need them. Licensed DDR PHYs usually depend on closed training firmware, which our rules exclude.
+
+The proposed direction, not yet decided: a first open LPDDR4/LPDDR4X PHY, shared by the CPU RAM and the first-generation GPU VRAM, behind a DFI interface so it stays replaceable, with training done by our own free code; then a PCIe Gen3 SerDes for the NVMe SSD; starting with simple building blocks (DDR I/O, PLL/DLL, impedance calibration) on IHP shuttles. We would like to hear from people who have designed DDR/LPDDR PHYs, SerDes, PLL/DLLs or I/O:
+
+1. Is an open LPDDR4X PHY realistic for a volunteer team working with a lab, and at which node?
+2. What would you prototype first on an open PDK?
+3. What are we underestimating?
+
+Even a one-off opinion helps. Study (FR/EN): https://github.com/EuroOpenPower/euroopenpower/blob/main/docs/studies/open-phys.md
+
+Xavier Bertaux
 
 ---
 

@@ -28,6 +28,7 @@
 * **Reddit** : chaque sous-forum a ses propres règles d'autopromotion (r/hardware en particulier est strict). Lire la barre latérale avant de publier, publier un seul sous-forum par jour, adapter la première phrase. Sur r/RISCV, rester respectueux : le projet utilise RISC-V pour le GPU et les E/S.
 * **LinkedIn** : publier depuis le profil de Xavier ; la version française pour le réseau francophone, l'anglaise pour l'international.
 * **LinuxFr.org** : un journal (publication directe) ; une dépêche passe par une modération et une rédaction collaborative.
+* **Conception analogique et PDK ouverts** (texte en section 3.8 de l'appel anglais) : profil le plus rare du projet, à viser dès la première vague, avec les communautés techniques proches. Pour les laboratoires (ETH Zurich, RPTU Kaiserslautern, IHP), préférer un courriel personnel à une annonce. **[À vérifier]** les règles des salons et dépôts des PDK ouverts.
 
 ### Points à garder honnêtes
 
@@ -56,6 +57,7 @@
 * **Reddit**: each subreddit has its own self-promotion rules (r/hardware is strict). Read the sidebar before posting, post to one subreddit per day, adapt the first line. On r/RISCV, stay respectful: the project uses RISC-V for the GPU and I/O.
 * **LinkedIn**: post from Xavier's profile; French version for the French-speaking network, English for the international one.
 * **LinuxFr.org**: a *journal* (posted directly); a *dépêche* goes through moderation and collaborative editing.
+* **Analog design and open PDKs** (text in section 3.8 of the English call): the project's rarest profile, to target in the first wave, alongside the closest technical communities. For labs (ETH Zurich, RPTU Kaiserslautern, IHP), prefer a personal email over an announcement. **[To verify]** the rules of the open PDK chat rooms and repositories.
 
 ### Keeping it honest
 
