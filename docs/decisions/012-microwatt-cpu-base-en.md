@@ -26,7 +26,7 @@ ADR-001 chose IBM's A2O core (out-of-order) as the CPU base. The CPU study inste
 ## 5. Rationale and Consequences
 * **Pros:** the "redo everything" concern is limited. Per the estimate discussed, 60 to 70% of the effort lies outside the core (L2/L3 caches and coherence, interconnect, memory and I/O controllers, interrupts, IOMMU, firmware, drivers, verification) and will be reused as is with the future core. The vector unit, designed as a separate block, is reusable too. Microwatt already boots Linux, supports multi-core and has already been taped out.
 * **Trade-offs / Constraints:** two cores to maintain for a while; the common-interface discipline must be held from the start. The first chip will stay low-frequency (see the CPU study).
-* **To update:** mentions of A2O as the base in `README.md`, `README.fr.md`, `NOTICE.md`, `CONTRIBUTING.md` and `docs/memory-map.md` (done with this ADR). The `rtl/cpu_a2o/` folder and the launch kit's `#cpu-openpower-a2o` channel keep their names for now; renaming is left to Stephane.
+* **To update:** mentions of A2O as the base in `README.md`, `README.fr.md`, `NOTICE.md`, `CONTRIBUTING.md` and `docs/memory-map.md` (done with this ADR). By Stephane's decision (2026-12-05), the `rtl/cpu_a2o/` folder is renamed `rtl/cpu_openpower/` and the launch kit's `#cpu-openpower-a2o` channel becomes `#cpu-openpower`, names that fit both cores.
 
 ## 6. Open Uncertainties
 * The "60 to 70%" and "18 to 36 months" figures are estimates from the discussions, not measured.

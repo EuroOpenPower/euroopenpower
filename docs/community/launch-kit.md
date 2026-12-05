@@ -7,7 +7,7 @@
 ## 2. Structure des 7 salons Matrix / Discord
 - `#general-welcome` : Accueil FR/EN et présentation des contributeurs.
 - `#announcements-adr` : Annonces officielles et nouvelles fiches ADR (lecture seule).
-- `#cpu-openpower-a2o` : Adaptation multicœur IBM A2O, Power ISA 3.1 et unités VSX.
+- `#cpu-openpower` : Cœur CPU Microwatt (ADR-012), cœur dans le désordre conçu en parallèle, Power ISA 3.1 et unités VMX/VSX.
 - `#soc-bus-fpga` : Bus TileLink/Wishbone, arbitre mémoire Chip RAM, Verilator/Cocotb et FPGA.
 - `#audio-dsp` : Cœur Microwatt audio, accélérateurs MAC/FFT, I2S/TDM et PipeWire/JACK.
 - `#gpu-vortex-mesa` : GPU Vortex, Video Chip RAM et pilotes Mesa/Vulkan.

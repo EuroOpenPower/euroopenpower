@@ -26,7 +26,7 @@ ADR-001 retenait le cœur IBM A2O (exécution dans le désordre) comme base du C
 ## 5. Justification et conséquences
 * **Avantages :** la crainte de « tout refaire » est limitée. Selon l'estimation discutée, 60 à 70 % de l'effort se situe hors du cœur (caches L2/L3 et cohérence, interconnexion, contrôleurs mémoire et E/S, interruptions, IOMMU, firmware, pilotes, vérification) et sera réutilisé tel quel avec le futur cœur. L'unité vectorielle, conçue comme bloc séparé, est elle aussi réutilisable. Microwatt démarre déjà Linux, gère le multicœur et a déjà été gravé.
 * **Compromis / Contraintes :** deux cœurs à maintenir pendant un temps ; la discipline des interfaces communes doit être tenue dès le début. La première puce restera à basse fréquence (voir l'étude CPU).
-* **À mettre à jour :** les mentions d'A2O comme base dans `README.md`, `README.fr.md`, `NOTICE.md`, `CONTRIBUTING.md` et `docs/memory-map.md` (fait avec cette fiche). Le dossier `rtl/cpu_a2o/` et le salon `#cpu-openpower-a2o` du kit de lancement gardent leur nom pour l'instant ; leur renommage est laissé à Stephane.
+* **À mettre à jour :** les mentions d'A2O comme base dans `README.md`, `README.fr.md`, `NOTICE.md`, `CONTRIBUTING.md` et `docs/memory-map.md` (fait avec cette fiche). Sur décision de Stephane (2026-12-05), le dossier `rtl/cpu_a2o/` est renommé `rtl/cpu_openpower/` et le salon `#cpu-openpower-a2o` du kit de lancement devient `#cpu-openpower`, des noms valables pour les deux cœurs.
 
 ## 6. Points incertains / à vérifier
 * Les chiffres « 60 à 70 % » et « 18 à 36 mois » sont des estimations issues des échanges, non mesurées.
