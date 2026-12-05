@@ -126,7 +126,7 @@ Les débits sont les maxima des normes, de mémoire ; en pratique on obtient env
 
 ## Liaisons entre puces : PCIe ou lien maison
 
-PCIe n'est pas obligatoire entre le CPU, le GPU et le DSP, puisque les trois puces sont maison. Proposition : un protocole de liaison maison, indépendant de la couche physique, qui passe d'un bus parallèle large au début à un SerDes rapide ensuite, sans changer les pilotes. PCIe reste utile pour les périphériques du commerce (module Wi-Fi, slot d'extension).
+PCIe n'est pas obligatoire entre le CPU, le GPU et le DSP, puisque les trois puces sont maison. Proposition : un protocole de liaison maison, indépendant de la couche physique, qui passe d'un bus parallèle large au début à un SerDes rapide ensuite, sans changer les pilotes. PCIe reste utile pour les périphériques du commerce (SSD NVMe, module Wi-Fi éventuel). Pas de slot d'extension (ADR-014).
 
 **Le vrai goulot est la VRAM, pas le lien CPU-GPU.** Le GPU lit ses textures, ses tampons et ses résultats dans sa VRAM dédiée ; le lien vers le CPU ne transporte que les commandes, les chargements de données et les retours. C'est pourquoi un GPU de commerce perd peu de performance en jeu avec un lien moitié moins large. Le tableau donne des ordres de grandeur, calculés avec 0,015 à 0,06 octet de VRAM par opération flottante, rapport typique des GPU actuels **[estimation, de mémoire]**.
 

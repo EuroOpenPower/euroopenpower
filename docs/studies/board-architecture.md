@@ -126,7 +126,7 @@ Rates are the standards' maxima, from memory; in practice about half is achieved
 
 ## Inter-Chip Links: PCIe or Custom Link
 
-PCIe is not mandatory between CPU, GPU and DSP, since all three chips are in-house. Proposal: a custom link protocol, independent of the physical layer, which moves from a wide parallel bus at first to a fast SerDes later, without changing the drivers. PCIe remains useful for off-the-shelf peripherals (Wi-Fi module, expansion slot).
+PCIe is not mandatory between CPU, GPU and DSP, since all three chips are in-house. Proposal: a custom link protocol, independent of the physical layer, which moves from a wide parallel bus at first to a fast SerDes later, without changing the drivers. PCIe remains useful for off-the-shelf peripherals (NVMe SSDs, possible Wi-Fi module). No expansion slot (ADR-014).
 
 **The real bottleneck is VRAM, not the CPU-GPU link.** The GPU reads its textures, buffers and results from its dedicated VRAM; the link to the CPU only carries commands, data uploads and readbacks. This is why a commercial GPU loses little gaming performance with a link half as wide. The table gives orders of magnitude, computed with 0.015 to 0.06 bytes of VRAM per floating-point operation, a typical ratio for current GPUs **[estimate, from memory]**.
 
