@@ -31,7 +31,7 @@ Demandée par Xavier Bertaux le 5 décembre 2026, après la question « la gravu
 
 ## 2. Rappel de ce qu'il faut graver
 
-Hypothèses reprises de l'[étude CPU](etude-faisabilite-cpu.md) et de l'étude serveur (PR #20, en cours) **[Déduit]** :
+Hypothèses reprises de l'[étude CPU](etude-faisabilite-cpu.md) et de l'[étude serveur](declinaison-serveur.md) **[Déduit]** :
 
 - **Puce grand public** : 8 cœurs, L1 privés, L2 de 256 Ko par cœur, L3 partagé de 8 Mo, contrôleur mémoire DDR, E/S rapides.
 - **Chiplet** : la même puce de 8 cœurs servirait au poste client (1 chiplet) et au serveur (4 à 8 chiplets).

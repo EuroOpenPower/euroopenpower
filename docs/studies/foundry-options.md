@@ -31,7 +31,7 @@ Requested by Xavier Bertaux on 5 December 2026 after asking "which node should t
 
 ## 2. What must be fabricated
 
-Assumptions taken from the [CPU study](cpu-feasibility-study.md) and the server study (PR #20, in progress) **[Inferred]**:
+Assumptions taken from the [CPU study](cpu-feasibility-study.md) and the [server study](server-variant.md) **[Inferred]**:
 
 - **Consumer chip**: 8 cores, private L1, 256 KB L2 per core, 8 MB shared L3, DDR memory controller, fast I/O.
 - **Chiplet**: the same 8-core die would serve the client machine (1 chiplet) and the server (4 to 8 chiplets).
