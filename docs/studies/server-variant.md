@@ -53,6 +53,7 @@
 ### 4.1 CPU
 
 - **Per-core performance.** Microwatt is an in-order core without vector support, around 100 MHz on FPGA (see the [CPU study](cpu-feasibility-study.md)). A server needs the out-of-order core planned by ADR-012, at several GHz, on an advanced node. **[Verified from the CPU study]**
+- **Clock speed by process** (from the [foundry options study](foundry-options.md) (PR #21)): Microwatt would reach about 1 GHz in 22 nm in Dresden (0.6 to 1.2 GHz); an out-of-order core 1.2 to 2 GHz in 22FDX, 2 to 3 GHz in 16/12 nm (2 to 2.5 GHz more realistic for a volunteer team) and 2.5 to 3.5 GHz in 7 nm. **[Inferred, from verified measurements]**
 - **Core count.** Current servers have 32 to more than 100 cores per chip. A first open generation could aim at **16 to 32 cores**, which requires P-Mesh/OpenPiton to hold that scale. **[To verify]** OpenPiton was designed for hundreds of cores, but its integration with Microwatt has not been done.
 - **SMT (several hardware threads per core).** Useful in servers, but a known source of side-channel leaks. **Proposal**: do not implement it in the first generation, for security reasons. **[Inferred]**
 - **Hypervisor mode.** The Power ISA defines a hypervisor state (MSR[HV] bit, HSRR registers, logical partitioning LPAR) and radix mode with nested translation. KVM on POWER (KVM-HV) needs it. The CPU study says Microwatt's MMU works **without hypervisor**; no recent announcement to the contrary was found. **[To verify]** This is the main functional addition on the core side. It stays within the approved ISA, so it is compatible with ADR-004.
@@ -72,11 +73,11 @@
   - the I/O chip can be a separate chiplet, reused as is.
 - **Chiplet costs**: the die-to-die link adds latency and power, and advanced packaging (interposer, thin organic substrate) has a cost and needs a subcontractor, European if possible. **[To verify]**
 - **Interconnect standard to evaluate**:
-  - **UCIe** (Universal Chiplet Interconnect Express) is the industry's dominant standard. Its specification is published by a consortium; **[To verify]** the licence and patent terms for an open project under CERN-OHL-S (ADR-009).
-  - **Bunch of Wires (BoW)**, from the Open Compute Project's ODSA group, is an open, simple specification designed for non-advanced nodes. **[To verify]** its current status.
-  - **AIB** (Advanced Interface Bus), released as open source by Intel to the CHIPS Alliance. **[To verify]** its current activity.
+  - **UCIe** (Universal Chiplet Interconnect Express) is the industry's dominant standard. The consortium has no central licensing mechanism, and essential patents may require a licence on "reasonable and non-discriminatory" terms. **[Verified, see the [foundry options study](foundry-options.md) (PR #21)]** Its compatibility with CERN-OHL-S (ADR-009) remains **[To verify]**.
+  - **Bunch of Wires (BoW)**, from the Open Compute Project: physical-layer specification published under an open licence in 2022 (version 2.0d), designed for non-advanced nodes and simple packages. **[Verified, see the [foundry options study](foundry-options.md) (PR #21)]** It is the standard most compatible with the project's openness, IHP and 22FDX.
+  - **IHP Open ADK**: open 2.5D assembly kit on an IHP interposer, royalty-free ".chiplet" format, presented in July 2026. **[Verified, same study]** It would allow fully open, European chiplet demonstrators. European advanced packaging can also go through the Chips Act APECS pilot line (Fraunhofer).
   - The choice should follow the same rule as the ISA: an **open, shared standard**, with no in-house variant. **[Inferred]**
-- **Order of magnitude to verify**: an 8-core chiplet of improved Microwatt-class cores in 22 nm, with its cache, would plausibly fit in a few tens of mm². **[To verify]** with a first synthesis on the target PDK.
+- **Order of magnitude**: an 8-core die with L2 and L3 caches would be about 40 to 60 mm² in 22FDX, 30 to 45 mm² in 16/12 nm and 18 to 28 mm² in 7 nm. **[Inferred, [foundry options study](foundry-options.md) (PR #21)]**
 
 ### 4.3 Memory and reliability (RAS)
 
@@ -144,9 +145,9 @@ ADR-014 excludes PCIe expansion slots. For a server, having no expansion at all 
 | IHP (Frankfurt (Oder)) | 130 nm, open SG13G2 PDK | Test chips, BMC, root of trust | Available **[Verified from the CPU study]** |
 | GlobalFoundries Dresden | 22 nm FD-SOI (22FDX) | I/O chip, BMC, small server | Available, PDK under NDA **[To verify]** |
 | STMicroelectronics Crolles | 28 nm FD-SOI | Same | **[To verify]** access for an open project |
-| ESMC Dresden (TSMC, Bosch, Infineon, NXP) | 28 to 12 nm | First-generation server chip | Under construction since 2024 ([TSMC](https://pr.tsmc.com/english/news/3169)); production targeted around 2027 **[To verify]** |
+| ESMC Dresden (TSMC, Bosch, Infineon, NXP) | 28/22 nm and 16/12 nm (TSMC processes) | First-generation server chip; same design possible in Taiwan and Dresden | Production targeted for end 2027 **[Verified, see the [foundry options study](foundry-options.md) (PR #21)]**; access for a small customer undocumented **[To verify]** |
 
-**[Inferred]** No European foundry offers a node below 12 nm today. A competitive server chip (5 nm and below) would have to be made outside the EU; open, verifiable RTL reduces this risk but does not remove it. Chiplets (section 4.2) are the way to stay on European nodes longer.
+**[Inferred]** For an outside customer, no accessible European node is finer than 12 nm today. Intel makes its Intel 3 process in Ireland, but for its own products, and GlobalFoundries is preparing a 7 nm-class FD-SOI in Dresden for 2028 (see the [foundry options study](foundry-options.md) (PR #21)). A competitive server chip (5 nm and below) would have to be made outside the EU; open, verifiable RTL reduces this risk but does not remove it. Chiplets (section 4.2) are the way to stay on European nodes longer.
 
 ## 8. What can be reused from the consumer board
 
@@ -172,7 +173,7 @@ Amounts are **approximate** and must be rechecked before any decision. **[To ver
 
 *Question from Xavier Bertaux (5 December 2026): what would it cost overall, roughly, for Europe to build fully independent datacentres on this open platform?*
 
-> **Warning.** All amounts in this section are **orders of magnitude**, ±50 % at best, as of December 2026. Those marked **[Verified]** come from a cited source; the others are **[Inferred]** or **[To verify]**. Manufacturing costs will be taken from the project's ongoing study on European fabrication routes once it is published; the figures below are provisional.
+> **Warning.** All amounts in this section are **orders of magnitude**, ±50 % at best, as of December 2026. Those marked **[Verified]** come from a cited source; the others are **[Inferred]** or **[To verify]**. Manufacturing costs and clock speeds come from the [foundry options study](foundry-options.md) (PR #21).
 
 ### 10.1 What to count, and what not to count
 
@@ -182,14 +183,14 @@ Amounts are **approximate** and must be rechecked before any decision. **[To ver
 
 | Item | Order of magnitude | Status |
 | :-- | :-- | :-- |
-| Core die (out-of-order chiplet, VMX/VSX, hypervisor), 22 to 12 nm | €50 to 150 M per generation | **[Inferred]** from the benchmarks below |
+| Core die (out-of-order chiplet, VMX/VSX, hypervisor), 22 to 12 nm | €30 to 100 M per generation | **[Inferred]** from the benchmarks below |
 | Open physical blocks to create (DDR5 PHY, 25 to 112 Gbit/s SerDes, PCIe) | €50 to 150 M once, then upkeep | **[To verify]**: no open equivalent exists |
 | I/O die, BMC, root of trust | €20 to 60 M | **[Inferred]** |
 | Boards, chassis, open power supply, chiplet packaging, qualification | €20 to 50 M | **[Inferred]** |
-| **First generation total** | **≈ €150 to 400 M** | **[Inferred]** |
-| **Over 10 to 15 years (3 generations, permanent team)** | **≈ €0.7 to 1.5 bn** | **[Inferred]** |
+| **First generation total** | **≈ €130 to 350 M** | **[Inferred]** |
+| **Over 10 to 15 years (3 generations, permanent team)** | **≈ €0.6 to 1.3 bn** | **[Inferred]** |
 
-**Benchmarks**: the IBS consultancy models a 5 nm chip design at about $480 M, with real observed costs 50 to 66 % lower ([Silicon Analysts](https://siliconanalysts.com/market-data/nre-design-cost)) **[Verified]**. A 22 to 12 nm node costs much less, but no reliable public source was found for these nodes **[To verify]**. For comparison, SiPearl, the European processor designer (licensed ARM cores), raised €130 M in a Series A in 2025 ([Bloomberg](https://www.bloomberg.com/news/articles/2025-07-08/chipmaker-sipearl-raises-130-million-in-eu-sovereign-ai-push)) **[Verified]**, on top of EU EPI programme funding.
+**Benchmarks**: the IBS consultancy models a 5 nm chip design at about $480 M, with real observed costs 50 to 66 % lower ([Silicon Analysts](https://siliconanalysts.com/market-data/nre-design-cost)) **[Verified]**. A 22 to 12 nm node costs much less, but no reliable public source was found for these nodes **[To verify]**. For comparison, SiPearl, the European processor designer (licensed ARM cores), raised €130 M in a Series A in 2025 ([Bloomberg](https://www.bloomberg.com/news/articles/2025-07-08/chipmaker-sipearl-raises-130-million-in-eu-sovereign-ai-push)) **[Verified]**, on top of EU EPI programme funding. For a 28 to 7 nm chip, the full cost of a start-up project (tools, licensed blocks, verification, masks) ranges from $5 to 30 M according to Silicon Analysts **[Verified, cited by the [foundry options study](foundry-options.md) (PR #21)]**; an out-of-order server core with VMX/VSX and hypervisor, designed without licensed blocks, takes considerably more, mostly in team effort.
 
 ### 10.3 Software
 
@@ -201,12 +202,13 @@ Amounts are **approximate** and must be rechecked before any decision. **[To ver
 - **Building cost**: about $16 M per megawatt in Zurich, with Paris, Berlin, Amsterdam and Dublin among the world's most expensive locations (Turner & Townsend index, reported by [Consultancy.eu](https://www.consultancy.eu/news/14527/high-data-centre-construction-costs-put-europe-at-disadvantage-in-global-ai-race), November 2026) **[Verified]**. This cost exists without the project.
 - **Servers**: open servers replace purchases that would happen anyway. The real extra cost comes from **performance per watt**: if the first generation is 2 to 4 times less efficient than the state of the art **[Inferred]**, more servers, space and power are needed for the same service. Hence the recommendation to start with trust appliances (BMC, keys, control plane), where performance matters little.
 - **Manufacturing in Europe**: making these chips in an existing European fab (GF Dresden, ESMC Dresden) does not require building a fab. A leading-edge 2 nm fab is estimated at about **$28 bn** ([TechSpot](https://www.techspot.com/news/101319-2nm-capable-wafer-fab-come-28-billion-tag.html), citing IBS) **[To verify]**: a different order of magnitude, a matter of industrial policy (Chips Act), not of this project.
+- **Making the chips themselves** (from the [foundry options study](foundry-options.md) (PR #21), fabrication only, excluding package and test): an 8-core chip costs about **$150 in 22 nm in Dresden** and **$350 in 7 nm in Taiwan** at 10,000 units, then about **$18 and $38** at 100,000 units. A mask set costs about $1 to 1.5 M in 22 nm. **[Verified for wafer and mask prices, Inferred for per-chip cost]** At datacentre scale the silicon price is therefore negligible; design and performance per watt are what matter. Making the same design in Taiwan and at ESMC (same TSMC processes) costs little more; falling back to GF 22FDX requires a second physical design (about 30 to 50 % of the first one's cost).
 
 ### 10.5 Summary
 
 | Block | Order of magnitude | Note |
 | :-- | :-- | :-- |
-| Open hardware (processor, board, BMC), 10 to 15 years | €0.7 to 1.5 bn | Core of the project |
+| Open hardware (processor, board, BMC), 10 to 15 years | €0.6 to 1.3 bn | Core of the project |
 | Lower software stack | €0.02 to 0.05 bn | Largely already there |
 | Cloud layer (AWS equivalents) | €0.3 to 2 bn and more | Already partly funded by IPCEI-CIS |
 | **Total cost of independence (excluding buildings and fabs)** | **≈ €1 to 3.5 bn over 10 to 15 years** | **[Inferred]** |
@@ -242,9 +244,8 @@ Amounts are **approximate** and must be rechecked before any decision. **[To ver
 - Availability of OpenTitan as a discrete chip.
 - How power supplies and optical modules are treated under ADR-011.
 - Compatibility of an OCP NIC 3.0 slot with ADR-014.
-- ESMC Dresden's production schedule.
-- Choice and licence terms of the chiplet standard (UCIe, BoW, AIB); real area of an 8-core chiplet in 22 nm; advanced packaging subcontractor in Europe.
-- Real design cost of a 22 to 12 nm chip; cost of creating open physical blocks (DDR5 PHY, SerDes); real performance-per-watt gap. Fabrication figures to be taken from the fabrication-route study.
+- Compatibility of UCIe patents with CERN-OHL-S; European advanced packaging subcontractor (APECS?); small-customer access to ESMC.
+- Real design cost of a 22 to 12 nm chip; cost of creating open physical blocks (DDR5 PHY, SerDes); real performance-per-watt gap.
 - How closed-firmware GPU cards are treated in an AI server (ADR-011, ADR-014).
 
 ## Sources

@@ -53,6 +53,7 @@
 ### 4.1 CPU
 
 - **Performance par cœur.** Microwatt est un cœur dans l'ordre, sans vectoriel, de l'ordre de 100 MHz sur FPGA (voir l'[étude CPU](etude-faisabilite-cpu.md)). Un serveur demande le cœur dans le désordre prévu par ADR-012, à plusieurs GHz, sur un nœud avancé. **[Vérifié par l'étude CPU]**
+- **Fréquence selon la gravure** (d'après l'[étude sur les filières de gravure](filieres-gravure.md) (PR #21)) : Microwatt atteindrait environ 1 GHz en 22 nm à Dresde (0,6 à 1,2 GHz) ; un cœur dans le désordre 1,2 à 2 GHz en 22FDX, 2 à 3 GHz en 16/12 nm (2 à 2,5 GHz plus réaliste pour une équipe bénévole) et 2,5 à 3,5 GHz en 7 nm. **[Déduit, à partir de mesures vérifiées]**
 - **Nombre de cœurs.** Les serveurs actuels ont de 32 à plus de 100 cœurs par puce. Une première génération ouverte pourrait viser **16 à 32 cœurs**, ce qui exige que P-Mesh/OpenPiton tienne cette échelle. **[À vérifier]** OpenPiton a été conçu pour des centaines de cœurs, mais son intégration avec Microwatt n'est pas faite.
 - **SMT (plusieurs fils d'exécution par cœur).** Utile en serveur, mais source connue de fuites par canaux auxiliaires. **Proposition** : ne pas l'implémenter en première génération, par prudence de sécurité. **[Déduit]**
 - **Mode hyperviseur.** L'ISA Power définit un état hyperviseur (bit MSR[HV], registres HSRR, partitionnement logique LPAR) et le mode radix avec traduction imbriquée. KVM sur POWER (KVM-HV) en a besoin. L'étude CPU indique que la MMU de Microwatt fonctionne **sans hyperviseur** ; aucune annonce récente contraire n'a été trouvée. **[À vérifier]** C'est le principal ajout fonctionnel côté cœur. Il reste dans l'ISA approuvée, donc compatible avec ADR-004.
@@ -72,11 +73,11 @@
   - la puce d'E/S peut être un chiplet séparé, réutilisé tel quel.
 - **Coûts des chiplets** : le lien entre chiplets ajoute de la latence et de la consommation, et l'assemblage avancé (interposeur, substrat organique fin) a un coût et doit trouver un sous-traitant, si possible européen. **[À vérifier]**
 - **Standard d'interconnexion à évaluer** :
-  - **UCIe** (Universal Chiplet Interconnect Express) est le standard dominant de l'industrie. Sa spécification est publiée par un consortium ; **[À vérifier]** les conditions de licence et de brevets pour un projet ouvert sous CERN-OHL-S (ADR-009).
-  - **Bunch of Wires (BoW)**, issu du groupe ODSA de l'Open Compute Project, est une spécification ouverte, simple, pensée pour des nœuds non avancés. **[À vérifier]** son état actuel.
-  - **AIB** (Advanced Interface Bus), versé en open source par Intel à la CHIPS Alliance. **[À vérifier]** son activité actuelle.
+  - **UCIe** (Universal Chiplet Interconnect Express) est le standard dominant de l'industrie. Le consortium n'offre pas de mécanisme centralisé de licence, et des brevets essentiels peuvent demander une licence « raisonnable et non discriminatoire ». **[Vérifié, voir l'[étude sur les filières de gravure](filieres-gravure.md) (PR #21)]** Sa compatibilité avec CERN-OHL-S (ADR-009) reste **[À vérifier]**.
+  - **Bunch of Wires (BoW)**, de l'Open Compute Project : spécification de couche physique publiée sous licence ouverte en 2022 (version 2.0d), pensée pour des nœuds non avancés et des boîtiers simples. **[Vérifié, voir l'[étude sur les filières de gravure](filieres-gravure.md) (PR #21)]** C'est le standard le plus compatible avec l'ouverture du projet, IHP et 22FDX.
+  - **IHP Open ADK** : kit ouvert d'assemblage 2,5D sur interposeur IHP, format « .chiplet » libre de droits, présenté en juillet 2026. **[Vérifié, même étude]** Il permettrait des démonstrateurs chiplets 100 % ouverts et européens. L'assemblage avancé européen peut aussi passer par la ligne pilote APECS du Chips Act (Fraunhofer).
   - Le choix devrait suivre la même règle que l'ISA : un **standard ouvert et commun**, sans variante maison. **[Déduit]**
-- **Ordre de grandeur à vérifier** : un chiplet de 8 cœurs de type Microwatt amélioré en 22 nm, avec son cache, tiendrait vraisemblablement dans quelques dizaines de mm². **[À vérifier]** par une première synthèse sur le PDK visé.
+- **Ordre de grandeur** : une puce de 8 cœurs avec caches L2 et L3 ferait environ 40 à 60 mm² en 22FDX, 30 à 45 mm² en 16/12 nm et 18 à 28 mm² en 7 nm. **[Déduit, [étude sur les filières de gravure](filieres-gravure.md) (PR #21)]**
 
 ### 4.3 Mémoire et fiabilité (RAS)
 
@@ -144,9 +145,9 @@ ADR-014 exclut les emplacements PCIe d'extension. En serveur, l'absence totale d
 | IHP (Francfort-sur-l'Oder) | 130 nm, PDK ouvert SG13G2 | Puces de test, BMC, racine de confiance | Disponible **[Vérifié par l'étude CPU]** |
 | GlobalFoundries Dresde | 22 nm FD-SOI (22FDX) | Puce d'E/S, BMC, petit serveur | Disponible, PDK sous NDA **[À vérifier]** |
 | STMicroelectronics Crolles | 28 nm FD-SOI | Idem | **[À vérifier]** accès pour un projet ouvert |
-| ESMC Dresde (TSMC, Bosch, Infineon, NXP) | 28 à 12 nm | Puce serveur de première génération | En construction depuis 2024 ([TSMC](https://pr.tsmc.com/english/news/3169)) ; production visée vers 2027 **[À vérifier]** |
+| ESMC Dresde (TSMC, Bosch, Infineon, NXP) | 28/22 nm et 16/12 nm (procédés TSMC) | Puce serveur de première génération ; même conception possible à Taïwan et à Dresde | Production visée fin 2027 **[Vérifié, voir l'[étude sur les filières de gravure](filieres-gravure.md) (PR #21)]** ; accès pour un petit client non documenté **[À vérifier]** |
 
-**[Déduit]** Aucune fonderie européenne ne propose aujourd'hui de nœud inférieur à 12 nm. Une puce serveur compétitive (5 nm et moins) devrait être gravée hors UE ; le RTL ouvert et vérifiable limite ce risque, mais ne le supprime pas. Les chiplets (section 4.2) sont le moyen de rester plus longtemps sur des nœuds européens.
+**[Déduit]** Pour un client extérieur, aucun nœud européen accessible n'est plus fin que 12 nm aujourd'hui. Intel grave son procédé Intel 3 en Irlande, mais pour ses propres produits, et GlobalFoundries prépare un FD-SOI de classe 7 nm à Dresde pour 2028 (voir l'[étude sur les filières de gravure](filieres-gravure.md) (PR #21)). Une puce serveur compétitive (5 nm et moins) devrait être gravée hors UE ; le RTL ouvert et vérifiable limite ce risque, mais ne le supprime pas. Les chiplets (section 4.2) sont le moyen de rester plus longtemps sur des nœuds européens.
 
 ## 8. Ce qui est réutilisable de la carte grand public
 
@@ -172,7 +173,7 @@ Les montants sont **approximatifs** et à revérifier avant toute décision. **[
 
 *Question de Xavier Bertaux (5 décembre 2026) : quel coût global, approximatif, pour que l'Europe bâtisse des datacenters totalement indépendants sur cette plateforme ouverte ?*
 
-> **Avertissement.** Tous les montants de cette section sont des **ordres de grandeur** à ±50 % au mieux, datés de décembre 2026. Ceux marqués **[Vérifié]** viennent d'une source citée ; les autres sont **[Déduit]** ou **[À vérifier]**. Les coûts de gravure seront repris de l'étude sur les filières de gravure européennes, en cours dans le projet, dès sa publication ; les chiffres ci-dessous sont provisoires.
+> **Avertissement.** Tous les montants de cette section sont des **ordres de grandeur** à ±50 % au mieux, datés de décembre 2026. Ceux marqués **[Vérifié]** viennent d'une source citée ; les autres sont **[Déduit]** ou **[À vérifier]**. Les coûts de gravure et les fréquences viennent de l'[étude sur les filières de gravure](filieres-gravure.md) (PR #21).
 
 ### 10.1 Ce qu'il faut compter, et ce qu'il ne faut pas compter
 
@@ -182,14 +183,14 @@ Les montants sont **approximatifs** et à revérifier avant toute décision. **[
 
 | Poste | Ordre de grandeur | Statut |
 | :-- | :-- | :-- |
-| Puce de cœurs (chiplet dans le désordre, VMX/VSX, hyperviseur), en 22 à 12 nm | 50 à 150 M€ par génération | **[Déduit]** à partir des repères ci-dessous |
+| Puce de cœurs (chiplet dans le désordre, VMX/VSX, hyperviseur), en 22 à 12 nm | 30 à 100 M€ par génération | **[Déduit]** à partir des repères ci-dessous |
 | Blocs physiques ouverts à créer (PHY DDR5, SerDes 25 à 112 Gbit/s, PCIe) | 50 à 150 M€, une fois, puis entretien | **[À vérifier]** : aucun équivalent ouvert n'existe |
 | Puce d'E/S, BMC, racine de confiance | 20 à 60 M€ | **[Déduit]** |
 | Cartes, châssis, alimentation ouverte, assemblage des chiplets, qualification | 20 à 50 M€ | **[Déduit]** |
-| **Total première génération** | **≈ 150 à 400 M€** | **[Déduit]** |
-| **Sur 10 à 15 ans (3 générations, équipe permanente)** | **≈ 0,7 à 1,5 Md€** | **[Déduit]** |
+| **Total première génération** | **≈ 130 à 350 M€** | **[Déduit]** |
+| **Sur 10 à 15 ans (3 générations, équipe permanente)** | **≈ 0,6 à 1,3 Md€** | **[Déduit]** |
 
-**Repères** : le cabinet IBS estime la conception d'une puce en 5 nm à environ 480 M$ (modèle), les coûts réels observés étant plutôt de 50 à 66 % inférieurs ([Silicon Analysts](https://siliconanalysts.com/market-data/nre-design-cost)) **[Vérifié]**. Un nœud de 22 à 12 nm coûte nettement moins, mais aucune source publique fiable n'a été trouvée pour ces nœuds **[À vérifier]**. À titre de comparaison, SiPearl, le concepteur européen de processeurs (cœurs ARM sous licence), a levé 130 M€ en série A en 2025 ([Bloomberg](https://www.bloomberg.com/news/articles/2025-07-08/chipmaker-sipearl-raises-130-million-in-eu-sovereign-ai-push)) **[Vérifié]**, en plus des financements du programme européen EPI.
+**Repères** : le cabinet IBS estime la conception d'une puce en 5 nm à environ 480 M$ (modèle), les coûts réels observés étant plutôt de 50 à 66 % inférieurs ([Silicon Analysts](https://siliconanalysts.com/market-data/nre-design-cost)) **[Vérifié]**. Un nœud de 22 à 12 nm coûte nettement moins, mais aucune source publique fiable n'a été trouvée pour ces nœuds **[À vérifier]**. À titre de comparaison, SiPearl, le concepteur européen de processeurs (cœurs ARM sous licence), a levé 130 M€ en série A en 2025 ([Bloomberg](https://www.bloomberg.com/news/articles/2025-07-08/chipmaker-sipearl-raises-130-million-in-eu-sovereign-ai-push)) **[Vérifié]**, en plus des financements du programme européen EPI. Pour une puce de 28 à 7 nm, le coût complet d'un projet de jeune entreprise (outils, blocs sous licence, vérification, masques) va de 5 à 30 M$ selon Silicon Analysts **[Vérifié, cité par l'[étude sur les filières de gravure](filieres-gravure.md) (PR #21)]** ; un cœur serveur dans le désordre avec VMX/VSX et hyperviseur, conçu sans blocs sous licence, demande nettement plus, surtout en équipe.
 
 ### 10.3 Logiciel
 
@@ -201,12 +202,13 @@ Les montants sont **approximatifs** et à revérifier avant toute décision. **[
 - **Coût des bâtiments** : environ 16 M$ par mégawatt à Zurich, et Paris, Berlin, Amsterdam ou Dublin figurent parmi les sites les plus chers du monde (indice Turner & Townsend, cité par [Consultancy.eu](https://www.consultancy.eu/news/14527/high-data-centre-construction-costs-put-europe-at-disadvantage-in-global-ai-race), novembre 2026) **[Vérifié]**. Ce coût existe déjà sans le projet.
 - **Serveurs** : les serveurs ouverts remplacent des achats qui auraient lieu de toute façon. Le vrai surcoût vient de la **performance par watt** : si la première génération est 2 à 4 fois moins efficace que l'état de l'art **[Déduit]**, il faut plus de serveurs, de place et d'électricité pour le même service. D'où la recommandation de commencer par les équipements de confiance (BMC, clés, plan de contrôle), où la performance compte peu.
 - **Fabrication en Europe** : graver ces puces dans une usine européenne existante (GF Dresde, ESMC Dresde) ne demande pas de construire d'usine. Une usine de pointe en 2 nm est estimée à environ **28 Md$** ([TechSpot](https://www.techspot.com/news/101319-2nm-capable-wafer-fab-come-28-billion-tag.html), d'après IBS) **[À vérifier]** : c'est un autre ordre de grandeur, qui relève de la politique industrielle (Chips Act), pas de ce projet.
+- **Fabrication des puces elles-mêmes** (d'après l'[étude sur les filières de gravure](filieres-gravure.md) (PR #21), fabrication seule, hors boîtier et test) : une puce 8 cœurs coûte environ **150 $ en 22 nm à Dresde** et **350 $ en 7 nm à Taïwan** pour 10 000 exemplaires, puis environ **18 $ et 38 $** pour 100 000 exemplaires. Un jeu de masques coûte environ 1 à 1,5 M$ en 22 nm. **[Vérifié pour les prix de plaquettes et de masques, Déduit pour le coût par puce]** À l'échelle d'un datacenter, le prix du silicium est donc négligeable ; ce sont la conception et la performance par watt qui comptent. Graver la même conception à Taïwan et chez ESMC (mêmes procédés TSMC) coûte peu de plus ; un repli sur GF 22FDX demande une deuxième conception physique (environ 30 à 50 % du coût de la première).
 
 ### 10.5 Bilan
 
 | Bloc | Ordre de grandeur | Remarque |
 | :-- | :-- | :-- |
-| Matériel ouvert (processeur, carte, BMC), 10 à 15 ans | 0,7 à 1,5 Md€ | Cœur du projet |
+| Matériel ouvert (processeur, carte, BMC), 10 à 15 ans | 0,6 à 1,3 Md€ | Cœur du projet |
 | Bas de la pile logicielle | 0,02 à 0,05 Md€ | En grande partie déjà là |
 | Couche cloud (équivalents AWS) | 0,3 à 2 Md€ et plus | Déjà en partie financée par IPCEI-CIS |
 | **Surcoût total de l'indépendance (hors bâtiments et usine)** | **≈ 1 à 3,5 Md€ sur 10 à 15 ans** | **[Déduit]** |
@@ -242,9 +244,8 @@ Les montants sont **approximatifs** et à revérifier avant toute décision. **[
 - Disponibilité d'OpenTitan en puce discrète.
 - Traitement des alimentations et des modules optiques au regard d'ADR-011.
 - Compatibilité d'un emplacement OCP NIC 3.0 avec ADR-014.
-- Calendrier de production d'ESMC Dresde.
-- Choix et conditions de licence du standard de chiplets (UCIe, BoW, AIB) ; surface réelle d'un chiplet de 8 cœurs en 22 nm ; sous-traitant d'assemblage avancé en Europe.
-- Coût réel de conception d'une puce en 22 à 12 nm ; coût de création de blocs physiques ouverts (PHY DDR5, SerDes) ; écart réel de performance par watt. Chiffres de gravure à reprendre de l'étude sur les filières de gravure.
+- Compatibilité des brevets UCIe avec CERN-OHL-S ; sous-traitant d'assemblage avancé en Europe (APECS ?) ; accès d'un petit client à ESMC.
+- Coût réel de conception d'une puce en 22 à 12 nm ; coût de création de blocs physiques ouverts (PHY DDR5, SerDes) ; écart réel de performance par watt.
 - Traitement des cartes GPU à firmware fermé dans un serveur d'IA (ADR-011, ADR-014).
 
 ## Sources
