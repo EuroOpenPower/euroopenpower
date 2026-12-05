@@ -8,10 +8,14 @@ Ses sources sont dans le fork du projet, https://github.com/EuroOpenPower/microw
 
 ```sh
 pip install fusesoc          # FuseSoC >= 2.0
-fusesoc library update       # récupère Microwatt dans fusesoc_libraries/microwatt/
+fusesoc library update       # récupère Microwatt (et A2O) dans fusesoc_libraries/
 fusesoc core list | grep microwatt
 ```
 
 Pour passer à une version plus récente de Microwatt, changer `sync-version` dans `fusesoc.conf` par une pull request. Les modifications de Microwatt lui-même se font dans le fork `EuroOpenPower/microwatt`.
+
+## A2O : référence pour le cœur dans le désordre
+
+Le cœur IBM **A2O** (© IBM Corp. 2020, Apache 2.0 modifiée par IBM) est aussi récupéré par FuseSoC, depuis le fork https://github.com/EuroOpenPower/a2o, dans `fusesoc_libraries/a2o/`. Ce n'est **pas** un cœur actif (ADR-012) : il sert de source d'idées pour le cœur dans le désordre conçu en parallèle. Tout fichier qui en dérive garde la mention d'IBM (`NOTICE.md`). A2O ne fournit ni fichier `.core` pour FuseSoC ni sous-module Git. Son dossier `dev/build/litex/build/` contient des rapports et fichiers de projet générés par Vivado (en-têtes de l'outil Xilinx), pas des blocs IP.
 
 Le RTL propre au projet (intégration multicœur, caches L2/L3 cohérents, unité VMX/VSX) sera placé dans ce dossier.
