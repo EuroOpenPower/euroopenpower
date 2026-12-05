@@ -30,6 +30,7 @@ Inventaire fait sur le fork `EuroOpenPower/vortex`, au commit `672886f` figé da
 
 ## Recommandations
 1. **Supprimer `hw/syn/libs/cln28hpc/` et `hw/syn/libs/cln28hpm/` du fork** par un commit, puis mettre à jour `sync-version` dans `fusesoc.conf`. Le projet vise d'autres technologies (IHP SG13G2, GF 22FDX), ces fichiers ne lui servent pas. Ils resteront dans l'historique du fork ; les en retirer complètement demande de réécrire cet historique (décision séparée).
+   **Choix de Xavier Bertaux (2026-12-05) : ne rien faire pour l'instant.** Les fichiers restent dans le fork ; le projet s'engage à ne pas les utiliser.
 2. **cocogfx :** demander à l'auteur (Blaise Tine, mainteneur de Vortex) d'ajouter une licence, ou ne pas utiliser les simulateurs qui en dépendent.
 3. **FPU :** garder la FPU propre à Vortex (option par défaut) pour l'ASIC. Si FPnew est utilisé, ajouter la licence Solderpad 0.51 dans `LICENSES/` et les mentions dans `NOTICE.md`.
 4. Vérifier les licences de spdlog et yaml-cpp avant de distribuer un simulateur compilé.

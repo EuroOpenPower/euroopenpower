@@ -30,6 +30,7 @@ Inventory taken on the `EuroOpenPower/vortex` fork, at commit `672886f` pinned i
 
 ## Recommendations
 1. **Remove `hw/syn/libs/cln28hpc/` and `hw/syn/libs/cln28hpm/` from the fork** in a commit, then update `sync-version` in `fusesoc.conf`. The project targets other processes (IHP SG13G2, GF 22FDX) and does not need these files. They will remain in the fork's history; removing them entirely requires rewriting that history (a separate decision).
+   **Xavier Bertaux's choice (2026-12-05): do nothing for now.** The files stay in the fork; the project commits to not using them.
 2. **cocogfx:** ask the author (Blaise Tine, Vortex maintainer) to add a licence, or do not use the simulators that depend on it.
 3. **FPU:** keep Vortex's own FPU (the default) for the ASIC. If FPnew is used, add the Solderpad 0.51 licence to `LICENSES/` and the notices to `NOTICE.md`.
 4. Check the spdlog and yaml-cpp licences before distributing a built simulator.
