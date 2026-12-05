@@ -1,7 +1,7 @@
 # ADR-001 : Choix de l'architecture globale (OpenPOWER 64-bit, coprocesseurs dédiés et mémoire partagée)
 
 * **Date :** 2026-12-04
-* **Statut :** Accepté
+* **Statut :** Accepté ; point 1 (cœur de départ IBM A2O) remplacé par ADR-012 (Microwatt)
 * **Auteur(s) :** Fondateur(s) du projet
 
 ## 1. Contexte et problème posé

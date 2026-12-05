@@ -1,7 +1,7 @@
 # ADR-001: Global System Architecture (OpenPOWER 64-bit, Dedicated Coprocessors, and Shared Chip RAM)
 
 * **Date:** 2026-12-04
-* **Status:** Accepted
+* **Status:** Accepted; point 1 (IBM A2O starting core) superseded by ADR-012 (Microwatt)
 * **Author(s):** Project Founder(s)
 
 ## 1. Context and Problem Statement

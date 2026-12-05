@@ -16,7 +16,7 @@ Selon Stephane, fondateur du projet : les dirigeants européens revendiquent l'i
 
 | N° | Décision | Statut | Décidé par | Date | FR | EN |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| 001 | Architecture globale (CPU OpenPOWER A2O, DSP audio, GPU Vortex, mémoire partagée) | Accepté | Fondateur(s) du projet | 2026-12-04 | [FR](001-architecture-globale.md) | [EN](001-global-architecture.md) |
+| 001 | Architecture globale (CPU OpenPOWER A2O, DSP audio, GPU Vortex, mémoire partagée) | Accepté (point 1 remplacé par ADR-012) | Fondateur(s) du projet | 2026-12-04 | [FR](001-architecture-globale.md) | [EN](001-global-architecture.md) |
 | 002 | Modularité (carte mère + SOM) et modèle économique FPGA → ASIC | Accepté | Fondateur(s) du projet | 2026-12-04 | [FR](002-modularite-et-modele-economique.md) | [EN](002-modularity-and-economic-model.md) |
 | 003 | OpenPOWER plutôt que RISC-V | Accepté | Stephane (@bertauxx72) | 2026-12-04 | [FR](003-openpower-plutot-que-riscv.md) | [EN](003-openpower-over-riscv.md) |
 | 004 | ISA OpenPOWER approuvée uniquement, aucune instruction maison | Accepté | Stephane (@bertauxx72) | 2026-12-04 | [FR](004-isa-stricte-sans-extension.md) | [EN](004-strict-isa-no-custom-extensions.md) |
@@ -27,6 +27,7 @@ Selon Stephane, fondateur du projet : les dirigeants européens revendiquent l'i
 | 009 | Licences : CERN-OHL-S-2.0 pour le matériel, GPL v3 pour les firmwares, Apache 2.0 conservée pour A2O/A2I/Vortex | Accepté | Stephane (@bertauxx72) | 2026-12-05 | [FR](009-licences-materiel-et-firmware.md) | [EN](009-hardware-and-firmware-licensing.md) |
 | 010 | GPU basé sur Vortex (cœurs RISC-V) pour le moment, sans extension fermée | Accepté | Stephane (@bertauxx72) | 2026-12-05 | [FR](010-gpu-vortex-riscv.md) | [EN](010-gpu-vortex-riscv-en.md) |
 | 011 | Aucun contrôleur à ROM ou firmware fermé sur la carte | Accepté | Stephane (@bertauxx72) | 2026-12-05 | [FR](011-aucun-controleur-a-firmware-ferme.md) | [EN](011-no-closed-firmware-controllers.md) |
+| 012 | Microwatt comme base du CPU, cœur dans le désordre conçu en parallèle (remplace le point 1 d'ADR-001) | Accepté | Stephane (@bertauxx72) | 2026-12-05 | [FR](012-microwatt-base-cpu.md) | [EN](012-microwatt-cpu-base-en.md) |
 
 Les documents d'étude (hypothèses, non des décisions) sont dans [`docs/studies/`](../studies/README.md).
 
@@ -42,7 +43,6 @@ Ces sujets sont à l'étude. Ils deviendront des fiches quand une décision sera
 * **Feuille de route FPGA puis gravure (complète ADR-002) :** idée de Stephane (2026-12-05), si le projet fédère assez de contributeurs : (1) pré-commandes d'une carte FPGA, utilisée 1 à 2 ans en conditions réelles pour faire remonter les retours ; (2) une fois cette validation faite, pré-commandes de la version gravée, avec remise pour ceux qui ont testé la carte FPGA. ADR-002 a déjà accepté le principe (SOM v1 FPGA, SOM v2 ASIC, fabrication à la commande, « crédit pionnier ») ; la durée de test et la collecte des retours restent à décider. Point à étudier : une carte vendue au grand public devra utiliser un FPGA bien moins cher que les gros FPGA de prototypage, donc probablement une version réduite du SoC (par exemple 2 à 4 cœurs au lieu de 8). Le FPGA visé, son coût et le nombre de cœurs qu'il peut accueillir ne sont pas encore évalués.
 * **Sortie vidéo – orientation DisplayPort (2026-12-05) :** DisplayPort est préféré ; HDMI est écarté à cause de sa licence et de ses redevances. Risque soulevé par Stephane : le pool de brevets DisplayPort (géré par Via LA) demanderait environ 0,20 $ par produit, montant faible mais qui pourrait augmenter. Atténuations envisagées : expiration progressive des brevets des premières versions de DisplayPort (norme de 2006, à vérifier brevet par brevet) et bloc de sortie vidéo conçu pour être remplaçable. Montant et conditions du pool à vérifier à la source.
 * **Sortie audio (2026-12-05, orientation) :** le DSP alimente un DAC 8 canaux sans firmware (candidat : TI PCM1690, configuré par registres), de la stéréo 2.0 au 5.1. Le S/PDIF serait limité à la stéréo, car le multicanal sur S/PDIF passe par des formats compressés Dolby / DTS soumis à licence.
-* **Cœur CPU de départ :** ADR-001 retient IBM A2O ; l'étude CPU compare aussi Microwatt. Une remise en cause passerait par une nouvelle fiche.
 
 ## Comment proposer une décision
 

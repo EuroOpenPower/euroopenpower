@@ -12,7 +12,7 @@ Every contribution is reviewed by the **Technical Architecture Committee (TAC)**
 
 1. **No Proprietary Dependencies:** No closed-source IP blocks, binary blobs, encrypted bitstreams, or vendor-locked primitives are permitted.
 2. **Strict Memory Domain Isolation:** The OpenPOWER CPU subsystem and the Vortex 3D GPU subsystem must remain physically and logically isolated with their own dedicated memory controllers. Contributions introducing shared/unified memory contention are not accepted.
-3. **No Scope Creep (No AI/NPU Bloat):** Silicon and FPGA logic resources are strictly dedicated to general-purpose computing (OpenPOWER A2O) and real-time 3D graphics (Vortex). Do not submit neural network accelerators, tensor cores, or telemetry blocks.
+3. **No Scope Creep (No AI/NPU Bloat):** Silicon and FPGA logic resources are strictly dedicated to general-purpose computing (OpenPOWER CPU, Microwatt-based per ADR-012) and real-time 3D graphics (Vortex). Do not submit neural network accelerators, tensor cores, or telemetry blocks.
 4. **Full Reproducibility:** All HDL code (Verilog/SystemVerilog/VHDL) must simulate cleanly using open-source tools (e.g., Verilator, GHDL) and synthesize cleanly with open-source toolchains (e.g., Yosys/nextpnr) where supported.
 
 ---
@@ -23,7 +23,7 @@ By submitting a contribution to this repository, you agree that your work will b
 * **Hardware Designs (RTL, Schematics, PCB Layouts):** `CERN-OHL-S-2.0` (Strongly Reciprocal).
 * **Low-Level Firmware & Bootloaders:** `GPL-3.0-or-later`.
 * **Kernel & Mesa Upstream Patches:** `GPL-2.0-only` or `MIT` (matching upstream requirements).
-* **Third-party upstream code** (IBM A2O/A2I, Vortex): files derived from it **keep their original copyright and Apache-2.0 notices** (IBM's modified Apache-2.0 for A2O/A2I); your own additions follow the licences above.
+* **Third-party upstream code** (Microwatt, IBM A2O/A2I, Vortex): files derived from it **keep their original copyright and licence notices** (CC-BY-4.0 for Microwatt, IBM's modified Apache-2.0 for A2O/A2I, Apache-2.0 for Vortex); your own additions follow the licences above.
 * **Never relicense GPL code under Apache-2.0**, and never combine Apache-2.0 code into a GPL-2.0-only work (the two are incompatible).
 
 Licence texts are in `LICENSES/`; the full rules and their rationale are in `docs/decisions/` ADR-009.

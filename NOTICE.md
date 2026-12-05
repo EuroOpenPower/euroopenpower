@@ -13,15 +13,21 @@ Pursuant to the terms of the **CERN-OHL-S-2.0**:
 
 ---
 
-## 2. Third-Party Upstream Components (Apache-2.0 Attribution)
+## 2. Third-Party Upstream Components (CC-BY-4.0 and Apache-2.0 Attribution)
 
-This project incorporates and extends foundational open-source hardware components originally published under the **Apache License, Version 2.0**. In compliance with Section 4 of the Apache-2.0 license, original copyright notices and attributions are preserved below, while all modifications, extensions, and the resulting integrated system are governed by **CERN-OHL-S-2.0**.
+This project incorporates and extends foundational open-source hardware components originally published under the **Apache License, Version 2.0** or **CC-BY-4.0**. In compliance with Section 4 of the Apache-2.0 license and Section 3 of CC-BY-4.0, original copyright notices and attributions are preserved below, while all modifications, extensions, and the resulting integrated system are governed by **CERN-OHL-S-2.0**.
 
-### A. CPU Core Base: IBM A2O Processor Core
+### A. CPU Core Base: Microwatt (see ADR-012)
+* **Original Copyright:** © IBM Corp. 2019
+* **Upstream License:** Creative Commons Attribution 4.0 International (CC-BY-4.0). Full text: [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt). Rights to physically implement a Power ISA-compliant core come from the OpenPOWER Power ISA EULA.
+* **Origin:** Microwatt repository (https://github.com/antonblanchard/microwatt), OpenPOWER Foundation project.
+* **Planned modifications:** Power ISA 3.1 SFFS compliance, separate VMX/VSX vector unit, multi-core integration with coherent L2/L3 caches.
+
+### A2. Reference for the future out-of-order core: IBM A2O Processor Core
 * **Original Copyright:** © IBM Corp. 2020
 * **Upstream License:** Apache License, Version 2.0, **as modified by IBM**: the patent licence of Section 3 extends to implementations in physical form (chips), and rights needed to implement the Power ISA are excluded from it and granted instead by the OpenPOWER Power ISA EULA (royalty-free, for Power-compliant implementations). Full texts: [`LICENSES/LicenseRef-IBM-A2-Apache-2.0-modified.txt`](LICENSES/LicenseRef-IBM-A2-Apache-2.0-modified.txt) and [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt).
 * **Origin:** OpenPOWER Foundation / IBM A2O Repository (https://github.com/OpenPOWERFoundation/a2o)
-* **Modifications by [Nom de votre Fondation]:** Expansion to 8-core SMP configuration, coherent L2/L3 cache hierarchy, bus interfaces, and integration into the isolated memory domain architecture (licensed under `Apache-2.0 AND CERN-OHL-S-2.0`).
+* **Status:** source of ideas for the out-of-order core designed in parallel (ADR-012); any A2O-derived file keeps this attribution.
 
 ### B. GPU Core Base: Vortex GPGPU / 3D Graphics Processor
 * **Original Copyright:** Copyright Georgia Tech Research Corporation
@@ -36,7 +42,7 @@ This project incorporates and extends foundational open-source hardware componen
 * **Status:** reference only; include this entry's attribution if any A2I-derived code is added to the repository.
 
 ### Rules for Apache-2.0 material
-* Files derived from A2O, A2I or Vortex **keep their original copyright and Apache-2.0 notices**, and the upstream `NOTICE` content, if any, must be carried over (Apache-2.0, Section 4).
+* Files derived from Microwatt, A2O, A2I or Vortex **keep their original copyright and licence notices** (CC-BY-4.0 or Apache-2.0), and the upstream `NOTICE` content, if any, must be carried over (Apache-2.0, Section 4).
 * New contributions follow the project licences (see `docs/decisions/` ADR-009, accepted on 2026-12-05, and the `LICENSE` file).
 * Compatibility of Apache-2.0 (and IBM's modified version) with CERN-OHL-S-2.0 and GPL-3.0 is analysed in ADR-009 and must be confirmed legally.
 
