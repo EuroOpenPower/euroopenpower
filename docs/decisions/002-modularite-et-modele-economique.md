@@ -2,7 +2,7 @@
 
 * **Date :** 2026-12-04
 * **Statut :** Accepté
-* **Auteur(s) :** Fondateur(s) du projet
+* **Auteur(s) :** Xavier Bertaux (@bertauxx72), fondateur du projet
 
 ## 1. Décision retenue
 1. **Découplage physique :** Une **Carte Mère porteuse** pérenne + un module enfichable **SOM v1 (FPGA)** évoluant vers un **SOM v2 (ASIC)** au brochage identique.

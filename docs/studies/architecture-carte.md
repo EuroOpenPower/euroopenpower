@@ -6,7 +6,7 @@
 > - le lien entre puces (PCIe ou lien maison) n'est pas décidé (voir ADR-006) ;
 > - l'exception pour les disques (SSD NVMe) est définie dans ADR-011.
 >
-> Source : document de travail du 4 décembre 2026, rédigé par Claude (assistant IA) pour Stephane ([version en ligne](https://claude.ai/artifact/1fBMaE2Y5Vzd5m3Lrn1j3m)), copié ici le 5 décembre 2026. Le schéma bloc interactif de la version en ligne n'est pas reproduit ici. *English version: [board-architecture.md](board-architecture.md).*
+> Source : document de travail du 4 décembre 2026, rédigé par Claude (assistant IA) pour Xavier Bertaux ([version en ligne](https://claude.ai/artifact/1fBMaE2Y5Vzd5m3Lrn1j3m)), copié ici le 5 décembre 2026. Le schéma bloc interactif de la version en ligne n'est pas reproduit ici. *English version: [board-architecture.md](board-architecture.md).*
 
 ## Résumé
 
@@ -14,7 +14,7 @@ La carte proposée se construit autour d'un SoC OpenPOWER relié par PCIe à un 
 
 Le point le plus dur est l'objectif « 8 cœurs à 3,0 GHz ». Aucun cœur OpenPOWER ouvert n'atteint cette fréquence aujourd'hui ; c'est un objectif de puce gravée (ASIC) sur plusieurs années, pas d'un premier prototype. Le document propose donc deux étapes : un prototype sur FPGA, puis une cible ASIC.
 
-Les passages marqués **[Hypothèse]** sont des choix faits sans réponse de Stephane ; les questions sont regroupées à la fin.
+Les passages marqués **[Hypothèse]** sont des choix faits sans réponse de Xavier Bertaux ; les questions sont regroupées à la fin.
 
 ## Schéma bloc
 
@@ -55,7 +55,7 @@ Ce qui manque pour une carte graphique complète :
 
 - **Contrôleur VRAM.** Vortex utilise un bus mémoire générique. **[Hypothèse]** VRAM en GDDR6 (2 à 4 puces, 8 à 16 Go) pour la puce finale, en DDR4 sur la carte FPGA. Aucun contrôleur ni PHY GDDR6 ouvert n'existe à ma connaissance ; c'est un bloc à acheter ou à écrire.
 - **Sortie vidéo.** Il faut un contrôleur d'affichage (scan-out) et une sortie HDMI ou DisplayPort. Des contrôleurs ouverts simples existent (LiteVideo, DVI/HDMI 1.4 sur FPGA) ; HDMI 2.x et DisplayPort 1.4 exigent des licences et des PHY rapides.
-- **Interface hôte (choix de Stephane).** Le GPU est une vraie puce séparée, soudée sur la carte mère, avec sa VRAM dédiée. Liaison proposée : PCIe Gen4 x16. Le CPU accède à toute la VRAM par une fenêtre BAR redimensionnable (Resizable BAR), et le GPU lit l'anneau de commandes en mémoire système par DMA. Dans la puce GPU, l'arbitre du contrôleur VRAM donne la priorité aux cœurs Vortex ; les accès CPU passent en priorité basse, avec un quota minimal pour ne jamais être bloqués.
+- **Interface hôte (choix de Xavier Bertaux).** Le GPU est une vraie puce séparée, soudée sur la carte mère, avec sa VRAM dédiée. Liaison proposée : PCIe Gen4 x16. Le CPU accède à toute la VRAM par une fenêtre BAR redimensionnable (Resizable BAR), et le GPU lit l'anneau de commandes en mémoire système par DMA. Dans la puce GPU, l'arbitre du contrôleur VRAM donne la priorité aux cœurs Vortex ; les accès CPU passent en priorité basse, avec un quota minimal pour ne jamais être bloqués.
 - **Pilote Linux ppc64le.** Le pilote Mesa existe, mais il faudra un pilote noyau DRM pour la carte réelle.
 
 L'ISA de Vortex est RISC-V : le CPU OpenPOWER et le GPU auront deux jeux d'instructions. Ce n'est pas gênant, c'est le cas de tous les GPU actuels.
@@ -72,7 +72,7 @@ Trois options :
 2. **Cœur RISC-V avec extension DSP (P-extension)**. Plus simple côté outils (GCC, LLVM), mais on perd la compatibilité DSP56k.
 3. **Faire l'audio sur le GPU Vortex**. Pas de puce de plus, mais une latence audio moins prévisible.
 
-**Liaisons (choix de Stephane).** Le DSP est une puce séparée avec sa propre petite mémoire (SRAM ou SDRAM, de l'ordre de quelques Mo). **[Hypothèse]** Il est relié en PCIe Gen3 x1 ou x2 : le CPU voit sa mémoire par une fenêtre BAR, et le DSP échange avec le GPU en PCIe peer-to-peer à travers un commutateur PCIe, sans passer par la RAM du CPU. Le DSP reste prioritaire sur sa propre mémoire. Côté audio, il pilote directement les ports I2S ou TDM vers le codec et le S/PDIF. Le CPU lui envoie des commandes par une file en mémoire, comme pour le GPU.
+**Liaisons (choix de Xavier Bertaux).** Le DSP est une puce séparée avec sa propre petite mémoire (SRAM ou SDRAM, de l'ordre de quelques Mo). **[Hypothèse]** Il est relié en PCIe Gen3 x1 ou x2 : le CPU voit sa mémoire par une fenêtre BAR, et le DSP échange avec le GPU en PCIe peer-to-peer à travers un commutateur PCIe, sans passer par la RAM du CPU. Le DSP reste prioritaire sur sa propre mémoire. Côté audio, il pilote directement les ports I2S ou TDM vers le codec et le S/PDIF. Le CPU lui envoie des commandes par une file en mémoire, comme pour le GPU.
 
 **Puces audio.** Un codec du commerce sur I2S (par exemple Cirrus Logic CS42448 ou TI PCM3168A pour du multicanal) n'est pas open hardware, mais il n'a pas de firmware et sa fiche technique est publique. **[Hypothèse]** C'est acceptable pour l'objectif « tout ouvert ».
 
@@ -99,7 +99,7 @@ Toutes ces puces sont fermées mais n'ont pas de firmware, et leurs fiches techn
 
 Le filaire peut être presque entièrement ouvert ; le Wi-Fi 7 et le Bluetooth Classic ne le peuvent pas aujourd'hui.
 
-**Ethernet RJ45 (choix de Stephane, voir ADR-007).** MAC open hardware intégré au SoC CPU (LiteEth, ou verilog-ethernet d'Alex Forencich), relié en RGMII à une PHY gigabit du commerce sans firmware : TI DP83867 ou Microchip KSZ9031. La PHY reste une puce fermée, mais rien n'y est chargé et sa fiche technique est publique.
+**Ethernet RJ45 (choix de Xavier Bertaux, voir ADR-007).** MAC open hardware intégré au SoC CPU (LiteEth, ou verilog-ethernet d'Alex Forencich), relié en RGMII à une PHY gigabit du commerce sans firmware : TI DP83867 ou Microchip KSZ9031. La PHY reste une puce fermée, mais rien n'y est chargé et sa fiche technique est publique.
 
 **Wi-Fi 7.** Aucun Wi-Fi 7 open hardware n'existe. Le seul Wi-Fi ouvert connu, le projet openwifi sur FPGA et radio logicielle, s'arrête aux normes 802.11a/g/n. Il faut donc un module M.2 2230 (clé E) du commerce :
 
@@ -152,9 +152,9 @@ Une puce GDDR6 de 32 bits à 16 Gbit/s par broche fournit 64 Go/s ; quatre puces
 
 1. **Couche transaction, fixe et ouverte** : paquets de lecture, d'écriture et de message, canaux virtuels et contrôle de flux par crédits, sur le modèle du pont OpenPiton. Le CPU y voit toujours les mêmes fenêtres mémoire (VRAM, mémoire DSP) et les mêmes registres : les pilotes ne changent jamais.
 2. **Couche physique interchangeable** : bus parallèle large pour le prototype FPGA et la première puce en 130 nm (de 3 à 13 Go/s), puis SerDes 16 à 32 Gbit/s par ligne sur la puce rapide (32 Go/s et plus en 8 lignes).
-3. **Priorités mémoire** : chaque puce garde la priorité sur sa mémoire, comme Stephane l'a demandé ; les accès qui arrivent par le lien passent en priorité basse.
+3. **Priorités mémoire** : chaque puce garde la priorité sur sa mémoire, comme Xavier Bertaux l'a demandé ; les accès qui arrivent par le lien passent en priorité basse.
 
-Avec ce choix, le commutateur PCIe du schéma ne servirait plus qu'aux périphériques du commerce ; le schéma sera mis à jour quand Stephane aura tranché.
+Avec ce choix, le commutateur PCIe du schéma ne servirait plus qu'aux périphériques du commerce ; le schéma sera mis à jour quand Xavier Bertaux aura tranché.
 
 ## Topologie : des liens dédiés, pas un bus partagé
 
@@ -196,7 +196,7 @@ Pour brancher un SSD NVMe ou un module Wi-Fi M.2, le CPU doit être hôte PCIe (
 
 **[Hypothèse] Conséquences pour la carte.**
 
-- **Choix de Stephane : pas d'USB 1.1, d'eMMC ni de carte SD**, trop lents pour un ordinateur actuel. Il faut un SSD NVMe (ou SATA) et de l'USB rapide dès la première carte, donc un PCIe hôte et des SerDes dès le début.
+- **Choix de Xavier Bertaux : pas d'USB 1.1, d'eMMC ni de carte SD**, trop lents pour un ordinateur actuel. Il faut un SSD NVMe (ou SATA) et de l'USB rapide dès la première carte, donc un PCIe hôte et des SerDes dès le début.
 - **PHY externes sans firmware : impasse.** Les puces PHY séparées qui auraient évité d'écrire un SerDes sont en fin de vie : [TI XIO1100](https://www.ti.com/product/xio1100) (PCIe Gen1 x1, 2,5 Gbit/s) est obsolète, [TI TUSB1310A](https://www.ti.com/product/tusb1310a) (USB 3.0 5 Gbit/s + USB 2.0 en ULPI) est « déconseillé pour les nouvelles conceptions ».
 - **USB 2.0 (480 Mbit/s) reste simple** : une PHY ULPI externe sans firmware (Microchip USB3300 ou équivalent) suffit, reliée à un contrôleur hôte dans le SoC. Je ne connais pas de contrôleur hôte USB 2.0 (EHCI) ouvert et mûr : il est probablement à écrire **[à vérifier]**.
 - **USB 3 et au-delà** : aucun contrôleur hôte xHCI ouvert connu. Voie pratique : une puce contrôleur USB 3 du commerce branchée en PCIe, à choisir parmi celles qui ne chargent pas de firmware **[à vérifier puce par puce]**.
@@ -209,7 +209,7 @@ Pour brancher un SSD NVMe ou un module Wi-Fi M.2, le CPU doit être hôte PCIe (
 
 Sur la carte FPGA de test, tout cela existe déjà : les SerDes intégrés permettent d'essayer NVMe (openPCIE) et le lien GPU sans attendre la puce.
 
-**Un microcontrôleur RISC-V pour gérer les entrées-sorties (idée de Stephane).** C'est une bonne répartition du travail, à condition de mettre le cœur RISC-V *dans* la puce d'E/S plutôt que d'acheter un microcontrôleur (voir ADR-011).
+**Un microcontrôleur RISC-V pour gérer les entrées-sorties (idée de Xavier Bertaux).** C'est une bonne répartition du travail, à condition de mettre le cœur RISC-V *dans* la puce d'E/S plutôt que d'acheter un microcontrôleur (voir ADR-011).
 
 - **Ce que fait le cœur** : un petit cœur ouvert (VexRiscv ou équivalent, quelques milliers de cellules logiques) exécute un firmware libre qui gère les protocoles lents et complexes : énumération et gestion de l'USB hôte, initialisation du PCIe, files de commandes NVMe, erreurs. Le contrôleur USB hôte devient alors beaucoup plus simple à écrire.
 - **Ce qu'il ne fait pas** : les données passent par un chemin matériel direct (DMA) entre les périphériques et la mémoire du CPU, sinon le cœur limite le débit. Et il ne remplace pas le SerDes : la couche physique 5 Gbit/s et plus reste un bloc analogique.
@@ -284,7 +284,7 @@ DisplayPort n'est donc pas libre de droits, mais il coûte peu et ne bloque pas 
 
 ## Questions ouvertes et prochaines étapes
 
-Questions pour Stephane :
+Questions pour Xavier Bertaux :
 
 - [ ] Un module Wi-Fi 7 avec firmware fermé est-il acceptable, ou préfères-tu un Bluetooth LE seul, entièrement ouvert, et pas de Wi-Fi intégré ? *(Depuis tranché : voir ADR-008 et ADR-011.)*
 - [ ] Pour le DSP : compatibilité avec le code DSP56000/56300 existant, ou simplement « un DSP audio ouvert » (RISC-V + extension DSP) ?

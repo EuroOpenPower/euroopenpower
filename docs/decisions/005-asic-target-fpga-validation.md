@@ -2,8 +2,8 @@
 
 * **Date:** 2026-12-04
 * **Status:** Accepted
-* **Decided by:** Stephane (@bertauxx72), project founder
-* **Written by:** Claude (AI assistant), at Stephane's request, from the 2026-12-04 design discussions
+* **Decided by:** Xavier Bertaux (@bertauxx72), project founder
+* **Written by:** Claude (AI assistant), at Xavier Bertaux's request, from the 2026-12-04 design discussions
 * **Discussion:** 2026-12-04 design discussions; CPU feasibility study: https://claude.ai/artifact/WeJjJ5wU88MpjQdrsPQVHk
 * **Links:** Consistent with ADR-002 (SOM v1 FPGA, then SOM v2 ASIC).
 

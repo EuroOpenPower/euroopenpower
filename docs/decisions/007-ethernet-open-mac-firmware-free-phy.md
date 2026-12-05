@@ -2,8 +2,8 @@
 
 * **Date:** 2026-12-04
 * **Status:** Accepted
-* **Decided by:** Stephane (@bertauxx72), project founder
-* **Written by:** Claude (AI assistant), at Stephane's request, from the 2026-12-04 design discussions
+* **Decided by:** Xavier Bertaux (@bertauxx72), project founder
+* **Written by:** Claude (AI assistant), at Xavier Bertaux's request, from the 2026-12-04 design discussions
 * **Discussion:** 2026-12-04 design discussions; board architecture diagram: https://claude.ai/artifact/1fBMaE2Y5Vzd5m3Lrn1j3m
 
 ## 1. Context and Problem Statement

@@ -2,7 +2,7 @@
 
 * **Date:** 2026-12-04
 * **Status:** Accepted
-* **Author(s):** Project Founder(s)
+* **Author(s):** Xavier Bertaux (@bertauxx72), project founder
 
 ## 1. Decision
 1. **Physical Decoupling:** A long-lived **Carrier Motherboard** + plug-in **Compute SOM v1 (FPGA)** upgradeable to **Compute SOM v2 (ASIC)** with identical mechanical/electrical pinout.

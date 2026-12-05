@@ -2,13 +2,13 @@
 
 * **Date :** 2026-12-05
 * **Statut :** Accepté
-* **Décidé par :** Stephane (@bertauxx72), fondateur du projet
-* **Rédigé par :** Claude (assistant IA), à la demande de Stephane, d'après les échanges du 2026-12-05
+* **Décidé par :** Xavier Bertaux (@bertauxx72), fondateur du projet
+* **Rédigé par :** Claude (assistant IA), à la demande de Xavier Bertaux, d'après les échanges du 2026-12-05
 * **Discussion :** échanges de conception du 2026-12-05 ; étude CPU : [`docs/studies/etude-faisabilite-cpu.md`](../studies/etude-faisabilite-cpu.md)
 * **Liens :** **Remplace le point 1 d'ADR-001** (cœur de départ IBM A2O) ; le reste d'ADR-001 reste valable. Respecte ADR-004 (ISA stricte) et ADR-005 (ASIC, FPGA pour valider) ; licences selon ADR-009.
 
 ## 1. Contexte et problème posé
-ADR-001 retenait le cœur IBM A2O (exécution dans le désordre) comme base du CPU. L'étude CPU recommande au contraire Microwatt pour le prototype et la première puce. Stephane craignait de faire tout un travail sur un cœur à exécution dans l'ordre, puis de devoir tout refaire sur un cœur à exécution dans le désordre.
+ADR-001 retenait le cœur IBM A2O (exécution dans le désordre) comme base du CPU. L'étude CPU recommande au contraire Microwatt pour le prototype et la première puce. Xavier Bertaux craignait de faire tout un travail sur un cœur à exécution dans l'ordre, puis de devoir tout refaire sur un cœur à exécution dans le désordre.
 
 ## 2. Options envisagées
 * **Option A :** partir d'A2O, comme prévu par ADR-001.
@@ -26,7 +26,7 @@ ADR-001 retenait le cœur IBM A2O (exécution dans le désordre) comme base du C
 ## 5. Justification et conséquences
 * **Avantages :** la crainte de « tout refaire » est limitée. Selon l'estimation discutée, 60 à 70 % de l'effort se situe hors du cœur (caches L2/L3 et cohérence, interconnexion, contrôleurs mémoire et E/S, interruptions, IOMMU, firmware, pilotes, vérification) et sera réutilisé tel quel avec le futur cœur. L'unité vectorielle, conçue comme bloc séparé, est elle aussi réutilisable. Microwatt démarre déjà Linux, gère le multicœur et a déjà été gravé.
 * **Compromis / Contraintes :** deux cœurs à maintenir pendant un temps ; la discipline des interfaces communes doit être tenue dès le début. La première puce restera à basse fréquence (voir l'étude CPU).
-* **À mettre à jour :** les mentions d'A2O comme base dans `README.md`, `README.fr.md`, `NOTICE.md`, `CONTRIBUTING.md` et `docs/memory-map.md` (fait avec cette fiche). Sur décision de Stephane (2026-12-05), le dossier `rtl/cpu_a2o/` est renommé `rtl/cpu_openpower/` et le salon `#cpu-openpower-a2o` du kit de lancement devient `#cpu-openpower`, des noms valables pour les deux cœurs.
+* **À mettre à jour :** les mentions d'A2O comme base dans `README.md`, `README.fr.md`, `NOTICE.md`, `CONTRIBUTING.md` et `docs/memory-map.md` (fait avec cette fiche). Sur décision de Xavier Bertaux (2026-12-05), le dossier `rtl/cpu_a2o/` est renommé `rtl/cpu_openpower/` et le salon `#cpu-openpower-a2o` du kit de lancement devient `#cpu-openpower`, des noms valables pour les deux cœurs.
 
 ## 6. Points incertains / à vérifier
 * Les chiffres « 60 à 70 % » et « 18 à 36 mois » sont des estimations issues des échanges, non mesurées.

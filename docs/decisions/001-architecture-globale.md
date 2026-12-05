@@ -2,7 +2,7 @@
 
 * **Date :** 2026-12-04
 * **Statut :** Accepté ; point 1 (cœur de départ IBM A2O) remplacé par ADR-012 (Microwatt)
-* **Auteur(s) :** Fondateur(s) du projet
+* **Auteur(s) :** Xavier Bertaux (@bertauxx72), fondateur du projet
 
 ## 1. Contexte et problème posé
 L'industrie actuelle se concentre sur les serveurs IA, RISC-V souffre d'extensions propriétaires fragmentées, et les PC monolithiques modernes ont perdu le déterminisme temps réel audio/vidéo sous forte charge CPU.

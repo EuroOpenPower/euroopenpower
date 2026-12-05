@@ -2,7 +2,7 @@
 
 * **Date:** 2026-12-04
 * **Status:** Accepted; point 1 (IBM A2O starting core) superseded by ADR-012 (Microwatt)
-* **Author(s):** Project Founder(s)
+* **Author(s):** Xavier Bertaux (@bertauxx72), project founder
 
 ## 1. Context and Problem Statement
 Modern silicon development focuses on cloud AI servers, RISC-V faces growing vendor extension fragmentation, and monolithic PCs have lost real-time hardware determinism under heavy CPU load.
