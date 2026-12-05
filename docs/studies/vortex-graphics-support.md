@@ -12,7 +12,7 @@
 - **Graphics hardware: present in RTL.** Rasterizer, texture unit, output merger (depth, stencil, blending) and ray-tracing unit, tested in RTL simulation.
 - **For our board (Linux ppc64le), all integration work remains:** the whole stack is built and tested on x86_64 only, there is no Linux kernel driver (DRM), no display controller, and the Mesa driver is not part of upstream Mesa.
 
-Answer to Xavier: Vortex is not OpenGL-compatible today. The target is full (desktop) OpenGL and Vulkan, not OpenGL ES. The shortest path to full OpenGL would be **Zink** (OpenGL on top of Vulkan, already in Mesa), once the Vulkan driver is solid: only one driver to maintain. This is a deduction, not tested.
+Answer to Xavier: Vortex is not OpenGL-compatible today. The target is full (desktop) OpenGL and Vulkan, not OpenGL ES. To start with: **Zink** (OpenGL on top of Vulkan, already in Mesa), once the Vulkan driver is solid, with only one driver to maintain. In the long run: a real native OpenGL 4.6 driver, once the chip has evolved (Xavier's direction). This is a deduction, not tested.
 
 ## Scope and method
 
@@ -83,7 +83,8 @@ Key points for engineers:
   1. **Zink**: Mesa's OpenGL driver that runs on top of any Vulkan driver. This is the cheapest path, but it depends on the quality of the Vulkan driver.
   2. **Plug vortexpipe into Mesa's OpenGL front end**: vortexpipe being a Gallium driver, this is possible in theory, but nothing is built or tested.
 - **Project target:** **full** OpenGL (desktop OpenGL, version 4.x) and Vulkan. OpenGL ES is not a priority target (Xavier Bertaux's preference, 2026-12-05): it is mainly used for phones and ARM integrated GPUs. Zink also provides OpenGL ES at no extra cost [X].
-- Recommendation [X]: aim for Zink, to maintain a single driver (Vulkan) and get full OpenGL on top of it, as other recent GPUs do. The OpenGL level Zink reaches depends on the Vulkan features the driver provides.
+- **Xavier Bertaux's direction (2026-12-05):** **Zink to start with**, then, in the long run, a **real native OpenGL 4.6 driver** once the GPU chip has evolved. Zink gives OpenGL quickly with a single (Vulkan) driver; the native driver will come when the hardware justifies that second work item.
+- The OpenGL level Zink reaches depends on the Vulkan features the driver provides [X].
 
 ## 4. OpenCL, HIP and CUDA
 
@@ -121,6 +122,7 @@ In logical order; none is decided yet.
 | G7 | Specify the Vortex Linux DRM driver and the matching runtime backend | Linux kernel, DRM | Chip interface (G9) |
 | G8 | Design the display controller (VRAM scan-out, DisplayPort) and its KMS driver | RTL, DisplayPort, DRM/KMS | memory-map |
 | G9 | AXI (Vortex) to TileLink (VRAM) bridge and CPU–GPU link; cocotb/Verilator tests | RTL, verification | memory-map |
+| G10 | Long term: native OpenGL 4.6 driver in Mesa (Gallium), once the GPU chip has evolved (Xavier Bertaux's direction) | Mesa, OpenGL, compilers | G5, G6, evolved GPU chip |
 
 ## 7. Uncertain points
 
