@@ -72,6 +72,45 @@ This project is built as a long-term technical commons—without commercial rush
 ## Call for Contributors
 See `CONTRIBUTING.md`, `docs/memory-map.md`, and `docs/decisions/` to get started.
 
+## Getting Started
+
+A single clone is enough: the external cores (Microwatt, Vortex, A2O) are not Git submodules but [FuseSoC](https://github.com/olofk/fusesoc) libraries, fetched at the commits pinned in [`fusesoc.conf`](fusesoc.conf) (see ADR-013).
+
+```sh
+# 1. Clone this repository (it uses SHA-256: use a recent Git, tested with 2.43)
+git clone https://github.com/EuroOpenPower/euroopenpower.git
+cd euroopenpower
+
+# 2. Install FuseSoC (>= 2.0; tested with 2.4.7), ideally in a virtual environment
+python3 -m venv .venv && . .venv/bin/activate
+pip install fusesoc
+
+# 3. Fetch the pinned cores into fusesoc_libraries/ (run from the repository root)
+fusesoc library update
+
+# 4. Optional: Vortex's own dependencies (FPU, simulators), only needed to build or simulate Vortex
+git -C fusesoc_libraries/vortex submodule update --init --recursive
+```
+
+`fusesoc_libraries/` is ignored by Git. Licences of these dependencies: [`NOTICE.md`](NOTICE.md) and [`docs/studies/vortex-dependency-licences.md`](docs/studies/vortex-dependency-licences.md). To change a pinned version, edit `sync-version` in `fusesoc.conf` through a pull request.
+
+### Windows
+
+**Recommended: WSL2 with Ubuntu.** The whole toolchain (FuseSoC, GHDL, Verilator, Yosys, cocotb) is designed for Linux. In PowerShell (as administrator): `wsl --install -d Ubuntu`, restart, open "Ubuntu", then follow the steps above unchanged (`sudo apt install git python3-venv` first if needed). Work inside the Linux file system (`~/`), not under `/mnt/c/`, which is much slower.
+
+**Without WSL (FuseSoC only):** install Python from [python.org](https://www.python.org/downloads/windows/) and tick "Add python.exe to PATH", and install a recent [Git for Windows](https://git-scm.com/download/win). Then, in PowerShell:
+
+```powershell
+git clone https://github.com/EuroOpenPower/euroopenpower.git
+cd euroopenpower
+py -m venv .venv
+.venv\Scripts\Activate.ps1      # if refused: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+py -m pip install fusesoc
+fusesoc library update
+```
+
+The Git Bash (MinGW64) shell also works. These Windows steps have not been tested by the project yet; please report any problem.
+
 ## License
 * **Hardware** (chip RTL, schematics, PCB): **CERN-OHL-S-2.0**. The permissive CERN-OHL-P is excluded.
 * **Firmware, bootloaders and tools**: **GPL-3.0-or-later**. Linux kernel drivers: GPL-2.0 as required upstream; Mesa drivers: MIT.

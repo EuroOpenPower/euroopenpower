@@ -20,3 +20,6 @@ CMakeUserPresets.json
 
 # Dépendances FuseSoC récupérées / fetched FuseSoC dependencies
 fusesoc_libraries/
+
+# Environnement Python / Python virtual environment
+.venv/
