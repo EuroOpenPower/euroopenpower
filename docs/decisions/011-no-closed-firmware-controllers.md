@@ -20,10 +20,11 @@ Many motherboards use off-the-shelf controllers or microcontrollers (I/O, power 
 * Only **firmware-free** components are tolerated (e.g. PHY, DRAM), per the explicit list proposed in ADR-009.
 * Control functions (I/O, board management, etc.) run on an **embedded open core**, e.g. RISC-V (as accepted for the GPU in ADR-010) or OpenPOWER, running **free firmware** (GPL v3 per ADR-009).
 
-### Exception: storage (NVMe SSD)
+### Exception: storage drives (NVMe SSD, and any drive)
 Accepted by Stephane on 2026-12-05: no firmware-free SSD exists, and designing the project's own SSD would bring excessive manufacturing costs. The SSD is therefore tolerated, under these conditions:
 * it is **not soldered** on the board: it is a removable component chosen by the user (e.g. M.2 slot);
 * **proposed containment measures (to be decided):** an IOMMU restricting the SSD's DMA access to memory, and full-disk encryption by the CPU, so the SSD firmware only ever sees encrypted data;
+* **scope:** the exception covers any drive, since a SATA drive (SSD or hard disk) also has a closed-ROM controller. SATA is **not planned** for now, unless RAID is needed. In that case RAID would preferably be done in software (e.g. mdadm or ZFS on Linux, across several NVMe SSDs), **without a hardware RAID controller**, which would itself be a closed-firmware controller forbidden by this ADR;
 * **long-term path:** an open SSD, drawing on research projects such as OpenSSD (Cosmos+, FPGA-based).
 
 ## 4. Rejected Alternatives and Why

@@ -20,10 +20,11 @@ Beaucoup de cartes mères utilisent des contrôleurs ou microcontrôleurs du com
 * Seuls sont tolérés les composants **sans firmware** (par exemple PHY, DRAM), selon la liste explicite proposée dans ADR-009.
 * Les fonctions de contrôle (E/S, gestion de carte, etc.) passent par un **cœur ouvert embarqué**, par exemple RISC-V (comme accepté pour le GPU dans ADR-010) ou OpenPOWER, exécutant un **firmware libre** (GPL v3 selon ADR-009).
 
-### Exception : le stockage (SSD NVMe)
+### Exception : les disques de stockage (SSD NVMe, et tout disque)
 Acceptée par Stephane le 2026-12-05 : il n'existe pas de SSD sans firmware, et développer un SSD propre au projet engendrerait des coûts de fabrication trop élevés. Le SSD est donc toléré, sous ces conditions :
 * il n'est **pas soudé** sur la carte : c'est un composant amovible, choisi par l'utilisateur (connecteur M.2 par exemple) ;
 * **mesures de confinement proposées (à décider)** : une IOMMU qui limite les accès DMA du SSD à la mémoire, et le chiffrement complet du disque par le CPU, pour que le firmware du SSD ne voie que des données chiffrées ;
+* **portée :** l'exception vaut pour tout disque, car un disque SATA (SSD ou disque dur) a lui aussi un contrôleur à ROM fermée. Le SATA n'est **pas prévu** pour l'instant, sauf besoin de RAID. Dans ce cas, le RAID se ferait de préférence en logiciel (par exemple mdadm ou ZFS sous Linux, sur plusieurs SSD NVMe), **sans contrôleur RAID matériel**, qui serait lui-même un contrôleur à firmware fermé interdit par cette fiche ;
 * **piste à long terme :** un SSD ouvert, en s'inspirant de projets de recherche comme OpenSSD (Cosmos+, sur FPGA).
 
 ## 4. Alternatives écartées et pourquoi
