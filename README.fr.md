@@ -60,6 +60,9 @@ flowchart TB
 
 Consultez `CONTRIBUTING.md`, `docs/memory-map.md` et `docs/decisions/` pour rejoindre le collectif.
 
+## Appel à contributeurs
+Nous cherchons des bénévoles : pourquoi ce projet, quels profils et quels bons premiers chantiers, tout est dans [`docs/outreach/appel-contributeurs.md`](docs/outreach/appel-contributeurs.md). Voir ensuite `CONTRIBUTING.md`, `docs/memory-map.md` et `docs/decisions/`.
+
 ## Démarrer
 
 Un seul clone suffit : les cœurs externes (Microwatt, Vortex, A2O) ne sont pas des sous-modules Git mais des bibliothèques [FuseSoC](https://github.com/olofk/fusesoc), récupérées aux commits figés dans [`fusesoc.conf`](fusesoc.conf) (voir ADR-013).
