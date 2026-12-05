@@ -8,7 +8,7 @@ Ce fichier contient :
 
 1. [Le texte long (texte de référence)](#1-texte-long-texte-de-référence)
 2. [Les bons premiers chantiers](#2-bons-premiers-chantiers)
-3. [Les versions par public](#3-versions-par-public) : OpenPOWER, Microwatt/LiteX/FuseSoC, Mesa et dri-devel, Hacker News, Reddit, LinkedIn, LinuxFr.org, listes de diffusion
+3. [Les versions par public](#3-versions-par-public) : OpenPOWER, Microwatt/LiteX/FuseSoC, Mesa et dri-devel, Hacker News, Reddit, LinkedIn, LinuxFr.org, listes de diffusion, conception analogique et PDK ouverts
 4. [La version très courte](#4-version-très-courte-réseaux-sociaux-signature)
 
 ---
@@ -57,6 +57,7 @@ Nous avons choisi l'ISA Power (OpenPOWER, `ppc64le`) pour le processeur principa
 
 #### Qui nous cherchons
 
+* **Électronique analogique et mixte, conception de PHY** *(le profil le plus rare, et le plus attendu)* : PHY mémoire LPDDR4/LPDDR4X et DDR, SerDes (PCIe Gen3 pour le SSD NVMe), PLL/DLL, calibration d'impédance, E/S, sur PDK ouvert (IHP SG13G2) puis GF 22FDX. Aujourd'hui, aucun PHY mémoire ni SerDes ouvert et gravable n'existe : c'est le point dur de la puce gravée ([étude PHY](https://github.com/EuroOpenPower/euroopenpower/blob/main/docs/studies/phy-ouverts.md)). La phase FPGA n'en a pas besoin, ce qui laisse le temps de réunir ce groupe. Même un avis ponctuel sur la faisabilité nous aide.
 * **RTL / VHDL** : Microwatt (multi-cœur, caches cohérents, montée vers l'ISA 3.1), cœur dans le désordre, unités vectorielles VMX/VSX, IOMMU, contrôleurs (USB, Ethernet).
 * **Conception physique ASIC** : synthèse, placement-routage, flots ouverts (LibreLane, OpenROAD, Yosys) et commerciaux.
 * **FPGA** : portage multi-cœur sur Lattice ECP5 (chaîne ouverte) et grands FPGA, SerDes, PCIe.
@@ -69,7 +70,7 @@ Nous avons choisi l'ISA Power (OpenPOWER, `ppc64le`) pour le processeur principa
 * **Documentation et traduction** FR ↔ EN (et d'autres langues).
 * **Juridique** : statuts associatifs, licences, brevets, marques.
 
-Pas besoin d'être expert de tout. Une après-midi par mois compte.
+Pas besoin d'être expert de tout. Une après-midi par mois compte. Le rythme du projet dépendra surtout du nombre d'ingénieurs qui le rejoindront, en RTL comme en analogique.
 
 #### Par où commencer
 
@@ -105,6 +106,7 @@ Tirés des études du dépôt. Aucun n'est encore commencé. Chaque chantier a s
 | [16](https://github.com/EuroOpenPower/euroopenpower/issues/38) | Étude d'intégration du DSP audio sur PULP (ADR-017) : CV32E40P seul, PULPissimo ou grappe PULP ; prise en charge des extensions Xpulp dans GCC/LLVM ; inventaire des licences. *(Remplace l'étude DSP56300 en salle blanche.)* | DSP, RTL, outils | idem |
 | [17](https://github.com/EuroOpenPower/euroopenpower/issues/39) | Évaluer la chaîne de démarrage skiboot + petitboot sur Microwatt. | Firmware | [Déclinaison serveur](../studies/declinaison-serveur.md) |
 | [18](https://github.com/EuroOpenPower/euroopenpower/issues/40) | Relire et traduire la documentation ; préparer les statuts de l'association ; compléter `NOTICE.md`. | Rédaction, juridique | `NOTICE.md` |
+| [19](https://github.com/EuroOpenPower/euroopenpower/issues/50) | Première brique de PHY ouvert sur le PDK IHP SG13G2 : E/S DDR simple, PLL/DLL ou calibration d'impédance, en simulation, en vue d'une navette. Pour analogiciens. | Analogique, mixte, SPICE | [Étude PHY](../studies/phy-ouverts.md) |
 
 ---
 
@@ -183,7 +185,7 @@ Xavier Bertaux
 
 **Premier commentaire de l'auteur :** traduction du texte anglais de la section 3.4 de [call-for-contributors.md](call-for-contributors.md).
 
-> Bonjour HN. C'est un projet bénévole à long terme que je lance depuis la France. Le but : un ordinateur dont tout est publiable et auditable, du RTL du CPU au pilote GPU, sans blob et sans microcontrôleur à ROM fermée. Rien n'est fabriqué : le dépôt contient aujourd'hui des décisions d'architecture et des études de faisabilité, plus nos forks de Microwatt et Vortex. Trois raisons : l'Europe parle de souveraineté mais ses datacenters « souverains » tournent sur du matériel et des firmwares qu'elle ne peut pas auditer ; les fabricants de GPU délaissent le grand public au profit de l'IA ; et nous voulions une ISA à norme commune ouverte (Power) plutôt qu'une mosaïque d'extensions. L'étude de faisabilité est franche : 3 GHz n'est pas atteignable avec les PDK ouverts, une première puce sur IHP 130 nm tournerait vers 40 à 100 MHz. Nous cherchons des gens en RTL, conception physique, FPGA, Mesa/DRM et PCB. Les critiques sont bienvenues.
+> Bonjour HN. C'est un projet bénévole à long terme que je lance depuis la France. Le but : un ordinateur dont tout est publiable et auditable, du RTL du CPU au pilote GPU, sans blob et sans microcontrôleur à ROM fermée. Rien n'est fabriqué : le dépôt contient aujourd'hui des décisions d'architecture et des études de faisabilité, plus nos forks de Microwatt et Vortex. Trois raisons : l'Europe parle de souveraineté mais ses datacenters « souverains » tournent sur du matériel et des firmwares qu'elle ne peut pas auditer ; les fabricants de GPU délaissent le grand public au profit de l'IA ; et nous voulions une ISA à norme commune ouverte (Power) plutôt qu'une mosaïque d'extensions. L'étude de faisabilité est franche : 3 GHz n'est pas atteignable avec les PDK ouverts, une première puce sur IHP 130 nm tournerait vers 40 à 100 MHz. Nous cherchons des gens en RTL, conception physique, FPGA, Mesa/DRM et PCB, et surtout des concepteurs analogiques et mixtes : il n'existe aucun PHY mémoire ni SerDes ouvert et gravable, et c'est notre point dur pour la puce gravée. Les critiques sont bienvenues.
 
 ### 3.5 Reddit
 
@@ -195,6 +197,7 @@ Lire les règles de chaque sous-forum avant de publier (voir [README](README.md)
 * **r/FPGA** : « Notre première étape concrète est Microwatt sur ECP5 avec la chaîne ouverte, puis le GPU Vortex sur FPGA. »
 * **r/RISCV** : « RISC-V est au cœur de notre GPU (Vortex) et de notre puce d'E/S (VexRiscv). Pour le CPU principal nous avons choisi OpenPOWER ; voici pourquoi, et nous aimerions votre avis. »
 * **r/hardware** : « Un projet bénévole qui veut construire, à long terme, un GPU grand public ouvert, alors que les grands fabricants se tournent vers l'IA. »
+* **r/chipdesign** : « Il n'existe aucun PHY mémoire ni SerDes ouvert et gravable. Nous cherchons des concepteurs analogiques et mixtes pour en faire un, à commencer par un PHY LPDDR4X. »
 * **r/opensource**, **r/linux_hardware** : « Aucun blob, aucun microcontrôleur à firmware fermé : tout est publié sous CERN-OHL-S et GPL. »
 
 **Corps commun** (traduction du texte anglais à publier, section 3.5 de [call-for-contributors.md](call-for-contributors.md)) :
@@ -209,6 +212,8 @@ Lire les règles de chaque sous-forum avant de publier (voir [README](README.md)
 > **Pourquoi** : une vraie indépendance numérique européenne (du matériel auditable, pas des clouds « souverains » sur des machines étrangères) ; des fabricants de GPU qui délaissent le grand public pour l'IA ; une ISA à norme commune ouverte plutôt que des extensions propres à chaque fabricant.
 >
 > **État, honnêtement** : rien n'est fabriqué. Décisions et études de faisabilité rédigées (FR/EN) ; pas encore de RTL maison. Pas de délai. Financement plus tard par pré-commandes (carte FPGA d'abord).
+>
+> **Profil le plus recherché** : concepteurs analogiques et mixtes pour des PHY mémoire et SerDes ouverts, qui n'existent pas encore.
 >
 > **Bons premiers chantiers** : Microwatt sur le PDK ouvert IHP 130 nm ; Microwatt sur ECP5 ; CI cocotb/Verilator ; CI de Vortex et CTS Vulkan sous SimX ; Wi-Fi à firmware libre (AR9271).
 >
@@ -229,7 +234,9 @@ EuroOpenPower veut concevoir un ordinateur entièrement ouvert, du processeur au
 
 Soyons honnêtes : rien n'est encore fabriqué. Nous avons posé les décisions d'architecture et les études de faisabilité. C'est un projet de long terme, bénévole, financé à terme par des pré-commandes.
 
-Nous cherchons des profils RTL/VHDL, conception ASIC, FPGA, PCB, firmware, noyau Linux, Mesa/Vulkan, DSP, vérification, documentation et juridique. Même quelques heures par mois comptent.
+Le profil le plus rare : ingénieurs en électronique analogique et mixte (PHY mémoire, SerDes). Aucun PHY de ce type n'existe encore en version ouverte, et c'est la clé de la puce gravée.
+
+Nous cherchons aussi des profils RTL/VHDL, conception ASIC, FPGA, PCB, firmware, noyau Linux, Mesa/Vulkan, DSP, vérification, documentation et juridique. Même quelques heures par mois comptent.
 
 👉 https://github.com/EuroOpenPower/euroopenpower
 
@@ -249,7 +256,9 @@ L'architecture reprend l'esprit des machines à coprocesseurs (SGI, Amiga, Atari
 
 Où en est-on ? Nulle part côté silicium, et je préfère le dire. Il y a un registre de 16 décisions d'architecture, des études (CPU, filières de gravure européennes et taïwanaises, pile graphique Vortex, déclinaison serveur), les forks de Microwatt et Vortex intégrés par FuseSoC. Tout en français et en anglais. Licences CERN-OHL-S pour le matériel, GPL pour les firmwares.
 
-Des chantiers sont prêts à être pris : synthèse de Microwatt sur le PDK ouvert d'IHP, Microwatt sur ECP5, CTS Vulkan sur le simulateur Vortex, Wi-Fi à firmware libre avec l'AR9271, schéma KiCad de la chaîne audio… La liste complète est dans le dépôt.
+Le chantier le plus difficile, et le moins couru, est analogique : il n'existe aucun PHY mémoire ni SerDes ouvert et gravable. Si tu as déjà dessiné une PLL, une E/S DDR ou un SerDes, ton avis nous intéresse, même ponctuellement.
+
+D'autres chantiers sont prêts à être pris : synthèse de Microwatt sur le PDK ouvert d'IHP, Microwatt sur ECP5, CTS Vulkan sur le simulateur Vortex, Wi-Fi à firmware libre avec l'AR9271, schéma KiCad de la chaîne audio… La liste complète est dans le dépôt.
 
 https://github.com/EuroOpenPower/euroopenpower
 
@@ -260,6 +269,28 @@ Critiques bienvenues, elles font avancer le projet.
 **Objet :** [ANN] EuroOpenPower : ordinateur entièrement ouvert, appel à contributeurs bénévoles
 
 Reprendre le texte long (section 1) en texte brut, sans émojis, et terminer par les cinq premiers chantiers et le lien du dépôt.
+
+### 3.9 Conception analogique et PDK ouverts
+
+Pour toucher les ingénieurs analogiques et mixtes, profil le plus rare du projet. Le texte à publier est en anglais, section 3.8 de [call-for-contributors.md](call-for-contributors.md) ; ci-dessous sa traduction. Lieux possibles : communautés des PDK ouverts (IHP SG13G2, SkyWater, GF180), communauté FOSSi, r/chipdesign, et courriel direct aux laboratoires européens cités par l'étude PHY (ETH Zurich, RPTU Kaiserslautern, IHP). **[À vérifier]** les règles de chaque lieu avant de publier.
+
+**Titre :** PHY mémoire et SerDes ouverts pour un ordinateur entièrement ouvert : nous cherchons des concepteurs analogiques et mixtes
+
+Bonjour,
+
+EuroOpenPower est un projet bénévole à long terme : un ordinateur entièrement ouvert, avec un CPU OpenPOWER (base Microwatt), un GPU séparé basé sur Vortex avec sa propre VRAM et un DSP audio, sans aucun firmware fermé (ADR-011). Rien n'est encore fabriqué.
+
+Notre étude des PHY confirme ce que beaucoup d'entre vous savent déjà : il n'existe aucun PHY mémoire (DDR4/LPDDR4 et au-delà) ni SerDes ouvert, gravable et éprouvé en silicium. Les FPGA couvrent notre première phase, mais la puce gravée (première cible GF 22FDX, puces de test sur IHP SG13G2) en aura besoin. Les PHY DDR sous licence dépendent en général d'un firmware d'entraînement fermé, que nos règles excluent.
+
+La piste proposée, non tranchée : un premier PHY LPDDR4/LPDDR4X ouvert, partagé par la RAM du CPU et la VRAM du GPU de première génération, derrière une interface DFI pour rester remplaçable, avec un entraînement fait par notre propre code libre ; puis un SerDes PCIe Gen3 pour le SSD NVMe ; en commençant par des briques simples (E/S DDR, PLL/DLL, calibration d'impédance) sur les navettes IHP. Nous aimerions l'avis de personnes qui ont conçu des PHY DDR/LPDDR, des SerDes, des PLL/DLL ou des E/S :
+
+1. Un PHY LPDDR4X ouvert est-il réaliste pour une équipe bénévole associée à un laboratoire, et à quel nœud ?
+2. Que prototyperiez-vous en premier sur un PDK ouvert ?
+3. Que sous-estimons-nous ?
+
+Un avis ponctuel nous aide déjà. Étude (FR/EN) : https://github.com/EuroOpenPower/euroopenpower/blob/main/docs/studies/phy-ouverts.md
+
+Xavier Bertaux
 
 ---
 
