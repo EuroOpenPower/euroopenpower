@@ -70,7 +70,7 @@ flowchart TB
 This project is built as a long-term technical commons—without commercial rush or artificial deadlines. We validate every block in simulation before committing hardware funds, and future physical manufacturing (FPGA Compute SOM, then ASIC SOM) will strictly follow a **build-to-order / pre-order** model once prototypes are validated.
 
 ## Call for Contributors
-See `CONTRIBUTING.md`, `docs/memory-map.md`, and `docs/decisions/` to get started.
+We are looking for volunteers: why the project exists, who we need and good first work items are in [`docs/outreach/call-for-contributors.md`](docs/outreach/call-for-contributors.md). Then see `CONTRIBUTING.md`, `docs/memory-map.md`, and `docs/decisions/` to get started.
 
 ## Getting Started
 
