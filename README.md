@@ -94,6 +94,18 @@ git -C fusesoc_libraries/vortex submodule update --init --recursive
 
 `fusesoc_libraries/` is ignored by Git. Licences of these dependencies: [`NOTICE.md`](NOTICE.md) and [`docs/studies/vortex-dependency-licences.md`](docs/studies/vortex-dependency-licences.md). To change a pinned version, edit `sync-version` in `fusesoc.conf` through a pull request.
 
+### Troubleshooting
+
+* **Python too recent (e.g. Fedora 45 with Python 3.15):** `pip install fusesoc` succeeds, but `fusesoc library update` fails with Python errors. Use Python 3.12 in a virtual environment (reported to work on Fedora 45; FuseSoC 2.4.7 also tested with Python 3.13):
+  ```sh
+  sudo dnf install python3.12            # Debian/Ubuntu: sudo apt install python3.12-venv (if available)
+  python3.12 -m venv ~/.venv-eop
+  source ~/.venv-eop/bin/activate
+  pip install fusesoc
+  fusesoc library update
+  ```
+* **Only Microwatt is fetched:** your clone predates the addition of Vortex and A2O to `fusesoc.conf`. Update it first with `git pull`, then run `fusesoc library update` again.
+
 ### Windows
 
 **Recommended: WSL2 with Ubuntu.** The whole toolchain (FuseSoC, GHDL, Verilator, Yosys, cocotb) is designed for Linux. In PowerShell (as administrator): `wsl --install -d Ubuntu`, restart, open "Ubuntu", then follow the steps above unchanged (`sudo apt install git python3-venv` first if needed). Work inside the Linux file system (`~/`), not under `/mnt/c/`, which is much slower.
