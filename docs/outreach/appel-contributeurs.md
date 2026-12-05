@@ -106,6 +106,7 @@ Tirés des études du dépôt. Aucun n'est encore commencé. Chaque chantier a s
 | [16](https://github.com/EuroOpenPower/euroopenpower/issues/38) | Étude d'intégration du DSP audio sur PULP (ADR-017) : CV32E40P seul, PULPissimo ou grappe PULP ; prise en charge des extensions Xpulp dans GCC/LLVM ; inventaire des licences. *(Remplace l'étude DSP56300 en salle blanche.)* | DSP, RTL, outils | idem |
 | [17](https://github.com/EuroOpenPower/euroopenpower/issues/39) | Évaluer la chaîne de démarrage skiboot + petitboot sur Microwatt. | Firmware | [Déclinaison serveur](../studies/declinaison-serveur.md) |
 | [18](https://github.com/EuroOpenPower/euroopenpower/issues/40) | Relire et traduire la documentation ; préparer les statuts de l'association ; compléter `NOTICE.md`. | Rédaction, juridique | `NOTICE.md` |
+| [19](https://github.com/EuroOpenPower/euroopenpower/issues/50) | Première brique de PHY ouvert sur le PDK IHP SG13G2 : E/S DDR simple, PLL/DLL ou calibration d'impédance, en simulation, en vue d'une navette. Pour analogiciens. | Analogique, mixte, SPICE | [Étude PHY](../studies/phy-ouverts.md) |
 
 ---
 
