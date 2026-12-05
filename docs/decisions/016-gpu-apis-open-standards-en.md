@@ -28,6 +28,6 @@ Vortex's documentation refers to CUDA: as a programming model for its APIs, and 
 * **Conformance:** claiming OpenCL or Vulkan conformance and using their logos requires passing the Khronos Group conformance tests, with a paid membership. The project can implement these standards without that certification.
 
 ## 6. Uncertainties / to verify
-* **Actual state in Vortex:** OpenCL 1.2 only (not OpenCL 3.0); the level of Vulkan support through Mesa on Vortex must be checked by testing.
+* **Actual state in Vortex:** OpenCL 1.2 only (not OpenCL 3.0); Vulkan goes through the "vortexpipe" Mesa driver, in a Mesa fork, with partial coverage tested in simulation. Details in the study [`vortex-graphics-support.md`](../studies/vortex-graphics-support.md); hardware testing still to do.
 * **CuPBoP:** licence, maturity and fit with Vortex to be checked before any use.
 * **Khronos certification:** cost and conditions to be checked; to be weighed against the refusal of paid certifications (registry index, ADR-009).

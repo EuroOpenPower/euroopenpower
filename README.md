@@ -17,6 +17,55 @@ We have lost the spirit of the legendary creative workstations of the 1980s and 
 * **An On-Board GPU with Shared "Chip RAM":** Based on the open-source **Vortex** graphics architecture (Mesa / Vulkan compatible), soldered directly onto the motherboard with dedicated VRAM, yet directly memory-mapped into the OpenPOWER CPU's address space—eliminating unnecessary memory copies.
 * **A 100% Open, Repairable Motherboard:** Open schematics (**CERN-OHL-S v2**, strongly reciprocal), open internal interconnects (**TileLink / Wishbone**), and an open-source Baseboard Management Controller (BMC).
 
+## The Board at a Glance
+Simplified integration diagram, as the project sees it today. Dotted lines are proposals still open; legend and details in [`docs/studies/integration-diagram.md`](docs/studies/integration-diagram.md).
+
+```mermaid
+flowchart TB
+    DRAM[("System DRAM")]
+    FLASH[("Boot SPI flash")]
+
+    subgraph SOC["OpenPOWER CPU SoC"]
+        CPU["Microwatt CPU, 8 cores<br/>coherent L2/L3 caches"]
+        IOMMU["Mandatory IOMMU (ADR-015)<br/>single gate for all DMA"]
+        CPU --- IOMMU
+    end
+
+    DRAM <--> CPU
+    FLASH --> CPU
+
+    subgraph GPUC["GPU chip"]
+        GPU["Vortex GPU"]
+        VRAM[("Dedicated VRAM")]
+        GPU <--> VRAM
+    end
+
+    subgraph DSPC["DSP chip"]
+        DSP["Audio DSP"]
+        DMEM[("Small dedicated memory")]
+        DSP <--> DMEM
+    end
+
+    subgraph IOC["I/O chip"]
+        IO["Open RISC-V core + DMA"]
+    end
+
+    IOMMU <-.->|"custom link 16 to 32 GB/s (proposed)"| GPU
+    IOMMU <-.->|"custom link, under 1 GB/s (proposed)"| DSP
+    IOMMU <-->|"point-to-point link 8 to 16 GB/s"| IO
+    DSP <-.->|"audio (proposed)"| GPU
+
+    GPU --> DP["DisplayPort output"]
+    DSP --> DAC["8-channel DAC<br/>2.0 to 5.1 jacks"]
+    IO --> NVME["3 × M.2 NVMe PCIe x4"]
+    IO --> USB["Fast USB"]
+    IO --> ETH["Ethernet RJ45<br/>firmware-free PHY"]
+    IO -.-> WIFI["M.2 Wi-Fi (proposed choice)"]
+    IO --> BT["Bluetooth"]
+
+    NOPCI["No PCI/PCIe expansion slots (ADR-014)"]
+```
+
 ## Roadmap: Long-Term, Pragmatic, and Build-to-Order
 This project is built as a long-term technical commons—without commercial rush or artificial deadlines. We validate every block in simulation before committing hardware funds, and future physical manufacturing (FPGA Compute SOM, then ASIC SOM) will strictly follow a **build-to-order / pre-order** model once prototypes are validated.
 
