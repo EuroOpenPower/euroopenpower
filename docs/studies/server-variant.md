@@ -88,7 +88,7 @@
 
 ### 4.4 25 to 100 Gbit/s networking
 
-- **On the logic side, open designs exist**: [Corundum](https://github.com/corundum/corundum) is an open 10/25/100 Gbit/s FPGA NIC, with open MAC and PHY at 10 and 25 Gbit/s; 100 Gbit/s on AMD FPGAs, however, uses the vendor's CMAC block. **[Verified]** Licence to confirm. **[To verify]**
+- **On the logic side, open designs exist**: [Corundum](https://github.com/corundum/corundum) is an open 10/25/100 Gbit/s FPGA NIC, with open MAC and PHY at 10 and 25 Gbit/s; 100 Gbit/s on AMD FPGAs, however, uses the vendor's CMAC block. **[Verified]** 2-clause BSD licence (see 4.10).
 - **On the physical side, the blocker is the SerDes** (25 Gbit/s and faster serial transceiver). Open PDKs (130 to 180 nm) cannot reach these rates; an advanced node will be needed, with a SerDes designed by the project or an open IP that does not yet exist at that level. **[To verify]**
 - **Commercial NICs**: almost all embed closed firmware, which ADR-011 forbids. The MAC must therefore stay in the project's chip, as for the consumer RJ45 (ADR-007). Optical modules (SFP28, QSFP28) often contain a small microcontroller: **to be decided** against ADR-011. **[Inferred]**
 
@@ -117,6 +117,33 @@ ADR-014 excludes PCIe expansion slots. For a server, having no expansion at all 
 - **Verified boot**: same chain for both ranges (signed skiboot, petitboot, kernel). **[Inferred]**
 - **Hardware root of trust**: a commercial TPM chip has closed firmware. An open alternative is [OpenTitan](https://opentitan.org) (Apache 2.0). **[To verify]** its availability as a discrete chip. A root of trust integrated into the I/O chip is another option, shared by both ranges.
 - **Memory encryption**: see 4.1.
+
+### 4.10 Datacentre storage and fast network cards (outlook)
+
+*Questions from Xavier Bertaux (5 December 2026): three SSDs in RAID will not be enough in a datacentre; should iSCSI or similar be planned on the I/O bus? Are 25/100 Gbit/s cards closed?*
+
+**Datacentre storage goes over the network, not over a special bus.** The consumer board's three M.2 slots are enough for a workstation, not for a datacentre. But the answer is not an extra bus: servers reach shared storage over Ethernet, using software protocols. **[Inferred]**
+
+| Protocol or system | Principle | Status on Linux and `ppc64le` |
+| :-- | :-- | :-- |
+| **iSCSI** | SCSI commands carried over TCP/IP; the historical standard | Initiator and target in the Linux kernel for a long time **[To verify]** for versions; no special hardware |
+| **NVMe/TCP** | NVMe commands carried over TCP/IP; modern successor to iSCSI, lower latency | In the Linux kernel since version 5.0 (2019), host and target; NVMe/TCP 1.0 specification published in May 2021 ([Wikipedia](https://en.wikipedia.org/wiki/NVMe_over_TCP)) **[Verified]**. Works on any Ethernet card |
+| **NVMe over RDMA (RoCE v2)** | NVMe commands with direct access to remote memory, bypassing the processor | In the kernel; needs an RDMA-capable network card **[To verify]** for status on `ppc64le` |
+| **Ceph** | Open distributed storage (block, object, file) spread over many servers | `ppc64le` packages published by IBM (IBM Storage Ceph 5 to 8) and by the CentOS storage group ([IBM](https://public.dhe.ibm.com/ibmdl/export/pub/storage/ceph/8/rhel9/ppc64le/?C=M&O=D)) **[Verified]** |
+
+**Design consequences [Inferred]**:
+- **I/O chip**: no change in principle. iSCSI and NVMe/TCP are software. What matters is **network bandwidth** (25 to 100 Gbit/s) and, later, **offloads** in the open MAC: checksum computation, TCP segmentation, and possibly RDMA (RoCE v2) for NVMe over RDMA.
+- **Two server profiles**: compute servers with few local disks, and **storage servers** with 12 to 24 front NVMe bays (U.2 or E1.S/E3.S), hot-swappable, managed by Ceph. SSDs stay under ADR-011's exception and ADR-015's IOMMU confinement.
+- **Consistency with the consumer board**: the same NVMe driver, the same IOMMU and the same open MAC serve both ranges. A workstation can even reach datacentre storage over NVMe/TCP without special hardware.
+
+**Commercial 25/100 Gbit/s cards: open drivers, closed firmware.**
+- Common cards (NVIDIA/Mellanox ConnectX, Intel E810, Broadcom) have drivers in the Linux kernel (`mlx5`, `ice`, `bnxt_en`), but their **internal firmware is closed** and shipped as binaries. **[To verify]** model by model. They therefore contradict ADR-011, and for servers ADR-014 excludes PCIe expansion slots anyway.
+- **Open alternatives**:
+  - [Corundum](https://github.com/corundum/corundum) (University of California San Diego): 10/25/100 Gbit/s FPGA NIC, **2-clause BSD licence** ([LICENSE](https://github.com/corundum/corundum/blob/master/LICENSE)) **[Verified]**. Open MAC and PHY at 10 and 25 Gbit/s; at 100 Gbit/s on AMD FPGAs it uses the vendor's CMAC block. **[Verified]**
+  - [OpenNIC](https://github.com/Xilinx/open-nic-shell) (AMD): 100 Gbit/s NIC shell for Alveo cards, under the **Apache 2.0 licence**, but it relies on AMD's proprietary QDMA and CMAC blocks. **[Verified]** Less open than Corundum.
+  - Corundum's **logic** (packet queues, DMA, scheduling) can be reused in the project's I/O chip, next to ADR-007's open MAC. **[Inferred]** Its BSD licence is compatible with CERN-OHL-S (ADR-009). **[To verify]** legally.
+- **Hard point**: the **SerDes** (serial transceiver) at 25 Gbit/s and above. No open, manufacturable SerDes at these rates is known; on FPGAs the vendor's built-in transceivers do this work. It will have to be designed (16/12 nm node or finer) or an open IP awaited. **[To verify]** This blocker is the same as for DDR5 memory (section 4.3).
+- **Optical modules** (SFP28, QSFP28): see section 4.4. Passive copper cables (DAC) have no microcontroller, only a small identification memory, and avoid the problem for links of a few metres. **[To verify]**
 
 ## 5. `ppc64le` server software ecosystem
 
@@ -239,7 +266,6 @@ Amounts are **approximate** and must be rechecked before any decision. **[To ver
 - Hypervisor mode support in Microwatt (absent according to the CPU study, to reconfirm).
 - Minimum ISA level required by each recent server distribution (RHEL 10 in particular).
 - Existence of an open DDR5 PHY and 25 Gbit/s SerDes usable in ASIC.
-- Corundum's exact licence.
 - Status of the *Protected Execution Facility* in the published ISA 3.1.
 - Availability of OpenTitan as a discrete chip.
 - How power supplies and optical modules are treated under ADR-011.

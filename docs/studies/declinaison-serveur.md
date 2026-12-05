@@ -88,7 +88,7 @@
 
 ### 4.4 Réseau 25 à 100 Gbit/s
 
-- **Côté logique, l'ouvert existe** : [Corundum](https://github.com/corundum/corundum) est une carte réseau ouverte 10/25/100 Gbit/s sur FPGA, avec MAC et PHY ouverts à 10 et 25 Gbit/s ; le 100 Gbit/s sur FPGA AMD utilise toutefois le bloc CMAC du fabricant. **[Vérifié]** Licence à confirmer. **[À vérifier]**
+- **Côté logique, l'ouvert existe** : [Corundum](https://github.com/corundum/corundum) est une carte réseau ouverte 10/25/100 Gbit/s sur FPGA, avec MAC et PHY ouverts à 10 et 25 Gbit/s ; le 100 Gbit/s sur FPGA AMD utilise toutefois le bloc CMAC du fabricant. **[Vérifié]** Licence BSD à 2 clauses (voir 4.10).
 - **Côté physique, le verrou est le SerDes** (émetteur-récepteur série à 25 Gbit/s et plus). Les PDK ouverts (130 à 180 nm) ne permettent pas ces débits ; il faudra un nœud avancé et un SerDes conçu par le projet ou une IP ouverte qui n'existe pas encore à ce niveau. **[À vérifier]**
 - **Cartes réseau du commerce** : elles embarquent presque toutes un firmware fermé, ce qu'interdit ADR-011. Le MAC doit donc rester dans la puce du projet, comme pour le RJ45 grand public (ADR-007). Les modules optiques (SFP28, QSFP28) contiennent souvent un petit microcontrôleur : **point à trancher** au regard d'ADR-011. **[Déduit]**
 
@@ -117,6 +117,33 @@ ADR-014 exclut les emplacements PCIe d'extension. En serveur, l'absence totale d
 - **Démarrage vérifié** : même chaîne pour les deux gammes (skiboot, petitboot, noyau signés). **[Déduit]**
 - **Racine de confiance matérielle** : une puce TPM du commerce a un firmware fermé. Une alternative ouverte est [OpenTitan](https://opentitan.org) (Apache 2.0). **[À vérifier]** son état de disponibilité en puce discrète. Une racine de confiance intégrée à la puce d'E/S est une autre piste, commune aux deux gammes.
 - **Chiffrement mémoire** : voir 4.1.
+
+### 4.10 Stockage de datacenter et cartes réseau rapides (perspective)
+
+*Questions de Xavier Bertaux (5 décembre 2026) : trois SSD en RAID ne suffiront pas en datacenter ; faut-il prévoir de l'iSCSI ou équivalent sur le bus d'E/S ? Les cartes 25/100 Gbit/s sont-elles fermées ?*
+
+**Le stockage d'un datacenter passe par le réseau, pas par un bus spécial.** Les trois emplacements M.2 de la carte grand public suffisent pour un poste de travail, pas pour un datacenter. Mais la solution n'est pas d'ajouter un bus particulier : les serveurs accèdent au stockage partagé par le réseau Ethernet, avec des protocoles logiciels. **[Déduit]**
+
+| Protocole ou système | Principe | État sous Linux et `ppc64le` |
+| :-- | :-- | :-- |
+| **iSCSI** | Commandes SCSI transportées sur TCP/IP ; standard historique | Initiateur et cible dans le noyau Linux depuis longtemps **[À vérifier]** pour les versions ; sans matériel particulier |
+| **NVMe/TCP** | Commandes NVMe transportées sur TCP/IP ; successeur moderne d'iSCSI, latence plus faible | Dans le noyau Linux depuis la version 5.0 (2019), côté client et côté cible ; spécification NVMe/TCP 1.0 publiée en mai 2021 ([Wikipédia](https://en.wikipedia.org/wiki/NVMe_over_TCP)) **[Vérifié]**. Fonctionne sur n'importe quelle carte Ethernet |
+| **NVMe over RDMA (RoCE v2)** | Commandes NVMe avec accès direct à la mémoire distante, sans passer par le processeur | Dans le noyau ; demande une carte réseau capable de RDMA **[À vérifier]** pour l'état sur `ppc64le` |
+| **Ceph** | Stockage distribué ouvert (blocs, objets, fichiers) réparti sur de nombreux serveurs | Paquets `ppc64le` publiés par IBM (IBM Storage Ceph 5 à 8) et par le groupe de stockage de CentOS ([IBM](https://public.dhe.ibm.com/ibmdl/export/pub/storage/ceph/8/rhel9/ppc64le/?C=M&O=D)) **[Vérifié]** |
+
+**Conséquences pour la conception [Déduit]** :
+- **Puce d'E/S** : aucune modification de principe. iSCSI et NVMe/TCP sont du logiciel. Ce qui compte est le **débit du réseau** (25 à 100 Gbit/s) et, plus tard, des **accélérations** dans le MAC ouvert : calcul des sommes de contrôle, découpage TCP, et éventuellement RDMA (RoCE v2) pour NVMe over RDMA.
+- **Deux profils de serveurs** : des serveurs de calcul avec peu de disques locaux, et des **serveurs de stockage** avec 12 à 24 baies NVMe en façade (U.2 ou E1.S/E3.S), remplaçables à chaud, gérés par Ceph. Les SSD restent sous l'exception d'ADR-011 et le confinement IOMMU d'ADR-015.
+- **Cohérence avec la carte grand public** : le même pilote NVMe, la même IOMMU et le même MAC ouvert servent aux deux gammes. Un poste de travail peut même accéder au stockage du datacenter par NVMe/TCP sans matériel particulier.
+
+**Les cartes 25/100 Gbit/s du commerce : pilotes ouverts, firmware fermé.**
+- Les cartes courantes (NVIDIA/Mellanox ConnectX, Intel E810, Broadcom) ont des pilotes intégrés au noyau Linux (`mlx5`, `ice`, `bnxt_en`), mais leur **firmware interne est fermé** et livré sous forme binaire. **[À vérifier]** modèle par modèle. Elles sont donc contraires à ADR-011, et en serveur ADR-014 exclut de toute façon les emplacements PCIe d'extension.
+- **Alternatives ouvertes** :
+  - [Corundum](https://github.com/corundum/corundum) (Université de Californie à San Diego) : carte réseau 10/25/100 Gbit/s sur FPGA, **licence BSD à 2 clauses** ([LICENSE](https://github.com/corundum/corundum/blob/master/LICENSE)) **[Vérifié]**. MAC et PHY ouverts à 10 et 25 Gbit/s ; à 100 Gbit/s sur FPGA AMD, il utilise le bloc CMAC du fabricant. **[Vérifié]**
+  - [OpenNIC](https://github.com/Xilinx/open-nic-shell) (AMD) : coque de carte réseau 100 Gbit/s sur cartes Alveo, sous **licence Apache 2.0**, mais elle s'appuie sur les blocs QDMA et CMAC propriétaires d'AMD. **[Vérifié]** Moins ouverte que Corundum.
+  - La **logique** de Corundum (files de paquets, DMA, ordonnancement) peut être reprise dans la puce d'E/S du projet, à côté du MAC ouvert d'ADR-007. **[Déduit]** Sa licence BSD est compatible avec CERN-OHL-S (ADR-009). **[À vérifier]** juridiquement.
+- **Point dur** : le **SerDes** (émetteur-récepteur série) à 25 Gbit/s et plus. Aucun SerDes ouvert gravable à ces débits n'est connu ; sur FPGA, ce sont les émetteurs-récepteurs intégrés du fabricant qui font ce travail. Il faudra le concevoir (nœud de 16/12 nm ou plus fin) ou attendre une IP ouverte. **[À vérifier]** Ce verrou est le même que pour la mémoire DDR5 (section 4.3).
+- **Modules optiques** (SFP28, QSFP28) : voir section 4.4. Les câbles cuivre passifs (DAC) n'ont pas de microcontrôleur, seulement une petite mémoire d'identification, et contournent le problème pour des liaisons de quelques mètres. **[À vérifier]**
 
 ## 5. Écosystème logiciel serveur `ppc64le`
 
@@ -239,7 +266,6 @@ Les montants sont **approximatifs** et à revérifier avant toute décision. **[
 - Support du mode hyperviseur dans Microwatt (absent selon l'étude CPU, à reconfirmer).
 - Niveau d'ISA minimal exigé par chaque distribution serveur récente (en particulier RHEL 10).
 - Existence d'un PHY DDR5 et d'un SerDes 25 Gbit/s ouverts utilisables en ASIC.
-- Licence exacte de Corundum.
 - Statut de la *Protected Execution Facility* dans l'ISA 3.1 publiée.
 - Disponibilité d'OpenTitan en puce discrète.
 - Traitement des alimentations et des modules optiques au regard d'ADR-011.
