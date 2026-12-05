@@ -35,7 +35,9 @@ L'association a pour objet :
 
 ### Article 3 – Principes fondateurs
 
-Les principes suivants s'imposent à tous les organes de l'association, à ses membres et à ses partenaires. Ils ne peuvent être modifiés que dans les conditions renforcées de l'article 18.
+Les principes suivants s'imposent à tous les organes de l'association, à ses membres et à ses partenaires, **sans limite de durée**. Ils constituent le cahier des charges fondamental du projet. Ils ne peuvent être que **renforcés**, jamais affaiblis, dans les conditions de l'article 18.
+
+Les choix techniques détaillés (cœur de processeur retenu, finesse de gravure, interfaces) restent, eux, révisables par le comité technique d'architecture selon l'article 17, à condition de respecter ces principes : un projet sur plusieurs décennies doit pouvoir suivre l'évolution des technologies sans trahir ses principes.
 
 1. **Ouverture totale.** Les conceptions matérielles sont publiées sous licence fortement réciproque (CERN-OHL-S-2.0) et les micrologiciels sous licence GNU GPL version 3 ou ultérieure, selon la décision ADR-009 du registre. Aucune conception de l'association ne peut être placée sous une licence moins ouverte ou propriétaire.
 2. **Aucun code fermé, aucune porte dérobée.** Aucun micrologiciel fermé, aucun bloc de propriété intellectuelle fermé et aucune porte dérobée ne sont admis dans les conceptions de l'association. Tout micrologiciel doit pouvoir être audité, modifié et réinstallé par l'utilisateur.
@@ -170,9 +172,13 @@ Les premiers membres du bureau sont désignés par l'assemblée constitutive.
 L'assemblée générale extraordinaire est convoquée par le bureau ou à la demande d'au moins un quart des membres ayant le droit de vote. Elle seule peut modifier les statuts, décider la dissolution ou une fusion.
 
 * Les modifications des statuts sont adoptées à la majorité des **deux tiers** des suffrages exprimés, la moitié au moins des membres ayant le droit de vote étant présents, représentés ou ayant voté à distance. Faute de quorum, une seconde assemblée est convoquée et délibère sans condition de quorum.
-* Les **articles 3, 13 et 22** (principes fondateurs, indépendance, licences) ne peuvent être modifiés qu'à la majorité des **trois quarts** des suffrages exprimés. Aucune modification ne peut avoir pour effet de rendre une conception de l'association moins ouverte, d'autoriser du code fermé ou une porte dérobée, ou de donner un droit de décision à un financeur.
+* **Clause de verrouillage.** Les **articles 3, 13, 22, 24 et le présent alinéa** (principes fondateurs, indépendance, licences, dévolution, verrouillage) sont intangibles quant à leur sens. Ils ne peuvent être modifiés que pour **renforcer** l'ouverture, la transparence ou l'indépendance du projet, ou pour une rectification de forme qui n'en change pas la portée. Aucune modification ne peut avoir pour effet de rendre une conception de l'association moins ouverte, d'autoriser du code fermé ou une porte dérobée, de soumettre les fabricants à une redevance, ou de donner un droit de décision à un financeur.
+* Même dans ces limites, une modification de ces articles exige : l'**unanimité des membres ayant le droit de vote** (et non des seuls présents), lors de **deux assemblées générales extraordinaires successives séparées d'au moins douze mois**, après un avis écrit du comité technique d'architecture publié dans le registre des décisions.
+* Une délibération contraire à ce verrouillage est réputée **contraire à l'objet de l'association**. Tout membre peut en demander l'annulation en justice.
 
-> *Option à valider par Xavier Bertaux : ajouter que, pendant les [cinq] premières années, toute modification des articles 3, 13 et 22 requiert en plus l'accord du membre fondateur à l'origine du projet.*
+> *Option à valider par Xavier Bertaux : ajouter que, de son vivant, toute modification de ces articles requiert en plus l'accord du membre fondateur à l'origine du projet.*
+>
+> *Limite juridique (voir la fiche pratique, section 8) : en droit français, une association est un contrat entre ses membres ; une interdiction absolue et perpétuelle de modifier les statuts n'est pas garantie devant un juge, et les membres peuvent toujours dissoudre l'association. Le verrou le plus solide est ailleurs : les licences copyleft et l'absence de cession de droits (article 22).*
 
 ### Article 19 – Registre des décisions
 
@@ -192,7 +198,7 @@ Un règlement intérieur, adopté par l'assemblée générale, précise les pré
 
 ### Article 22 – Licences et contributions
 
-Les conceptions de l'association sont publiées sous les licences définies par le registre des décisions (ADR-009), sans possibilité de les placer sous une licence moins ouverte. Les contributeurs conservent leurs droits d'auteur et certifient l'origine de leurs contributions selon le *Developer Certificate of Origin* (DCO) en vigueur dans le dépôt. L'association n'exige aucune cession de droits.
+Les conceptions de l'association sont publiées sous les licences définies par le registre des décisions (ADR-009), sans possibilité de les placer sous une licence moins ouverte. Les contributeurs conservent leurs droits d'auteur et certifient l'origine de leurs contributions selon le *Developer Certificate of Origin* (DCO) en vigueur dans le dépôt. L'association n'exige et n'accepte **aucune cession de droits** : elle ne détient donc pas, et ne pourra jamais détenir seule, le pouvoir de changer la licence des conceptions publiées. Ce qui a été publié sous licence ouverte le reste.
 
 ### Article 23 – Marque
 
@@ -206,7 +212,7 @@ L'association peut déposer une marque destinée à identifier les produits conf
 
 La dissolution est prononcée par l'assemblée générale extraordinaire à la majorité des deux tiers des suffrages exprimés. Elle désigne un ou plusieurs liquidateurs.
 
-L'actif net éventuel est attribué à un ou plusieurs organismes à but non lucratif poursuivant un objet similaire (matériel ou logiciel libre et ouvert), désignés par l'assemblée. Il ne peut en aucun cas être attribué aux membres. Les conceptions restent publiées sous leurs licences ouvertes. La marque est transférée à l'organisme bénéficiaire, à charge pour lui de respecter l'article 23, ou à défaut abandonnée.
+L'actif net éventuel est attribué à un ou plusieurs organismes à but non lucratif poursuivant un objet similaire (matériel ou logiciel libre et ouvert), désignés par l'assemblée, et dont les statuts reprennent les principes fondateurs de l'article 3. Il ne peut en aucun cas être attribué aux membres. Les conceptions restent publiées sous leurs licences ouvertes. La marque est transférée à l'organisme bénéficiaire, à charge pour lui de respecter l'article 23, ou à défaut abandonnée.
 
 Les pré-commandes non honorées sont remboursées en priorité sur l'actif, avant toute attribution.
 

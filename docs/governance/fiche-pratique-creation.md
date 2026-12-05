@@ -60,7 +60,7 @@ Le souhait du projet est double : accueillir les contributions du monde entier, 
 
 Le projet de statuts protège le cahier des charges **par les règles, pas par la nationalité** :
 
-* principes fondateurs modifiables seulement aux trois quarts (articles 3 et 18) ;
+* principes fondateurs verrouillés : ils ne peuvent être que renforcés, à l'unanimité (articles 3 et 18, section 8) ;
 * aucun droit de décision lié à un financement (article 13, exigence de Xavier) ;
 * comité technique élu sur la base des contributions publiques, avec déclaration d'intérêts et abstention, y compris pour toute obligation de transmettre des informations ou d'insérer une fonction cachée (article 17) ;
 * décisions publiques et nominatives (article 19) ;
@@ -76,7 +76,7 @@ Une association française ne peut pas simplement « déménager » en Suisse. L
 
 1. Validité d'un **refus d'adhésion** et d'une **radiation** fondés sur le non-respect des principes fondateurs (articles 8 et 10).
 2. Licéité d'une clause réservant des sièges selon la **nationalité ou la résidence** (section 5), si elle était envisagée.
-3. Force des **majorités renforcées** (trois quarts) et de l'éventuel **accord du fondateur** pour modifier les articles 3, 13 et 22.
+3. Majorités de l'article 18 pour les autres articles (deux tiers, quorum de la moitié) et vote à distance pour le quorum.
 4. Rédaction de l'**article 13** (indépendance face aux financeurs) au regard des règles du mécénat, du parrainage et des conventions de subvention publique ou européenne.
 5. **Pré-commandes** : régime des avances, conditions générales de vente, droit de la consommation (droit de rétractation pour la vente à distance), garantie légale, remboursement en cas d'abandon.
 6. **Fiscalité** : franchise des impôts commerciaux, sectorisation ou filiale, rescrit pour les reçus fiscaux.
@@ -84,6 +84,29 @@ Une association française ne peut pas simplement « déménager » en Suisse. L
 8. **Marque** : marque collective ou marque de certification, et lien avec la politique de marque de `NOTICE.md`.
 9. Validité de la **dévolution** de l'actif et de la marque, et du transfert vers une association suisse.
 10. **Responsabilité des dirigeants** liée aux produits vendus (responsabilité du fait des produits défectueux, conformité CE).
+11. **Portée de la clause de verrouillage** (article 18) : validité de l'unanimité de tous les membres, du double vote à 12 mois, de la clause « à cliquet » et de l'éventuel accord du fondateur ; risque lié à la prohibition des engagements perpétuels (section 8).
+12. **Fondation ou fonds de dotation** détenant la marque : forme, coût, calendrier (section 8).
+
+## 8. Pérennité des principes : ce qui est possible et ses limites
+
+Xavier Bertaux souhaite que personne, dans le futur, ne puisse modifier le cahier des charges du projet, qui doit durer des décennies.
+
+**Ce que les statuts prévoient (articles 3, 18, 22 et 24) :**
+
+* les principes fondateurs ne peuvent être que **renforcés**, jamais affaiblis (clause « à cliquet ») ;
+* même pour les renforcer, il faut l'**unanimité de tous les membres votants**, lors de **deux assemblées séparées d'au moins 12 mois** ;
+* une délibération contraire est réputée contraire à l'objet, et tout membre peut en demander l'annulation ;
+* en cas de dissolution, les biens et la marque ne peuvent aller qu'à un organisme qui reprend les mêmes principes ;
+* l'association ne détient aucun droit d'auteur cédé : elle ne peut pas, seule, changer la licence de ce qui est publié.
+
+**Distinction importante :** les statuts gèlent les **principes** (ouverture, aucun code fermé, aucune porte dérobée, ISA OpenPOWER stricte, gratuité pour les fabricants, indépendance), pas les **choix techniques** détaillés. Ces derniers doivent pouvoir évoluer : le projet a déjà remplacé A2O par Microwatt (ADR-012). Geler la technique pour des décennies condamnerait le projet à l'obsolescence.
+
+**Limites, à faire confirmer par un juriste :**
+
+1. **Une interdiction absolue n'est pas garantie.** L'association est un contrat entre ses membres. Une clause interdisant à jamais toute modification n'est pas garantie devant un juge : si tous les membres d'une génération future voulaient changer les statuts, ou dissoudre l'association et en créer une autre, il est peu probable qu'un tribunal les en empêche. Le Code civil prohibe aussi les engagements perpétuels (article 1210), ce qui pourrait être invoqué. *Non vérifié par une jurisprudence précise : incertitude signalée.*
+2. **Le vrai verrou est la licence.** Tout ce qui est publié sous CERN-OHL-S ou GPL le reste pour toujours : une licence accordée ne peut pas être retirée pour les copies déjà diffusées, et sans cession de droits, il faudrait l'accord de chaque contributeur pour changer la licence. Une association qui dériverait ne pourrait donc jamais refermer le travail déjà fait ; quiconque pourrait reprendre le projet ouvert sous un autre nom.
+3. **La marque est le deuxième verrou.** Celui qui détient la marque décide qui peut dire « conforme EuroOpenPower ». La confier, à terme, à une structure plus stable (voir ci-dessous) protège le nom.
+4. **Une fondation est plus stable qu'une association.** En droit suisse, le but d'une fondation ne peut être modifié par l'autorité de surveillance que s'il est devenu illicite, contraire aux mœurs ou impossible à atteindre (Code civil suisse, art. 86) ; depuis le 1er janvier 2024, le fondateur peut se réserver dans l'acte un droit de modification, au plus tous les dix ans (art. 86a). Une fondation n'a pas de membres qui votent : son but est quasi intangible. En France, une fondation ou un fonds de dotation exige une dotation initiale (montant à vérifier). **Piste à terme :** quand le projet aura des ressources, créer une fondation (suisse de préférence) qui détiendra la marque et garantira les principes, l'association restant la communauté des contributeurs.
 
 ## Sources (consultées le 2026-12-05)
 
@@ -92,4 +115,5 @@ Une association française ne peut pas simplement « déménager » en Suisse. L
 * [Publication de la création au Journal officiel – service-public.gouv.fr (F34721)](https://www.service-public.gouv.fr/associations/vosdroits/F34721)
 * [Démarche en ligne e-Création – service-public.gouv.fr (R1757)](https://www.service-public.gouv.fr/particuliers/vosdroits/R1757)
 * [Franchise des impôts commerciaux – BOFiP](https://bofip.impots.gouv.fr/bofip/2659-PGP.html) et [assistant-juridique.fr (montant 2026)](https://www.assistant-juridique.fr/activite_lucrative_franchise_impots.jsp)
+* [Fondation suisse : transformation et dissolution – Weka (17 septembre 2025)](https://www.weka.ch/themes/droit/droit-des-societes/autres-formes-de-societes/article/fondation-suisse-transformation-et-dissolution-de-la-fondation/) et [Code civil suisse, art. 86 à 86a](https://www.droit-bilingue.ch/fr-en/2/21/210-86-117.html)
 * [Loi du 1er juillet 1901 et décret du 16 août 1901 – Légifrance](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000668093)

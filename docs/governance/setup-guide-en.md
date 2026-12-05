@@ -60,7 +60,7 @@ The project wants two things: to welcome contributions from all over the world, 
 
 The draft statutes protect the specification **through rules, not nationality**:
 
-* founding principles changeable only by a three-quarters majority (Articles 3 and 18);
+* founding principles locked: they can only be strengthened, unanimously (Articles 3 and 18, section 8);
 * no decision-making right attached to funding (Article 13, Xavier's requirement);
 * a technical committee elected on public contributions, with declarations of interest and abstention, including for any obligation to pass on information or insert a hidden feature (Article 17);
 * public decisions with names (Article 19);
@@ -76,7 +76,7 @@ A French association cannot simply "move" to Switzerland. The possible route is 
 
 1. Validity of **refusing membership** and of **exclusion** based on non-compliance with the founding principles (Articles 8 and 10).
 2. Lawfulness of a clause reserving seats by **nationality or residence** (section 5), if it were considered.
-3. Strength of the **reinforced majorities** (three quarters) and of a possible **founder consent** for amending Articles 3, 13 and 22.
+3. Article 18 majorities for the other articles (two thirds, quorum of half) and remote voting counting towards the quorum.
 4. Wording of **Article 13** (independence from funders) with respect to patronage, sponsorship and public or EU grant agreement rules.
 5. **Pre-orders**: rules on advances, general terms of sale, consumer law (withdrawal right for distance selling), legal warranty, refunds if abandoned.
 6. **Tax**: commercial-tax allowance, ring-fencing or subsidiary, tax ruling for donation receipts.
@@ -84,6 +84,29 @@ A French association cannot simply "move" to Switzerland. The possible route is 
 8. **Trademark**: collective mark or certification mark, and link with the trademark policy in `NOTICE.md`.
 9. Validity of the **allocation** of assets and trademark on dissolution, and of the transfer to a Swiss association.
 10. **Officers' liability** for products sold (defective-product liability, CE conformity).
+11. **Scope of the lock clause** (Article 18): validity of unanimity of all members, the double vote 12 months apart, the ratchet clause and possible founder consent; risk from the ban on perpetual commitments (section 8).
+12. **Foundation or endowment fund** holding the trademark: form, cost, timing (section 8).
+
+## 8. Making the principles last: what is possible and its limits
+
+Xavier Bertaux wants nobody, in the future, to be able to change the project's specification, as the project is meant to last for decades.
+
+**What the statutes provide (Articles 3, 18, 22 and 24):**
+
+* the founding principles can only be **strengthened**, never weakened (a "ratchet" clause);
+* even to strengthen them, **unanimity of all voting members** is required, at **two meetings at least 12 months apart**;
+* a contrary resolution is deemed contrary to the purpose, and any member may ask for its annulment;
+* on dissolution, assets and the trademark may only go to a body that takes over the same principles;
+* the association holds no assigned copyright: it cannot, on its own, change the licence of what has been published.
+
+**Important distinction:** the statutes freeze the **principles** (openness, no closed code, no backdoor, strict OpenPOWER ISA, no fees for manufacturers, independence), not the detailed **technical choices**. Those must be able to evolve: the project has already replaced A2O with Microwatt (ADR-012). Freezing the technology for decades would doom the project to obsolescence.
+
+**Limits, to be confirmed by a lawyer:**
+
+1. **An absolute ban is not guaranteed.** An association is a contract between its members. A clause forbidding any amendment forever is not guaranteed in court: if all members of a future generation wanted to change the statutes, or dissolve the association and create another, a court is unlikely to stop them. The French Civil Code also prohibits perpetual commitments (Article 1210), which could be invoked. *Not checked against specific case law: uncertainty flagged.*
+2. **The real lock is the licence.** Everything published under CERN-OHL-S or GPL stays so forever: a granted licence cannot be withdrawn for copies already distributed, and without rights assignment, changing the licence would need every contributor's consent. An association that drifted could never close the work already done; anyone could carry on the open project under another name.
+3. **The trademark is the second lock.** Whoever holds the trademark decides who may claim "EuroOpenPower compliant". Entrusting it, in time, to a more stable structure (see below) protects the name.
+4. **A foundation is more stable than an association.** Under Swiss law, a foundation's purpose can only be changed by the supervisory authority if it has become unlawful, immoral or impossible to achieve (Swiss Civil Code, Art. 86); since 1 January 2024 the founder may reserve in the deed a right to amend it, at most every ten years (Art. 86a). A foundation has no voting members: its purpose is near-unalterable. In France, a foundation or endowment fund requires an initial endowment (amount to check). **Longer-term path:** once the project has resources, create a foundation (preferably Swiss) to hold the trademark and guarantee the principles, while the association remains the contributors' community.
 
 ## Sources (checked on 2026-12-05)
 
@@ -92,4 +115,5 @@ A French association cannot simply "move" to Switzerland. The possible route is 
 * [Publishing the creation in the Journal officiel – service-public.gouv.fr (F34721)](https://www.service-public.gouv.fr/associations/vosdroits/F34721)
 * [e-Création online service – service-public.gouv.fr (R1757)](https://www.service-public.gouv.fr/particuliers/vosdroits/R1757)
 * [Commercial-tax allowance – BOFiP](https://bofip.impots.gouv.fr/bofip/2659-PGP.html) and [assistant-juridique.fr (2026 amount)](https://www.assistant-juridique.fr/activite_lucrative_franchise_impots.jsp)
+* [Swiss foundation: transformation and dissolution – Weka (17 September 2025, in French)](https://www.weka.ch/themes/droit/droit-des-societes/autres-formes-de-societes/article/fondation-suisse-transformation-et-dissolution-de-la-fondation/) and [Swiss Civil Code, Art. 86 to 86a](https://www.droit-bilingue.ch/fr-en/2/21/210-86-117.html)
 * [Law of 1 July 1901 and decree of 16 August 1901 – Légifrance](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000668093)

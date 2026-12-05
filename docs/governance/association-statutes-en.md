@@ -35,7 +35,9 @@ The association's purpose is:
 
 ### Article 3 – Founding principles
 
-The following principles bind every body of the association, its members and its partners. They may only be changed under the reinforced conditions of Article 18.
+The following principles bind every body of the association, its members and its partners, **with no time limit**. They form the project's fundamental specification. They may only be **strengthened**, never weakened, under the conditions of Article 18.
+
+Detailed technical choices (chosen processor core, process node, interfaces) remain open to revision by the Technical Architecture Committee under Article 17, provided they respect these principles: a project spanning decades must be able to follow technological change without betraying its principles.
 
 1. **Full openness.** Hardware designs are published under a strongly reciprocal licence (CERN-OHL-S-2.0) and firmware under the GNU GPL version 3 or later, as per decision ADR-009 in the register. No design of the association may be placed under a less open or proprietary licence.
 2. **No closed code, no backdoor.** No closed firmware, no closed intellectual-property block and no backdoor are allowed in the association's designs. All firmware must be auditable, modifiable and reinstallable by the user.
@@ -170,9 +172,13 @@ The first board members are appointed by the founding meeting.
 The extraordinary general meeting is convened by the board or at the request of at least a quarter of the members entitled to vote. Only it may amend the statutes, decide dissolution or a merger.
 
 * Amendments to the statutes require a **two-thirds** majority of votes cast, with at least half of the members entitled to vote present, represented or voting remotely. If the quorum is not met, a second meeting is convened and deliberates with no quorum.
-* **Articles 3, 13 and 22** (founding principles, independence, licences) may only be amended by a **three-quarters** majority of votes cast. No amendment may make a design of the association less open, allow closed code or a backdoor, or give a funder any decision-making right.
+* **Lock clause.** **Articles 3, 13, 22, 24 and this paragraph** (founding principles, independence, licences, allocation on dissolution, lock) are unalterable in substance. They may only be amended to **strengthen** the project's openness, transparency or independence, or for a purely formal correction that does not change their scope. No amendment may make a design of the association less open, allow closed code or a backdoor, impose a royalty on manufacturers, or give a funder any decision-making right.
+* Even within these limits, amending these articles requires **unanimity of all members entitled to vote** (not only those present), at **two successive extraordinary general meetings at least twelve months apart**, after a written opinion of the Technical Architecture Committee published in the decision register.
+* A resolution contrary to this lock is deemed **contrary to the association's purpose**. Any member may ask a court to annul it.
 
-> *Option for Xavier Bertaux to decide: add that, during the first [five] years, any amendment to Articles 3, 13 and 22 also requires the consent of the founding member who started the project.*
+> *Option for Xavier Bertaux to decide: add that, during his lifetime, any amendment to these articles also requires the consent of the founding member who started the project.*
+>
+> *Legal limit (see the setup guide, section 8): under French law an association is a contract between its members; an absolute, perpetual ban on amending the statutes is not guaranteed in court, and members can always dissolve the association. The strongest lock lies elsewhere: copyleft licences and the absence of any rights assignment (Article 22).*
 
 ### Article 19 – Register of decisions
 
@@ -192,7 +198,7 @@ Internal rules, adopted by the general meeting, detail these statutes: remote vo
 
 ### Article 22 – Licences and contributions
 
-The association's designs are published under the licences defined in the decision register (ADR-009), and may not be placed under a less open licence. Contributors keep their copyright and certify the origin of their contributions under the Developer Certificate of Origin (DCO) used in the repository. The association requires no assignment of rights.
+The association's designs are published under the licences defined in the decision register (ADR-009), and may not be placed under a less open licence. Contributors keep their copyright and certify the origin of their contributions under the Developer Certificate of Origin (DCO) used in the repository. The association neither requires nor accepts **any assignment of rights**: it therefore does not hold, and can never hold on its own, the power to relicense published designs. What has been published under an open licence stays so.
 
 ### Article 23 – Trademark
 
@@ -206,7 +212,7 @@ The association may register a trademark identifying products that conform to it
 
 Dissolution is decided by the extraordinary general meeting by a two-thirds majority of votes cast. It appoints one or more liquidators.
 
-Any net assets go to one or more non-profit organisations with a similar purpose (free and open hardware or software), designated by the meeting. They may never go to members. The designs remain published under their open licences. The trademark is transferred to the receiving organisation, which must respect Article 23, or otherwise abandoned.
+Any net assets go to one or more non-profit organisations with a similar purpose (free and open hardware or software), designated by the meeting, whose statutes take over the founding principles of Article 3. They may never go to members. The designs remain published under their open licences. The trademark is transferred to the receiving organisation, which must respect Article 23, or otherwise abandoned.
 
 Unfulfilled pre-orders are refunded from the assets first, before any allocation.
 
