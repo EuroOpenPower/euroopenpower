@@ -20,7 +20,7 @@ This project incorporates and extends foundational open-source hardware componen
 ### A. CPU Core Base: Microwatt (see ADR-012)
 * **Original Copyright:** © IBM Corp. 2019
 * **Upstream License:** Creative Commons Attribution 4.0 International (CC-BY-4.0). Full text: [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt). Rights to physically implement a Power ISA-compliant core come from the OpenPOWER Power ISA EULA.
-* **Origin:** Microwatt repository (https://github.com/antonblanchard/microwatt), OpenPOWER Foundation project.
+* **Origin:** Microwatt repository (https://github.com/antonblanchard/microwatt), OpenPOWER Foundation project. Project fork: https://github.com/EuroOpenPower/microwatt, fetched via FuseSoC at a pinned commit (`fusesoc.conf`, see ADR-013); its files are not copied into this repository.
 * **Planned modifications:** Power ISA 3.1 SFFS compliance, separate VMX/VSX vector unit, multi-core integration with coherent L2/L3 caches.
 
 ### A2. Reference for the future out-of-order core: IBM A2O Processor Core
