@@ -32,6 +32,8 @@ docs/decisions/ADR-009 (acceptée le 2026-12-05).
                                  + LICENSES/Apache-2.0.txt
       Vortex GPU              -> Apache-2.0
                                  LICENSES/Apache-2.0.txt
+      PULP / PULPissimo (DSP) -> SHL-0.51 (Solderpad Hardware License v0.51)
+                                 LICENSES/SHL-0.51.txt
 
 Each file should carry an SPDX-License-Identifier header. Attributions for
 third-party components are listed in NOTICE.md.

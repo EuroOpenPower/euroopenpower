@@ -21,6 +21,8 @@ Le projet veut un DSP audio dédié, dans l'esprit du DSP56001 de l'Atari Falcon
 * **Précision de Xavier Bertaux :** sa réserve sur RISC-V (ADR-003) vise RISC-V comme **plateforme du processeur principal**, et ses extensions fermées et payantes. Elle ne vise pas des extensions ouvertes et libres comme Xpulp, publiées sous licence libre.
 * L'héritage DSP56001 et Falcon est **architectural**, pas logiciel : un coprocesseur dédié à l'audio, avec sa mémoire et un lien direct vers le GPU. La compatibilité avec le code assembleur DSP56k n'est pas visée.
 
+**Mise en œuvre (2026-12-05) :** Xavier Bertaux a créé le fork https://github.com/EuroOpenPower/pulpissimo. Il est déclaré dans `fusesoc.conf` (ADR-013), figé sur le commit `bfc3d9a1ef72443464509a22d948f0a6f5b65b4c`. Les quelque 40 blocs dont PULPissimo dépend (dont le cœur CV32E40P) sont récupérés par l'outil **Bender**, aux commits figés dans son `Bender.lock` (voir `rtl/dsp_audio/README.fr.md`).
+
 ## 4. Alternatives écartées et pourquoi
 * **Option A :** tout le cœur, ses outils (assembleur, compilateur, débogueur) et sa vérification seraient à écrire. Les points juridiques (nom, documentation Motorola/NXP) restent à éclaircir. Le seul gain serait de réutiliser du vieux code DSP56k, ce qui n'est pas un objectif.
 * **Option C :** la latence audio deviendrait moins prévisible, et l'audio dépendrait de la charge graphique. Cela va contre l'idée d'un coprocesseur audio dédié.

@@ -36,6 +36,12 @@ This project incorporates and extends foundational open-source hardware componen
 * **Third-party submodules of Vortex** (`third_party/`: cvfpu, HardFloat, Berkeley SoftFloat, Ramulator 2, cocogfx) have their own licences, inventoried in `docs/studies/vortex-dependency-licences.md`; they must be listed here before any of them is used in the design. That study also flags ARM proprietary files present in Vortex (`hw/syn/libs/cln28hp*`), which the project must not use.
 * **Modifications by [Nom de votre Fondation]:** Dedicated 3D rasterization pipeline optimizations, removal of non-graphics AI/Tensor blocks, dedicated VRAM controller adaptation, and autonomous command ring-buffer interface (licensed under `Apache-2.0 AND CERN-OHL-S-2.0`).
 
+### B2. Audio DSP Base: PULPissimo (see ADR-017)
+* **Original Copyright:** ETH Zurich and University of Bologna
+* **Upstream License:** SolderPad Hardware License v0.51 (based on Apache 2.0). Full text: [`LICENSES/SHL-0.51.txt`](LICENSES/SHL-0.51.txt).
+* **Origin:** PULPissimo (https://github.com/pulp-platform/pulpissimo). Project fork: https://github.com/EuroOpenPower/pulpissimo, fetched via FuseSoC at a pinned commit (`fusesoc.conf`, see ADR-013); its files are not copied into this repository.
+* **Dependencies:** about 40 IP blocks (CV32E40P core, FPnew, uDMA peripherals, AXI, common_cells, etc.) fetched by the **Bender** tool at the commits pinned in PULPissimo's `Bender.lock`; their licences (mostly Solderpad 0.51 or Apache 2.0) are to be inventoried before use. The optional "proprietary verification IPs" (commercial SPI/I2C/I2S models, `target/sim/vip/`) must not be used.
+
 ### C. Reference: IBM A2I Processor Core
 * **Original Copyright:** © IBM Corp. 2020
 * **Upstream License:** same IBM-modified Apache License 2.0 as A2O (identical licence file upstream).
@@ -43,7 +49,7 @@ This project incorporates and extends foundational open-source hardware componen
 * **Status:** reference only; include this entry's attribution if any A2I-derived code is added to the repository.
 
 ### Rules for Apache-2.0 material
-* Files derived from Microwatt, A2O, A2I or Vortex **keep their original copyright and licence notices** (CC-BY-4.0 or Apache-2.0), and the upstream `NOTICE` content, if any, must be carried over (Apache-2.0, Section 4).
+* Files derived from Microwatt, A2O, A2I, Vortex or PULP **keep their original copyright and licence notices** (CC-BY-4.0, Apache-2.0 or SHL-0.51), and the upstream `NOTICE` content, if any, must be carried over (Apache-2.0, Section 4).
 * New contributions follow the project licences (see `docs/decisions/` ADR-009, accepted on 2026-12-05, and the `LICENSE` file).
 * Compatibility of Apache-2.0 (and IBM's modified version) with CERN-OHL-S-2.0 and GPL-3.0 is analysed in ADR-009 and must be confirmed legally.
 
