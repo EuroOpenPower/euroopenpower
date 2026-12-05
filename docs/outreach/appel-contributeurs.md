@@ -102,7 +102,7 @@ Tirés des études du dépôt. Aucun n'est encore commencé. Chaque chantier a s
 | [13](https://github.com/EuroOpenPower/euroopenpower/issues/35) | Évaluer le Wi-Fi à firmware libre : AR9271 (open-ath9k-htc-firmware) et AR7010 + AR9280/AR9287 ; mesurer débit et état des pilotes. | Linux, réseau | [Registre, sujets ouverts](../decisions/README.md) |
 | [14](https://github.com/EuroOpenPower/euroopenpower/issues/36) | Recenser les contrôleurs hôte USB 2.0 (EHCI) ouverts, ou estimer l'effort pour en écrire un. | RTL, USB | [Architecture carte](../studies/architecture-carte.md) |
 | [15](https://github.com/EuroOpenPower/euroopenpower/issues/37) | Schéma KiCad de référence de la chaîne audio (DAC 8 canaux TI PCM1690 en TDM, trois jacks). | PCB, audio | idem |
-| [16](https://github.com/EuroOpenPower/euroopenpower/issues/38) | Étude d'un DSP audio ouvert compatible DSP56300 en salle blanche (*clean-room*) : faisabilité, points juridiques. | DSP, juridique | idem |
+| [16](https://github.com/EuroOpenPower/euroopenpower/issues/38) | Étude d'intégration du DSP audio sur PULP (ADR-017) : CV32E40P seul, PULPissimo ou grappe PULP ; prise en charge des extensions Xpulp dans GCC/LLVM ; inventaire des licences. *(Remplace l'étude DSP56300 en salle blanche.)* | DSP, RTL, outils | idem |
 | [17](https://github.com/EuroOpenPower/euroopenpower/issues/39) | Évaluer la chaîne de démarrage skiboot + petitboot sur Microwatt. | Firmware | [Déclinaison serveur](../studies/declinaison-serveur.md) |
 | [18](https://github.com/EuroOpenPower/euroopenpower/issues/40) | Relire et traduire la documentation ; préparer les statuts de l'association ; compléter `NOTICE.md`. | Rédaction, juridique | `NOTICE.md` |
 

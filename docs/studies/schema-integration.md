@@ -25,7 +25,7 @@ flowchart TB
     end
 
     subgraph DSPC["Puce DSP"]
-        DSP["DSP audio"]
+        DSP["DSP audio (PULP)"]
         DMEM[("Petite mémoire dédiée")]
         DSP <--> DMEM
     end
@@ -52,7 +52,7 @@ flowchart TB
 
 ## Lecture
 
-* **Traits pleins** : choix acceptés dans les fiches ADR (CPU Microwatt, ADR-012 ; GPU et DSP en puces séparées avec mémoire dédiée, ADR-006 ; GPU Vortex, ADR-010 ; Ethernet, ADR-007 ; IOMMU, ADR-015 ; pas d'emplacement d'extension, ADR-014).
+* **Traits pleins** : choix acceptés dans les fiches ADR (CPU Microwatt, ADR-012 ; GPU et DSP en puces séparées avec mémoire dédiée, ADR-006 ; GPU Vortex, ADR-010 ; DSP PULP, ADR-017 ; Ethernet, ADR-007 ; IOMMU, ADR-015 ; pas d'emplacement d'extension, ADR-014).
 * **Pointillés** : propositions encore ouvertes. Les liens maison CPU–GPU et CPU–DSP, le lien direct DSP–GPU pour l'audio et le choix du Wi-Fi ne sont pas décidés.
 * **Débits** : ordres de grandeur par sens, pour la future puce rapide ; ils restent à confirmer par l'étude du lien entre puces. La première puce (130 nm, sans SerDes) aura des débits plus faibles.
 * **IOMMU** : tous les accès DMA du GPU, du DSP et de la puce d'entrées-sorties passent par elle, pour confiner les composants fermés tolérés (SSD, Wi-Fi).

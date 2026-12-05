@@ -32,6 +32,7 @@ Selon Xavier Bertaux, fondateur du projet : les dirigeants européens revendique
 | 014 | Pas de multitude de ports d'extension, plateforme matérielle fixe (vise les slots PCI/PCIe ; USB, DisplayPort, Ethernet, M.2 SSD et Wi-Fi hors règle) | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](014-peu-de-ports-extension.md) | [EN](014-few-expansion-ports-en.md) |
 | 015 | Tout composant fermé toléré doit avoir un pilote intégré au noyau Linux officiel (compatibilité avec les distributions) | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](015-composants-fermes-pilote-linux-integre.md) | [EN](015-closed-components-mainline-linux-driver-en.md) |
 | 016 | API du GPU : normes ouvertes OpenCL et Vulkan, CUDA en compatibilité optionnelle | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](016-api-gpu-normes-ouvertes.md) | [EN](016-gpu-apis-open-standards-en.md) |
+| 017 | DSP audio basé sur PULP (RISC-V CV32E40P avec extensions Xpulp ouvertes), au lieu d'un cœur DSP56300 écrit en salle blanche | Accepté | Xavier Bertaux (@bertauxx72) | 2026-12-05 | [FR](017-dsp-base-pulp.md) | [EN](017-dsp-based-on-pulp-en.md) |
 
 Les documents d'étude (hypothèses, non des décisions) sont dans [`docs/studies/`](../studies/README.md).
 

@@ -13,7 +13,7 @@ We have lost the spirit of the legendary creative workstations of the 1980s and 
 **EuroOpenPower** is a long-term, open-source collaborative initiative to design the complete architecture of a modern personal computer—auditable from end to end, free of proprietary binary blobs, and independent from Big Tech:
 
 * **A Unified, Mature Compute Core (OpenPOWER 64-bit `ppc64le`):** We chose the **OpenPOWER** architecture, whose specification (Power ISA 3.x) is open, royalty-free, strictly governed against fragmentation, and natively supported by mainline Linux, GCC, and LLVM. Our goal is to build a multi-core *Out-of-Order* processor targeting **3 GHz** (starting from the open-source **Microwatt** core for the first chip, with an out-of-order core designed in parallel; see ADR-012).
-* **A Dedicated, Deterministic Hardware Audio DSP:** Inspired by the Motorola DSP56000, our motherboard integrates a physically isolated audio subsystem (**Microwatt** core + hardware MAC/FFT accelerators + native I2S/TDM/MIDI interfaces) backed by its own dedicated SRAM (**Audio Chip RAM**). Even with the main CPU at 100% load, audio processing runs at ultra-low latency with zero dropouts.
+* **A Dedicated, Deterministic Hardware Audio DSP:** Inspired by the Motorola DSP56000, our motherboard integrates a physically isolated audio subsystem (open **PULP** RISC-V cores with Xpulp DSP extensions, ADR-017, + hardware MAC/FFT accelerators + native I2S/TDM/MIDI interfaces) backed by its own dedicated SRAM (**Audio Chip RAM**). Even with the main CPU at 100% load, audio processing runs at ultra-low latency with zero dropouts.
 * **An On-Board GPU with Shared "Chip RAM":** Based on the open-source **Vortex** graphics architecture (Mesa / Vulkan compatible), soldered directly onto the motherboard with dedicated VRAM, yet directly memory-mapped into the OpenPOWER CPU's address space—eliminating unnecessary memory copies.
 * **A 100% Open, Repairable Motherboard:** Open schematics (**CERN-OHL-S v2**, strongly reciprocal), open internal interconnects (**TileLink / Wishbone**), and an open-source Baseboard Management Controller (BMC).
 
@@ -41,7 +41,7 @@ flowchart TB
     end
 
     subgraph DSPC["DSP chip"]
-        DSP["Audio DSP"]
+        DSP["Audio DSP (PULP)"]
         DMEM[("Small dedicated memory")]
         DSP <--> DMEM
     end

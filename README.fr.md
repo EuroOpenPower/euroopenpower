@@ -5,7 +5,7 @@ L'industrie actuelle des semi-conducteurs concentre ses efforts sur les serveurs
 
 ## Notre vision : une station de travail OpenPOWER moderne
 * **CPU OpenPOWER 64-bit (`ppc64le`) :** Cluster multicœur *Out-of-Order* partant du cœur libre **Microwatt** pour la première puce, avec un cœur *Out-of-Order* conçu en parallèle (voir ADR-012), visant la conformité Power ISA 3.1 LCS (avec unités vectorielles VSX) et 3 GHz en ASIC.
-* **DSP Audio matériel dédié :** Inspiré du Motorola DSP56000, isolé du bus principal (cœur **Microwatt** + accélérateurs MAC/FFT + SRAM dédiée *Audio Chip RAM*) pour une latence < 1 ms sans décrochage.
+* **DSP Audio matériel dédié :** Inspiré du Motorola DSP56000, isolé du bus principal (cœurs RISC-V ouverts **PULP** avec extensions DSP Xpulp, ADR-017, + accélérateurs MAC/FFT + SRAM dédiée *Audio Chip RAM*) pour une latence < 1 ms sans décrochage.
 * **GPU intégré avec mémoire partagée « Chip RAM » :** Basé sur **Vortex** (Mesa/Vulkan), soudé sur la carte mère avec sa VRAM directement adressable par le CPU.
 * **Approche modulaire (Carte Mère + SOM) et fabrication à la commande (*Build-to-Order*).**
 
@@ -33,7 +33,7 @@ flowchart TB
     end
 
     subgraph DSPC["Puce DSP"]
-        DSP["DSP audio"]
+        DSP["DSP audio (PULP)"]
         DMEM[("Petite mémoire dédiée")]
         DSP <--> DMEM
     end
