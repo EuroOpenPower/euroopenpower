@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Bons premiers chantiers / Good first work items"
+    url: https://github.com/EuroOpenPower/euroopenpower/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22
+    about: "Chantiers prêts à être pris / Work items ready to be taken"
+  - name: "Appel à contributeurs / Call for contributors"
+    url: https://github.com/EuroOpenPower/euroopenpower/blob/main/docs/outreach/call-for-contributors.md
+    about: "Pourquoi le projet, profils recherchés / Why the project, profiles wanted"

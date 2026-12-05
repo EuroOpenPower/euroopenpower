@@ -74,8 +74,8 @@ You don't need to be an expert in everything. One afternoon a month counts.
 #### Where to start
 
 1. Read the [README](https://github.com/EuroOpenPower/euroopenpower) and the [decision register](https://github.com/EuroOpenPower/euroopenpower/tree/main/docs/decisions).
-2. Pick a work item from the list below, or propose your own.
-3. Open a GitHub *issue* to say what you are taking on, or a *pull request*. To change a decision, propose an ADR.
+2. Pick a work item from the ["good first issue" issues](https://github.com/EuroOpenPower/euroopenpower/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and say so by commenting on the issue, or propose your own with the "Propose a work item" template.
+3. Open a *pull request* when the work is ready. To change a decision, propose an ADR.
 
 Repository: **https://github.com/EuroOpenPower/euroopenpower**
 
@@ -83,28 +83,28 @@ Repository: **https://github.com/EuroOpenPower/euroopenpower**
 
 ## 2. Good first work items
 
-Taken from the repository's studies. None has started yet. Each fits in a few weeks of volunteer work and produces a publishable result, even a negative one.
+Taken from the repository's studies. None has started yet. Each item has its own bilingual GitHub issue (goal, first steps, definition of done): click its number, or see [all "good first issue" issues](https://github.com/EuroOpenPower/euroopenpower/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Each fits in a few weeks of volunteer work and produces a publishable result, even a negative one.
 
 | # | Work item | Skills | Source |
 | :-- | :-- | :-- | :-- |
-| 1 | Synthesise Microwatt on the open IHP SG13G2 PDK (130 nm) and publish the measured area and frequency. This is the first concrete, free action recommended by the foundry study. | ASIC, LibreLane / OpenROAD | [Foundry options](../studies/foundry-options.md) |
-| 2 | Run multi-core Microwatt on a Lattice ECP5 board with the open toolchain (Yosys, nextpnr) from our FuseSoC fork, boot Linux, document every step. | FPGA, VHDL | [ADR-012](../decisions/012-microwatt-cpu-base-en.md), [ADR-013](../decisions/013-microwatt-fork-fusesoc-dependency-en.md) |
-| 3 | Gap analysis between Microwatt (ISA 3.0) and ISA 3.1: the SFFS subset first, then the "Linux" subset with VMX/VSX. | Power architecture | [CPU feasibility](../studies/cpu-feasibility-study.md) |
-| 4 | Set up the cocotb / Verilator test infrastructure in `sim/` and GitHub continuous integration. | Verification, CI | `sim/` (empty today) |
-| 5 | Reproduce the Vortex CI under SimX (Vulkan, OpenCL, graphics tests) and publish the results. | Linux, CI | [Vortex graphics support](../studies/vortex-graphics-support.md), G1 |
-| 6 | Get a public, reproducible commit of Vortex's Mesa fork, fork it into the organisation and pin it. | Git, Mesa | same, G3 |
-| 7 | Run the Vulkan CTS and the OpenCL CTS under SimX; publish the failure list. | Vulkan, OpenCL | same, G4 |
-| 8 | Build the Vortex stack (LLVM, Mesa/vortexpipe, PoCL, runtime) for `powerpc64le-linux-gnu` and run SimX on a ppc64le host (QEMU or a POWER machine). | Toolchains | same, G2 |
-| 9 | Try Zink on top of vortexpipe for desktop OpenGL; measure the version reached. | Mesa, OpenGL | same, G6 |
-| 10 | Specify the Vortex Linux DRM driver and the display controller (VRAM scan-out, DisplayPort, KMS). | Kernel, DRM/KMS | same, G7-G8 |
-| 11 | AXI (Vortex) to TileLink (VRAM) bridge with its tests, compliant with `docs/memory-map.md`. | RTL, verification | same, G9 |
-| 12 | Specify the TCE-table IOMMU (POWER model, already handled by Linux ppc64). | RTL, kernel | [Board architecture](../studies/board-architecture.md), ADR-015 |
-| 13 | Evaluate firmware-free Wi-Fi: AR9271 (open-ath9k-htc-firmware) and AR7010 + AR9280/AR9287; measure throughput and driver state. | Linux, networking | [Register, open topics](../decisions/README.md) |
-| 14 | Survey open USB 2.0 (EHCI) host controllers, or estimate the effort to write one. | RTL, USB | [Board architecture](../studies/board-architecture.md) |
-| 15 | Reference KiCad schematic of the audio chain (TI PCM1690 8-channel DAC over TDM, three jacks). | PCB, audio | same |
-| 16 | Study a clean-room DSP56300-compatible open audio DSP: feasibility and legal points. | DSP, legal | same |
-| 17 | Evaluate the skiboot + petitboot boot chain on Microwatt. | Firmware | [Server variant](../studies/server-variant.md) |
-| 18 | Review and translate documentation; draft the association's statutes; complete `NOTICE.md`. | Writing, legal | `NOTICE.md` |
+| [1](https://github.com/EuroOpenPower/euroopenpower/issues/23) | Synthesise Microwatt on the open IHP SG13G2 PDK (130 nm) and publish the measured area and frequency. This is the first concrete, free action recommended by the foundry study. | ASIC, LibreLane / OpenROAD | [Foundry options](../studies/foundry-options.md) |
+| [2](https://github.com/EuroOpenPower/euroopenpower/issues/24) | Run Microwatt (one core: the CPU study estimates an ECP5 fits only one) on a Lattice ECP5 board with the open toolchain (Yosys, nextpnr) from our FuseSoC fork, boot Linux, document every step. | FPGA, VHDL | [ADR-012](../decisions/012-microwatt-cpu-base-en.md), [ADR-013](../decisions/013-microwatt-fork-fusesoc-dependency-en.md) |
+| [3](https://github.com/EuroOpenPower/euroopenpower/issues/25) | Gap analysis between Microwatt (ISA 3.0) and ISA 3.1: the SFFS subset first, then the "Linux" subset with VMX/VSX. | Power architecture | [CPU feasibility](../studies/cpu-feasibility-study.md) |
+| [4](https://github.com/EuroOpenPower/euroopenpower/issues/26) | Set up the cocotb / Verilator test infrastructure in `sim/` and GitHub continuous integration. | Verification, CI | `sim/` (empty today) |
+| [5](https://github.com/EuroOpenPower/euroopenpower/issues/27) | Reproduce the Vortex CI under SimX (Vulkan, OpenCL, graphics tests) and publish the results. | Linux, CI | [Vortex graphics support](../studies/vortex-graphics-support.md), G1 |
+| [6](https://github.com/EuroOpenPower/euroopenpower/issues/28) | Get a public, reproducible commit of Vortex's Mesa fork, fork it into the organisation and pin it. | Git, Mesa | same, G3 |
+| [7](https://github.com/EuroOpenPower/euroopenpower/issues/29) | Run the Vulkan CTS and the OpenCL CTS under SimX; publish the failure list. | Vulkan, OpenCL | same, G4 |
+| [8](https://github.com/EuroOpenPower/euroopenpower/issues/30) | Build the Vortex stack (LLVM, Mesa/vortexpipe, PoCL, runtime) for `powerpc64le-linux-gnu` and run SimX on a ppc64le host (QEMU or a POWER machine). | Toolchains | same, G2 |
+| [9](https://github.com/EuroOpenPower/euroopenpower/issues/31) | Try Zink on top of vortexpipe for desktop OpenGL; measure the version reached. | Mesa, OpenGL | same, G6 |
+| [10](https://github.com/EuroOpenPower/euroopenpower/issues/32) | Specify the Vortex Linux DRM driver and the display controller (VRAM scan-out, DisplayPort, KMS). | Kernel, DRM/KMS | same, G7-G8 |
+| [11](https://github.com/EuroOpenPower/euroopenpower/issues/33) | AXI (Vortex) to TileLink (VRAM) bridge with its tests, compliant with `docs/memory-map.md`. | RTL, verification | same, G9 |
+| [12](https://github.com/EuroOpenPower/euroopenpower/issues/34) | Specify the TCE-table IOMMU (POWER model, already handled by Linux ppc64). | RTL, kernel | [Board architecture](../studies/board-architecture.md), ADR-015 |
+| [13](https://github.com/EuroOpenPower/euroopenpower/issues/35) | Evaluate firmware-free Wi-Fi: AR9271 (open-ath9k-htc-firmware) and AR7010 + AR9280/AR9287; measure throughput and driver state. | Linux, networking | [Register, open topics](../decisions/README.md) |
+| [14](https://github.com/EuroOpenPower/euroopenpower/issues/36) | Survey open USB 2.0 (EHCI) host controllers, or estimate the effort to write one. | RTL, USB | [Board architecture](../studies/board-architecture.md) |
+| [15](https://github.com/EuroOpenPower/euroopenpower/issues/37) | Reference KiCad schematic of the audio chain (TI PCM1690 8-channel DAC over TDM, three jacks). | PCB, audio | same |
+| [16](https://github.com/EuroOpenPower/euroopenpower/issues/38) | Study a clean-room DSP56300-compatible open audio DSP: feasibility and legal points. | DSP, legal | same |
+| [17](https://github.com/EuroOpenPower/euroopenpower/issues/39) | Evaluate the skiboot + petitboot boot chain on Microwatt. | Firmware | [Server variant](../studies/server-variant.md) |
+| [18](https://github.com/EuroOpenPower/euroopenpower/issues/40) | Review and translate documentation; draft the association's statutes; complete `NOTICE.md`. | Writing, legal | `NOTICE.md` |
 
 ---
 
@@ -122,7 +122,7 @@ Why OpenPOWER: we want one common, open, royalty-free standard without vendor-sp
 
 Honest status: nothing is manufactured. We have 16 documented architecture decisions, feasibility studies (CPU, foundry options, server variant) and our Microwatt and A2O forks pinned through FuseSoC. No dates promised.
 
-We are especially looking for people who know Microwatt, ISA 3.1 (compliancy subsets, VMX/VSX), skiboot/petitboot and physical design. Good first items: synthesising Microwatt on the IHP SG13G2 PDK, multi-core Microwatt on ECP5, an ISA 3.0 → 3.1 gap analysis.
+We are especially looking for people who know Microwatt, ISA 3.1 (compliancy subsets, VMX/VSX), skiboot/petitboot and physical design. Good first items: synthesising Microwatt on the IHP SG13G2 PDK, Microwatt on ECP5 with the open toolchain, an ISA 3.0 → 3.1 gap analysis.
 
 Repository: https://github.com/EuroOpenPower/euroopenpower
 Criticism of our choices is welcome, especially if we misunderstood something about the ISA.
@@ -139,7 +139,7 @@ EuroOpenPower picked Microwatt as the CPU base for its first chip (ADR-012). Our
 
 We have practical questions and open work items:
 * synthesise Microwatt on IHP SG13G2 and publish area and frequency;
-* run multi-core Microwatt on ECP5 with Yosys/nextpnr and document it;
+* run Microwatt on ECP5 with Yosys/nextpnr (one core) and document it, then multi-core on a large FPGA;
 * a cocotb/Verilator test infrastructure;
 * reuse LiteX/LiteEth/LitePCIe for Ethernet, DMA and I/O.
 
@@ -198,7 +198,7 @@ Read each subreddit's rules before posting (see [README](README.md)). One shared
 **Shared title:** We're starting EuroOpenPower, a fully open computer (OpenPOWER CPU, Vortex GPU, audio DSP), looking for volunteer contributors
 
 **Opening lines:**
-* **r/FPGA**: "Our first concrete step is multi-core Microwatt on ECP5 with the open toolchain, then the Vortex GPU on FPGA."
+* **r/FPGA**: "Our first concrete step is Microwatt on ECP5 with the open toolchain, then the Vortex GPU on FPGA."
 * **r/RISCV**: "RISC-V is at the heart of our GPU (Vortex) and our I/O chip (VexRiscv). For the main CPU we chose OpenPOWER; here's why, and we'd like your take."
 * **r/hardware**: "A volunteer project that wants to build, in the long run, an open consumer GPU, while the big vendors turn to AI."
 * **r/opensource**, **r/linux_hardware**: "No blobs, no microcontroller with closed firmware: everything published under CERN-OHL-S and GPL."
@@ -216,7 +216,7 @@ Read each subreddit's rules before posting (see [README](README.md)). One shared
 >
 > **Status, honestly:** nothing manufactured. Decisions and feasibility studies are written (FR/EN); no in-house RTL yet. No dates. Funding later through pre-orders (FPGA board first).
 >
-> **Good first items:** Microwatt on the open IHP 130 nm PDK; multi-core Microwatt on ECP5; cocotb/Verilator CI; Vortex CI and Vulkan CTS under SimX; firmware-free Wi-Fi (AR9271).
+> **Good first items:** Microwatt on the open IHP 130 nm PDK; Microwatt on ECP5; cocotb/Verilator CI; Vortex CI and Vulkan CTS under SimX; firmware-free Wi-Fi (AR9271).
 >
 > https://github.com/EuroOpenPower/euroopenpower
 

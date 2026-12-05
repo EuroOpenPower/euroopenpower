@@ -14,7 +14,7 @@
 
 ### Ordre de publication conseillé
 
-1. **Préparer l'accueil avant de publier.** Créer quelques *issues* GitHub, une par « bon premier chantier », pour que les nouveaux venus aient un point d'entrée. Activer GitHub Discussions (Settings → General → Features) serait utile pour les questions ; sinon les *issues* suffisent. Le salon Matrix/Discord décrit dans [`docs/community/launch-kit.md`](../community/launch-kit.md) n'existe pas encore : ne pas le citer avant de l'avoir créé.
+1. **Préparer l'accueil avant de publier.** Fait le 2026-12-05 : chaque « bon premier chantier » a son *issue* bilingue (#23 à #40, étiquette `good first issue` plus une étiquette de domaine), et un modèle « Proposer un chantier » est dans `.github/ISSUE_TEMPLATE/`. Activer GitHub Discussions (Settings → General → Features) serait utile pour les questions ; sinon les *issues* suffisent. Le salon Matrix/Discord décrit dans [`docs/community/launch-kit.md`](../community/launch-kit.md) n'existe pas encore : ne pas le citer avant de l'avoir créé.
 2. **Communautés techniques proches d'abord** (OpenPOWER, Microwatt/LiteX/FuseSoC, Mesa) : ce sont elles qui peuvent critiquer les choix avant une exposition large.
 3. **Puis le grand public technique** (LinuxFr.org, Reddit, Hacker News, LinkedIn), une fois les premières remarques intégrées.
 4. **Rester présent** les 24 à 48 heures qui suivent chaque publication pour répondre.
@@ -42,7 +42,7 @@
 
 ### Suggested posting order
 
-1. **Prepare a welcome before posting.** Create a few GitHub issues, one per "good first work item", so newcomers have an entry point. Enabling GitHub Discussions (Settings → General → Features) would help for questions; otherwise issues are enough. The Matrix/Discord space described in [`docs/community/launch-kit.md`](../community/launch-kit.md) does not exist yet: do not mention it until it is created.
+1. **Prepare a welcome before posting.** Done on 2026-12-05: each "good first work item" has its own bilingual issue (#23 to #40, label `good first issue` plus a domain label), and a "Propose a work item" template is in `.github/ISSUE_TEMPLATE/`. Enabling GitHub Discussions (Settings → General → Features) would help for questions; otherwise issues are enough. The Matrix/Discord space described in [`docs/community/launch-kit.md`](../community/launch-kit.md) does not exist yet: do not mention it until it is created.
 2. **Closest technical communities first** (OpenPOWER, Microwatt/LiteX/FuseSoC, Mesa): they can challenge the choices before wider exposure.
 3. **Then the broader technical public** (LinuxFr.org, Reddit, Hacker News, LinkedIn), once the first feedback is folded in.
 4. **Stay around** for 24 to 48 hours after each post to answer.
