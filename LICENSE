@@ -25,6 +25,8 @@ docs/decisions/ADR-009 (acceptée le 2026-12-05).
 
   Third-party upstream components (kept under their original licence)
   Composants tiers d'origine (conservés sous leur licence d'origine)
+      Microwatt CPU core      -> CC-BY-4.0
+                                 LICENSES/CC-BY-4.0.txt
       IBM A2O / A2I cores     -> Apache-2.0 as modified by IBM
                                  LICENSES/LicenseRef-IBM-A2-Apache-2.0-modified.txt
                                  + LICENSES/Apache-2.0.txt
