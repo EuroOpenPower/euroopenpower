@@ -16,6 +16,11 @@ Pour passer à une version plus récente de Microwatt, changer `sync-version` da
 
 ## A2O : référence pour le cœur dans le désordre
 
-Le cœur IBM **A2O** (© IBM Corp. 2020, Apache 2.0 modifiée par IBM) est aussi récupéré par FuseSoC, depuis le fork https://github.com/EuroOpenPower/a2o, dans `fusesoc_libraries/a2o/`. Ce n'est **pas** un cœur actif (ADR-012) : il sert de source d'idées pour le cœur dans le désordre conçu en parallèle. Tout fichier qui en dérive garde la mention d'IBM (`NOTICE.md`). A2O ne fournit ni fichier `.core` pour FuseSoC ni sous-module Git. Son dossier `dev/build/litex/build/` contient des rapports et fichiers de projet générés par Vivado (en-têtes de l'outil Xilinx), pas des blocs IP.
+Le cœur IBM **A2O** (© IBM Corp. 2020, Apache 2.0 modifiée par IBM) est aussi récupéré par FuseSoC, depuis le fork https://github.com/EuroOpenPower/a2o, dans `fusesoc_libraries/a2o/`. Ce n'est **pas** un cœur actif (ADR-012). Il sert à deux choses :
+
+* **Référence pour l'exécution dans le désordre :** faire évoluer Microwatt vers un cœur dans le désordre (ou concevoir ce cœur en parallèle, derrière les mêmes interfaces, selon ADR-012), en s'inspirant de la façon dont A2O le réalise.
+* **Source d'optimisations pour Microwatt**, s'il y en a à reprendre : prédiction de branchement, caches, unités d'exécution, etc.
+
+Attention : A2O implémente la Power ISA 2.07 Book III-E (version embarquée), pas la 3.1 visée par le projet. Toute reprise doit être vérifiée contre ADR-004 (ISA stricte). Tout fichier qui en dérive garde la mention d'IBM (`NOTICE.md`). A2O ne fournit ni fichier `.core` pour FuseSoC ni sous-module Git. Son dossier `dev/build/litex/build/` contient des rapports et fichiers de projet générés par Vivado (en-têtes de l'outil Xilinx), pas des blocs IP.
 
 Le RTL propre au projet (intégration multicœur, caches L2/L3 cohérents, unité VMX/VSX) sera placé dans ce dossier.

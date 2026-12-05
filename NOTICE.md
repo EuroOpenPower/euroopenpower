@@ -27,7 +27,7 @@ This project incorporates and extends foundational open-source hardware componen
 * **Original Copyright:** © IBM Corp. 2020
 * **Upstream License:** Apache License, Version 2.0, **as modified by IBM**: the patent licence of Section 3 extends to implementations in physical form (chips), and rights needed to implement the Power ISA are excluded from it and granted instead by the OpenPOWER Power ISA EULA (royalty-free, for Power-compliant implementations). Full texts: [`LICENSES/LicenseRef-IBM-A2-Apache-2.0-modified.txt`](LICENSES/LicenseRef-IBM-A2-Apache-2.0-modified.txt) and [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt).
 * **Origin:** OpenPOWER Foundation / IBM A2O Repository (https://github.com/OpenPOWERFoundation/a2o). Project fork: https://github.com/EuroOpenPower/a2o, fetched via FuseSoC at a pinned commit (`fusesoc.conf`, see ADR-013); its files are not copied into this repository. Its `LICENSE` file is identical to `LICENSES/LicenseRef-IBM-A2-Apache-2.0-modified.txt` (checked at commit `d8d9fb6`).
-* **Status:** source of ideas for the out-of-order core designed in parallel (ADR-012); any A2O-derived file keeps this attribution.
+* **Status:** not an active core (ADR-012). Reference for evolving Microwatt towards out-of-order execution (or for the out-of-order core designed in parallel), and source of possible optimisations for Microwatt (branch prediction, caches, etc.); any A2O-derived file keeps this attribution.
 
 ### B. GPU Core Base: Vortex GPGPU / 3D Graphics Processor
 * **Original Copyright:** Copyright Georgia Tech Research Corporation
