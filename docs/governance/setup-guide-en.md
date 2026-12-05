@@ -83,7 +83,7 @@ A French association cannot simply "move" to Switzerland. The possible route is 
 7. **Trademark**: collective mark or certification mark, and link with the trademark policy in `NOTICE.md`.
 8. Validity of the **allocation** of assets and trademark on dissolution, and of the transfer to a Swiss association.
 9. **Officers' liability** for products sold (defective-product liability, CE conformity).
-10. **Scope of the lock clause** (Article 18): validity of unanimity of all members, the double vote 12 months apart, the ratchet clause; risk from the ban on perpetual commitments (section 8).
+10. **Scope of the lock clause** (Article 18): validity of unanimity of all members, prior unanimity of the board in office, the double vote 12 months apart, the ratchet clause; risk from the ban on perpetual commitments (section 8).
 11. **Foundation or endowment fund** holding the trademark: form, cost, timing (section 8).
 
 ## 8. Making the principles last: what is possible and its limits
@@ -94,7 +94,7 @@ Xavier Bertaux wants nobody, in the future, to be able to change the project's s
 
 
 * the founding principles can only be **strengthened**, never weakened (a "ratchet" clause);
-* even to strengthen them, **unanimity of all voting members** is required, at **two meetings at least 12 months apart**;
+* even to strengthen them, **unanimity of all voting members** is required, at **two meetings at least 12 months apart**, and, before each, **unanimity of the board members in office** (Xavier Bertaux's request). A vacancy cannot block this vote: only members in office vote, and a board reduced to fewer than two members must first be completed. As board members are also members of the association, their consent was already required; this separate vote mainly adds a formal, written, named step before any meeting;
 * a contrary resolution is deemed contrary to the purpose, and any member may ask for its annulment;
 * on dissolution, assets and the trademark may only go to a body that takes over the same principles;
 * the association holds no assigned copyright: it cannot, on its own, change the licence of what has been published.

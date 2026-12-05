@@ -83,7 +83,7 @@ Une association française ne peut pas simplement « déménager » en Suisse. L
 7. **Marque** : marque collective ou marque de certification, et lien avec la politique de marque de `NOTICE.md`.
 8. Validité de la **dévolution** de l'actif et de la marque, et du transfert vers une association suisse.
 9. **Responsabilité des dirigeants** liée aux produits vendus (responsabilité du fait des produits défectueux, conformité CE).
-10. **Portée de la clause de verrouillage** (article 18) : validité de l'unanimité de tous les membres, du double vote à 12 mois, de la clause « à cliquet » ; risque lié à la prohibition des engagements perpétuels (section 8).
+10. **Portée de la clause de verrouillage** (article 18) : validité de l'unanimité de tous les membres, de l'unanimité préalable du bureau en fonction, du double vote à 12 mois, de la clause « à cliquet » ; risque lié à la prohibition des engagements perpétuels (section 8).
 11. **Fondation ou fonds de dotation** détenant la marque : forme, coût, calendrier (section 8).
 
 ## 8. Pérennité des principes : ce qui est possible et ses limites
@@ -94,7 +94,7 @@ Xavier Bertaux souhaite que personne, dans le futur, ne puisse modifier le cahie
 
 
 * les principes fondateurs ne peuvent être que **renforcés**, jamais affaiblis (clause « à cliquet ») ;
-* même pour les renforcer, il faut l'**unanimité de tous les membres votants**, lors de **deux assemblées séparées d'au moins 12 mois** ;
+* même pour les renforcer, il faut l'**unanimité de tous les membres votants**, lors de **deux assemblées séparées d'au moins 12 mois**, et, avant chacune, l'**unanimité des membres du bureau en fonction** (demande de Xavier Bertaux). Une vacance ne peut pas bloquer ce vote : seuls les membres en fonction votent, et un bureau réduit à moins de deux membres doit d'abord être complété. Les membres du bureau étant aussi membres de l'association, leur accord était déjà requis ; ce vote distinct ajoute surtout une étape formelle, écrite et nominative, avant toute assemblée ;
 * une délibération contraire est réputée contraire à l'objet, et tout membre peut en demander l'annulation ;
 * en cas de dissolution, les biens et la marque ne peuvent aller qu'à un organisme qui reprend les mêmes principes ;
 * l'association ne détient aucun droit d'auteur cédé : elle ne peut pas, seule, changer la licence de ce qui est publié.
