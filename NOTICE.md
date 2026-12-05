@@ -18,16 +18,27 @@ Pursuant to the terms of the **CERN-OHL-S-2.0**:
 This project incorporates and extends foundational open-source hardware components originally published under the **Apache License, Version 2.0**. In compliance with Section 4 of the Apache-2.0 license, original copyright notices and attributions are preserved below, while all modifications, extensions, and the resulting integrated system are governed by **CERN-OHL-S-2.0**.
 
 ### A. CPU Core Base: IBM A2O Processor Core
-* **Original Copyright:** Copyright 2020 IBM Corporation
-* **Upstream License:** Apache License, Version 2.0
-* **Origin:** OpenPOWER Foundation / IBM A2O Repository
+* **Original Copyright:** © IBM Corp. 2020
+* **Upstream License:** Apache License, Version 2.0, **as modified by IBM**: the patent licence of Section 3 extends to implementations in physical form (chips), and rights needed to implement the Power ISA are excluded from it and granted instead by the OpenPOWER Power ISA EULA (royalty-free, for Power-compliant implementations). Full texts: [`LICENSES/LicenseRef-IBM-A2-Apache-2.0-modified.txt`](LICENSES/LicenseRef-IBM-A2-Apache-2.0-modified.txt) and [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt).
+* **Origin:** OpenPOWER Foundation / IBM A2O Repository (https://github.com/OpenPOWERFoundation/a2o)
 * **Modifications by [Nom de votre Fondation]:** Expansion to 8-core SMP configuration, coherent L2/L3 cache hierarchy, bus interfaces, and integration into the isolated memory domain architecture (licensed under `Apache-2.0 AND CERN-OHL-S-2.0`).
 
 ### B. GPU Core Base: Vortex GPGPU / 3D Graphics Processor
 * **Original Copyright:** Copyright Georgia Tech Research Corporation
-* **Upstream License:** Apache License, Version 2.0
-* **Origin:** Vortex GPGPU Repository
+* **Upstream License:** Apache License, Version 2.0 (unmodified). Full text: [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt).
+* **Origin:** Vortex GPGPU Repository (https://github.com/vortexgpgpu/vortex)
 * **Modifications by [Nom de votre Fondation]:** Dedicated 3D rasterization pipeline optimizations, removal of non-graphics AI/Tensor blocks, dedicated VRAM controller adaptation, and autonomous command ring-buffer interface (licensed under `Apache-2.0 AND CERN-OHL-S-2.0`).
+
+### C. Reference: IBM A2I Processor Core
+* **Original Copyright:** © IBM Corp. 2020
+* **Upstream License:** same IBM-modified Apache License 2.0 as A2O (identical licence file upstream).
+* **Origin:** https://github.com/OpenPOWERFoundation/a2i
+* **Status:** reference only; include this entry's attribution if any A2I-derived code is added to the repository.
+
+### Rules for Apache-2.0 material
+* Files derived from A2O, A2I or Vortex **keep their original copyright and Apache-2.0 notices**, and the upstream `NOTICE` content, if any, must be carried over (Apache-2.0, Section 4).
+* New contributions follow the project licences (see `docs/decisions/` ADR-009, still *Proposed*).
+* Compatibility of Apache-2.0 (and IBM's modified version) with CERN-OHL-S-2.0 and GPL-3.0 is analysed in ADR-009 and must be confirmed legally.
 
 ---
 
